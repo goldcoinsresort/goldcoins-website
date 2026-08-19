@@ -27,7 +27,7 @@ const outlets = [
   },
   {
     t: 'Khingpar Pan Asian Kitchen and Bar',
-    d: 'A Pan-Asian kitchen and bar on the property — wok dishes, noodles, dim sum-style plates and Asian flavours, with its own bar counter. Ask the team for the current Khingpar menu when you visit or enquire.',
+    d: 'A Pan-Asian restaurant and bar on the property. Full details, timings and the menu are being finalised with the resort team and will be published here shortly — until then, ask the team about Khingpar when you visit or enquire.',
     fig: 'Pan asian dishes being served at the khingpar kitchen with the bar counter behind',
   },
   {
@@ -255,7 +255,7 @@ const cateringSchema = cateringRows.filter((r) => !isPending(r.value)).map((r) =
   <section class="section" id="menus">
     <div class="wrap">
       <SectionHeader eyebrow="The menus" title="What is on the menu"
-        intro="The restaurant and bar menus, as printed. Prices are in rupees. Items are subject to availability and GST applies as per regulation. The Khingpar Pan Asian menu is shared on request while it is being typed up." />
+        intro="The restaurant and bar menus, as printed. Prices are in rupees. Items are subject to availability and GST applies as per regulation. The Khingpar Pan Asian menu will be added once the details are confirmed — until then it is shared on request." />
       <div class="grid gap-20">
         <MenuList menu={RESTAURANT_MENU} id="restaurant" />
         <MenuList menu={BAR_MENU} id="bar" />
