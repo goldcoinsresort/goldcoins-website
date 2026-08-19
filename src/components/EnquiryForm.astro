@@ -145,6 +145,10 @@ const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !i
       (document.getElementById('zoho-stage') as HTMLInputElement).value =
         FORMS.stageByOccasion[occasion] ?? FORMS.defaultStage;
       (document.getElementById('zoho-description') as HTMLInputElement).value = summarise();
+      // Return to the thank-you page on WHICHEVER domain is serving the site
+      // (Netlify preview today, goldcoinsresort.in after go-live).
+      const ret = form.querySelector('[name="returnURL"]') as HTMLInputElement | null;
+      if (ret) ret.value = `${location.origin}/enquiry-thanks/`;
 
       // Native POST — Bigin redirects the browser to returnURL (/enquiry-thanks/).
       form.submit();
