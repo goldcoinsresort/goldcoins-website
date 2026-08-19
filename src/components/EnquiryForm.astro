@@ -5,11 +5,12 @@ const { defaultOccasion = '' } = Astro.props;
 const occasions = ['Day Outing','Stay','Wedding','Corporate Offsite','Birthday Party','Family Get-Together','Sunday Brunch','Photoshoot','Something else'];
 const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPending(FORMS.actionUrl);
 ---
-{/* Posts natively to Zoho CRM Web-to-Lead. Zoho requires its own field names:
-    "Last Name" (mandatory in Zoho), "Phone", "Email", "Description", "Lead Source".
-    Everything the guest fills is packed into those fields by the submit handler. */}
+{/* Posts natively to the Bigin "Website Enquiry" web form. Field names must match
+    the live Bigin form exactly: Potential Name, POTENTIALCF6 (phone), Description,
+    Contacts.Last Name, Contacts.Email, Pipeline, Stage. The submit handler packs
+    everything the guest fills into those fields. */}
 <form id="enquiry-form" class="grid gap-6" method="POST"
-      action={configured ? (FORMS.actionUrl as string) : ''} accept-charset="UTF-8" novalidate
+      action={configured ? FORMS.actionUrl : ''} accept-charset="UTF-8" novalidate
       data-configured={configured ? 'true' : 'false'}>
   {configured && (
     <>
@@ -19,9 +20,11 @@ const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !i
       <input type="hidden" name="returnURL" value={FORMS.returnUrl} />
     </>
   )}
-  <input type="hidden" name="Last Name" id="zoho-last-name" />
-  <input type="hidden" name="Lead Source" value="Website" />
+  <input type="hidden" name="Potential Name" id="zoho-potential-name" />
+  <input type="hidden" name="Contacts.Last Name" id="zoho-last-name" />
   <input type="hidden" name="Description" id="zoho-description" />
+  <input type="hidden" name="Pipeline" value={FORMS.pipeline} />
+  <input type="hidden" name="Stage" id="zoho-stage" value={FORMS.defaultStage} />
   <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
   <input type="hidden" name="_ts" id="form-ts" />
 
@@ -69,14 +72,14 @@ const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !i
     </p>
     <p class="grid gap-1.5">
       <label for="f-phone" class="text-sm font-medium">Mobile <span aria-hidden="true">*</span></label>
-      <input id="f-phone" name="Phone" type="tel" required inputmode="numeric" autocomplete="tel"
+      <input id="f-phone" name="POTENTIALCF6" type="tel" required inputmode="numeric" autocomplete="tel"
              pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"
              aria-describedby="f-phone-hint" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
       <span id="f-phone-hint" class="text-xs text-[color:var(--color-ink-muted)]">We will reply on WhatsApp unless you tell us otherwise.</span>
     </p>
     <p class="grid gap-1.5 sm:col-span-2">
       <label for="f-email" class="text-sm font-medium">Email <span class="font-normal text-[color:var(--color-ink-muted)]">(optional)</span></label>
-      <input id="f-email" name="Email" type="email" autocomplete="email" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
+      <input id="f-email" name="Contacts.Email" type="email" autocomplete="email" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
     </p>
     <p class="grid gap-1.5 sm:col-span-2">
       <label for="f-message" class="text-sm font-medium">Anything else we should know? <span class="font-normal text-[color:var(--color-ink-muted)]">(optional)</span></label>
@@ -101,7 +104,7 @@ const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !i
 </form>
 
 <script>
-  import { CONTACT } from '@config/site';
+  import { CONTACT, FORMS } from '@config/site';
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   if (form) {
     (document.getElementById('form-ts') as HTMLInputElement).value = String(Date.now());
@@ -132,12 +135,18 @@ const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !i
         return;
       }
 
-      // Map our fields onto the Zoho CRM lead before the native POST.
-      const nameVal = ((new FormData(form).get('name') as string) || '').trim();
+      // Map our fields onto the Bigin pipeline record before the native POST.
+      const d2 = new FormData(form);
+      const nameVal = ((d2.get('name') as string) || '').trim();
+      const occasion = ((d2.get('occasion') as string) || '').trim();
       (document.getElementById('zoho-last-name') as HTMLInputElement).value = nameVal || 'Website enquiry';
+      (document.getElementById('zoho-potential-name') as HTMLInputElement).value =
+        `${occasion || 'Enquiry'} — ${nameVal || 'website'}`;
+      (document.getElementById('zoho-stage') as HTMLInputElement).value =
+        FORMS.stageByOccasion[occasion] ?? FORMS.defaultStage;
       (document.getElementById('zoho-description') as HTMLInputElement).value = summarise();
 
-      // Native POST — Zoho redirects the browser to returnURL (/enquiry-thanks/).
+      // Native POST — Bigin redirects the browser to returnURL (/enquiry-thanks/).
       form.submit();
     });
 

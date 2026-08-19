@@ -253,20 +253,30 @@ export const ANALYTICS = {
 } as const;
 
 /**
- * Enquiry form → Zoho CRM Web-to-Lead (confirmed: Web3Forms is NOT used).
- * The three PENDING values below come from the web-to-lead form generated in
- * Zoho CRM (Setup → Channels → Webforms → Embed/Source code):
- *   - actionUrl:  the <form action="..."> URL (crm.zoho.com or crm.zoho.in)
- *   - xnQsjsdp / xmIwtLD: the two hidden token fields unique to that form
+ * Enquiry form → Bigin by Zoho, "Website Enquiry" form (created 19/08/2026).
+ * Public form: https://in.bigin.online/org60069764859/forms/website-enquiry
+ * Submits to the Room Bookings pipeline; the Stage is set per occasion.
+ * The two PENDING tokens come from the form's Embed → Source code
+ * (Settings → Forms → Website Enquiry → share icon → Source → Copy Source code):
+ * they are the values of the xnQsjsdp and xmIwtLD hidden inputs.
  * Until they are filled, the form falls back to opening WhatsApp.
  */
 export const FORMS = {
-  provider: 'zoho-web-to-lead',
-  actionUrl: PENDING as string | Pending, // e.g. 'https://crm.zoho.in/crm/WebToLeadForm'
+  provider: 'bigin-webform',
+  actionUrl: 'https://bigin.zoho.in/crm/WebForm',
   xnQsjsdp: PENDING as string | Pending,
   xmIwtLD: PENDING as string | Pending,
-  /** Base64 of "Leads" — standard for web-to-lead; replace if the snippet differs. */
-  actionType: 'TGVhZHM=',
+  /** Base64 of "Potentials" — read from the live form. */
+  actionType: 'UG90ZW50aWFscw==',
+  pipeline: 'Room Bookings Standard',
+  /** Occasion → Bigin stage. Anything unlisted lands in 'Events'. */
+  stageByOccasion: {
+    'Stay': 'Rooms',
+    'Day Outing': 'Day out',
+    'Sunday Brunch': 'Day out',
+    'Wedding': 'Weddings',
+  } as Record<string, string>,
+  defaultStage: 'Events',
   returnUrl: `${SITE.url}/enquiry-thanks/`,
 } as const;
 
