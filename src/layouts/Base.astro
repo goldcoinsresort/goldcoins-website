@@ -1,0 +1,68 @@
+---
+import '@styles/global.css';
+import { SITE, ANALYTICS, isPending, type WaContext } from '@config/site';
+import BaseHead from '@components/BaseHead.astro';
+import Schema from '@components/Schema.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import WhatsAppFab from '@components/WhatsAppFab.astro';
+import StickyMobileBar from '@components/StickyMobileBar.astro';
+
+interface Props {
+  title: string; description: string; ogImage?: string; noindex?: boolean;
+  waContext?: WaContext;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbs?: { name: string; href: string }[];
+}
+const { title, description, ogImage, noindex, waContext = 'general', schema, breadcrumbs } = Astro.props;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <BaseHead title={title} description={description} ogImage={ogImage} noindex={noindex} />
+    <Schema extra={schema} breadcrumbs={breadcrumbs} />
+    {!isPending(ANALYTICS.ga4Id) && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ANALYTICS.ga4Id}`} is:inline></script>
+        <script define:vars={{ id: ANALYTICS.ga4Id }} is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date()); gtag('config', id);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <WhatsAppFab context={waContext} />
+    <StickyMobileBar context={waContext} />
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      // Scroll reveal — never applied above the fold.
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (!e.isIntersecting) return;
+          setTimeout(() => e.target.classList.add('reveal-in'), i * 60);
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Conversion tracking
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement)?.closest('a') as HTMLAnchorElement | null;
+        if (!a) return;
+        if (a.dataset.wa === 'true') {
+          window.dataLayer.push({ event: 'whatsapp_click', page_path: location.pathname,
+            context: a.dataset.context ?? 'general', placement: a.dataset.placement ?? 'inline' });
+        } else if (a.dataset.phone !== undefined) {
+          window.dataLayer.push({ event: 'phone_click', page_path: location.pathname, number: a.href });
+        }
+      });
+    </script>
+  </body>
+</html>

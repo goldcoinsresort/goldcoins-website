@@ -1,0 +1,86 @@
+---
+import { SITE, CONTACT, ADDRESS, PROPERTY, SOCIAL, isPending, waLink } from '@config/site';
+const socials = [
+  { label: 'Instagram', url: SOCIAL.instagram },
+  { label: 'Facebook',  url: SOCIAL.facebook },
+  { label: 'YouTube',   url: SOCIAL.youtube },
+].filter((s) => !isPending(s.url));
+const year = new Date().getFullYear();
+---
+<footer class="on-dark" style="background: var(--color-forest); color: #fff;" class="pt-16 pb-28 md:pb-12">
+  <div class="wrap-wide grid gap-12 md:grid-cols-4">
+    <nav aria-label="Explore">
+      <h2 class="eyebrow mb-4" style="color: var(--color-gold-soft)">Explore</h2>
+      <ul class="space-y-2.5 text-sm text-white/80">
+        <li><a class="hover:text-white" href="/day-outing/">Day Outing</a></li>
+        <li><a class="hover:text-white" href="/day-outing/packages-and-prices/">Packages &amp; Prices</a></li>
+        <li><a class="hover:text-white" href="/stay/">Rooms &amp; Cottages</a></li>
+        <li><a class="hover:text-white" href="/dine/">Restaurant &amp; Bar</a></li>
+        <li><a class="hover:text-white" href="/gallery/">Gallery</a></li>
+        <li><a class="hover:text-white" href="/about/">About</a></li>
+        <li><a class="hover:text-white" href="/reviews/">Reviews</a></li>
+        <li><a class="hover:text-white" href="/blog/">Journal</a></li>
+        <li><a class="hover:text-white" href="/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Celebrate">
+      <h2 class="eyebrow mb-4" style="color: var(--color-gold-soft)">Celebrate</h2>
+      <ul class="space-y-2.5 text-sm text-white/80">
+        <li><a class="hover:text-white" href="/weddings/">Weddings</a></li>
+        <li><a class="hover:text-white" href="/weddings/venues/">Venues &amp; Capacity</a></li>
+        <li><a class="hover:text-white" href="/corporate-team-outing/">Corporate Offsites</a></li>
+        <li><a class="hover:text-white" href="/birthday-party-venue/">Birthday Parties</a></li>
+        <li><a class="hover:text-white" href="/family-get-together/">Family Get-Togethers</a></li>
+        <li><a class="hover:text-white" href="/sunday-brunch/">Sunday Brunch</a></li>
+        <li><a class="hover:text-white" href="/pre-wedding-photoshoot/">Pre-Wedding Photoshoots</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="eyebrow mb-4" style="color: var(--color-gold-soft)">Find us</h2>
+      <address class="not-italic text-sm leading-relaxed text-white/80">
+        {ADDRESS.streetAddress}<br />
+        {ADDRESS.locality}<br />
+        {ADDRESS.subLocality}<br />
+        {ADDRESS.city}, {ADDRESS.region} {ADDRESS.postalCode}
+      </address>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a class="hover:text-white text-white/80" href={`tel:${CONTACT.phonePrimary}`} data-phone>{CONTACT.phonePrimaryDisplay}</a></li>
+        <li><a class="hover:text-white text-white/80" href={`tel:${CONTACT.phoneSecondary}`} data-phone>{CONTACT.phoneSecondaryDisplay}</a></li>
+        <li><a class="hover:text-white text-white/80" href={`mailto:${CONTACT.emailEnquiries}`}>{CONTACT.emailEnquiries}</a></li>
+        <li><a class="hover:text-white text-white/80" href={waLink('general')} target="_blank" rel="noopener noreferrer" data-wa="true" data-placement="footer">WhatsApp {CONTACT.whatsappDisplay}</a></li>
+        <li><a class="hover:text-white text-white/80 underline" href={ADDRESS.directionsUrl} target="_blank" rel="noopener noreferrer">Get directions</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="eyebrow mb-4" style="color: var(--color-gold-soft)">Plan your visit</h2>
+      <p class="text-sm text-white/80">{CONTACT.responsePromise}.</p>
+      <div class="mt-4 flex flex-col gap-2.5">
+        <a href="/enquire/" class="btn btn-primary btn-sm">Send an enquiry</a>
+        <a href={waLink('general')} target="_blank" rel="noopener noreferrer" data-wa="true" data-placement="footer_cta" class="btn btn-whatsapp btn-sm">WhatsApp us</a>
+      </div>
+      <p class="mt-5 text-xs text-white/60">
+        Check-in {PROPERTY.checkInDisplay} · Check-out {PROPERTY.checkOutDisplay}<br />
+        Reception {CONTACT.officeHours}
+      </p>
+      {socials.length > 0 && (
+        <ul class="mt-5 flex gap-4 text-sm">
+          {socials.map((s) => (<li><a class="text-white/80 underline hover:text-white" href={s.url as string} target="_blank" rel="noopener noreferrer">{s.label}</a></li>))}
+        </ul>
+      )}
+    </div>
+  </div>
+
+  <div class="wrap-wide mt-14 border-t border-white/15 pt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-xs text-white/55">
+    <p>{SITE.name} · Est. {PROPERTY.establishedYear} · Electronic City, Bengaluru</p>
+    <ul class="flex flex-wrap gap-5">
+      <li><a class="hover:text-white" href="/contact/">Contact</a></li>
+      <li><a class="hover:text-white" href="/terms/">Terms</a></li>
+      <li><a class="hover:text-white" href="/privacy/">Privacy</a></li>
+      <li><a class="hover:text-white" href="/cancellation-policy/">Cancellation</a></li>
+    </ul>
+    <p>© {year} {SITE.name}</p>
+  </div>
+</footer>

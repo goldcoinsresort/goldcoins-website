@@ -1,0 +1,154 @@
+---
+import { SITE, CONTACT } from '@config/site';
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const celebrate = [
+  { href: '/weddings/', label: 'Weddings', blurb: 'Lawns for 2,000, banquet for 800' },
+  { href: '/corporate-team-outing/', label: 'Corporate Offsites', blurb: '20 to 500 people, 20 min from Electronic City' },
+  { href: '/birthday-party-venue/', label: 'Birthday Parties', blurb: 'Poolside, lawn or banquet hall' },
+  { href: '/family-get-together/', label: 'Family Get-Togethers', blurb: 'A whole day, not just a meal' },
+  { href: '/pre-wedding-photoshoot/', label: 'Pre-Wedding Photoshoots', blurb: 'Lawns, water and heritage corners' },
+];
+const dine = [
+  { href: '/sunday-brunch/', label: 'Sunday Brunch', blurb: 'Every Sunday, pool included' },
+  { href: '/dine/', label: 'Restaurant & Bar', blurb: 'Open to residents and day guests' },
+];
+---
+<header id="site-header" data-home={isHome ? 'true' : 'false'}
+  class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+  <div class="wrap-wide flex items-center justify-between gap-6 h-[72px] md:h-[88px]">
+    <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={`${SITE.name} home`}>
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="8"  fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="font-[family-name:var(--font-display)] text-[0.95rem] md:text-base leading-tight">
+        Gold Coins<span class="block text-[0.6rem] tracking-[0.18em] uppercase opacity-70 font-[family-name:var(--font-body)]">Club &amp; Resort</span>
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-7 text-[0.9rem]">
+        <li><a href="/day-outing/" class="hover:text-[color:var(--color-gold)]">Day Outing</a></li>
+        <li><a href="/stay/" class="hover:text-[color:var(--color-gold)]">Stay</a></li>
+        <li class="relative group">
+          <button class="flex items-center gap-1 hover:text-[color:var(--color-gold)]" aria-expanded="false" aria-haspopup="true">
+            Celebrate <span aria-hidden="true" class="text-[0.6rem]">▾</span>
+          </button>
+          <div class="invisible absolute left-1/2 top-full z-50 w-[540px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <ul class="grid grid-cols-2 gap-1 border border-[color:var(--color-line)] bg-white p-3 shadow-xl">
+              {celebrate.map((i) => (
+                <li>
+                  <a href={i.href} class="flex gap-3 rounded-sm p-3 hover:bg-[color:var(--color-canvas-alt)]">
+                    <span class="h-11 w-14 shrink-0 bg-[color:var(--color-gold-soft)]"></span>
+                    <span>
+                      <span class="block text-[0.875rem] font-medium text-[color:var(--color-ink)]">{i.label}</span>
+                      <span class="block text-[0.75rem] leading-snug text-[color:var(--color-ink-muted)]">{i.blurb}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li class="relative group">
+          <button class="flex items-center gap-1 hover:text-[color:var(--color-gold)]" aria-expanded="false" aria-haspopup="true">
+            Dine <span aria-hidden="true" class="text-[0.6rem]">▾</span>
+          </button>
+          <div class="invisible absolute left-1/2 top-full z-50 w-[320px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <ul class="border border-[color:var(--color-line)] bg-white p-3 shadow-xl">
+              {dine.map((i) => (
+                <li>
+                  <a href={i.href} class="block rounded-sm p-3 hover:bg-[color:var(--color-canvas-alt)]">
+                    <span class="block text-[0.875rem] font-medium text-[color:var(--color-ink)]">{i.label}</span>
+                    <span class="block text-[0.75rem] text-[color:var(--color-ink-muted)]">{i.blurb}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+        <li><a href="/gallery/" class="hover:text-[color:var(--color-gold)]">Gallery</a></li>
+        <li><a href="/about/" class="hover:text-[color:var(--color-gold)]">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href={`tel:${CONTACT.phonePrimary}`} data-phone class="hidden md:inline text-[0.85rem] hover:text-[color:var(--color-gold)]">
+        {CONTACT.phonePrimaryDisplay}
+      </a>
+      <a href="/enquire/" class="btn btn-primary btn-sm hidden sm:inline-flex">Enquire</a>
+      <button id="nav-toggle" class="lg:hidden p-2 -mr-2" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" hidden class="fixed inset-0 z-[60] bg-[color:var(--color-canvas)] overflow-y-auto lg:hidden">
+  <div class="wrap flex items-center justify-between h-[72px]">
+    <span class="font-[family-name:var(--font-display)]">Menu</span>
+    <button id="nav-close" class="flex items-center gap-2 p-2 -mr-2 text-sm">Close
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile" class="wrap pb-32">
+    <ul class="text-lg divide-y divide-[color:var(--color-line)]">
+      <li><a class="block py-4" href="/day-outing/">Day Outing</a></li>
+      <li><a class="block py-4" href="/stay/">Stay</a></li>
+      <li><details><summary class="py-4 cursor-pointer list-none flex justify-between">Celebrate <span aria-hidden="true">+</span></summary>
+        <ul class="pb-3 pl-4 text-base">{celebrate.map((i)=>(<li><a class="block py-2.5" href={i.href}>{i.label}</a></li>))}</ul></details></li>
+      <li><details><summary class="py-4 cursor-pointer list-none flex justify-between">Dine <span aria-hidden="true">+</span></summary>
+        <ul class="pb-3 pl-4 text-base">{dine.map((i)=>(<li><a class="block py-2.5" href={i.href}>{i.label}</a></li>))}</ul></details></li>
+      <li><a class="block py-4" href="/gallery/">Gallery</a></li>
+      <li><a class="block py-4" href="/about/">About</a></li>
+      <li><a class="block py-4" href="/reviews/">Reviews</a></li>
+      <li><a class="block py-4" href="/faq/">FAQ</a></li>
+      <li><a class="block py-4" href="/blog/">Journal</a></li>
+      <li><a class="block py-4" href="/contact/">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const solid = () => {
+    const scrolled = window.scrollY > 60;
+    const overHero = header.dataset.home === 'true' && !scrolled;
+    header.classList.toggle('is-solid', !overHero);
+    header.classList.toggle('is-transparent', overHero);
+  };
+  solid();
+  window.addEventListener('scroll', solid, { passive: true });
+
+  const nav = document.getElementById('mobile-nav')!;
+  const openBtn = document.getElementById('nav-toggle')!;
+  const closeBtn = document.getElementById('nav-close')!;
+  const open = (o: boolean) => {
+    nav.hidden = !o;
+    openBtn.setAttribute('aria-expanded', String(o));
+    document.body.style.overflow = o ? 'hidden' : '';
+    if (o) (nav.querySelector('a') as HTMLElement)?.focus();
+    else openBtn.focus();
+  };
+  openBtn.addEventListener('click', () => open(true));
+  closeBtn.addEventListener('click', () => open(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !nav.hidden) open(false); });
+</script>
+
+<style is:global>
+  #site-header.is-transparent { background: transparent; color: #fff; }
+  #site-header.is-transparent::after{
+    content:''; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(to bottom, rgba(15,12,9,.55), transparent);
+    pointer-events:none;
+  }
+  #site-header.is-solid {
+    background: color-mix(in srgb, var(--color-canvas) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+</style>

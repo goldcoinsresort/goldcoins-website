@@ -1,0 +1,16 @@
+name: Build and gate
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx astro build
+      - name: Pre-flight gate
+        run: node scripts/check-build.mjs
+      # Before go-live, switch the line above to the strict version so that
+      # missing prices, photos and testimonials also fail the build:
+      # run: node scripts/check-build.mjs --strict

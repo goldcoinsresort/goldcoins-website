@@ -1,0 +1,83 @@
+---
+/**
+ * Poster-first hero. The POSTER is the LCP element; video is deferred and
+ * cross-faded in. Poster-only on small screens, on save-data, and under
+ * prefers-reduced-motion.
+ */
+import Btn from './Btn.astro';
+interface Props {
+  h1: string; sub?: string; poster?: string; video?: string;
+  height?: 'full'|'tall'|'mid'; posterAlt?: string;
+}
+const { h1, sub, poster, video, height='full', posterAlt='' } = Astro.props;
+const h = height==='full' ? 'min-h-[92svh]' : height==='tall' ? 'min-h-[70svh]' : 'min-h-[52svh]';
+---
+<section class={`on-dark relative isolate flex items-end overflow-hidden ${h}`} style="background: var(--color-forest)">
+  <div class="absolute inset-0 -z-10">
+    {poster ? (
+      <img src={poster} alt={posterAlt} fetchpriority="high" decoding="sync"
+           class="h-full w-full object-cover" width="1920" height="1080" />
+    ) : (
+      <div class="hero-fallback" role="img" aria-label={`Hero photograph needed: ${posterAlt}`}>
+        <span class="hero-fallback__note">
+          <span class="photo-needed__tag">Hero photo needed</span>
+          <span>{posterAlt || 'Wide landscape shot of the property, golden hour, croppable to 21:9'}</span>
+        </span>
+      </div>
+    )}
+    {video && (
+      <video id="hero-video" muted loop playsinline preload="none" poster={poster}
+             class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+             aria-hidden="true" tabindex="-1">
+        <source src={video} type="video/mp4" />
+      </video>
+    )}
+    <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(15,12,9,.78) 0%, rgba(15,12,9,.32) 45%, rgba(15,12,9,.30) 100%)"></div>
+  </div>
+
+  <div class="wrap-wide relative w-full pb-14 pt-32 md:pb-20 text-white">
+    <h1 class="max-w-4xl">{h1}</h1>
+    {sub && <p class="mt-5 max-w-2xl text-lg text-white/85">{sub}</p>}
+    <div class="mt-8 flex flex-wrap gap-3"><slot name="cta" /></div>
+    <div class="mt-10"><slot name="stats" /></div>
+  </div>
+</section>
+
+<script>
+  const v = document.getElementById('hero-video') as HTMLVideoElement | null;
+  if (v) {
+    const conn = (navigator as any).connection;
+    const cheap = conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = window.matchMedia('(max-width: 767px)').matches;
+    if (!cheap && !reduce && !small) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          v.preload = 'auto';
+          v.addEventListener('canplaythrough', () => { v.play().catch(() => {}); v.style.opacity = '1'; }, { once: true });
+          v.load();
+          io.disconnect();
+        });
+      }, { rootMargin: '200px' });
+      io.observe(v);
+    }
+  }
+</script>
+
+<style>
+  .hero-fallback{
+    height:100%;width:100%;
+    background:
+      radial-gradient(120% 90% at 70% 15%, #3B5145 0%, transparent 60%),
+      radial-gradient(100% 80% at 15% 85%, #4A3E2A 0%, transparent 55%),
+      linear-gradient(160deg, #2C4034 0%, #24352C 45%, #1A2620 100%);
+  }
+  .hero-fallback__note{
+    position:absolute;top:96px;right:20px;max-width:19rem;
+    display:flex;flex-direction:column;gap:.35rem;text-align:right;
+    font-size:.7rem;line-height:1.4;color:rgba(255,255,255,.42);
+    border-right:2px solid rgba(232,217,188,.35);padding-right:.75rem;
+  }
+  @media (max-width:767px){ .hero-fallback__note{display:none} }
+</style>
