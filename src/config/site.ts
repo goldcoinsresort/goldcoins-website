@@ -37,10 +37,10 @@ export const CONTACT = {
   /** International format. NO plus sign, NO spaces. wa.me requires exactly this. */
   whatsapp: '917676217256',        // ✅ updated 19/08/2026 (replaces 96067 48729)
   whatsappDisplay: '+91 76762 17256',
+  /** ✅ Single public email — bookings only, per management (19/08/2026). */
   emailBookings: 'bookings@goldcoinsresort.in',
-  emailEnquiries: 'enquiries@goldcoinsresort.in',
-  responsePromise: 'We reply within 2 hours, 9 AM – 10 PM',
-  officeHours: '9:00 AM – 10:00 PM, all days',
+  responsePromise: 'We reply within 2 hours, 24×7',
+  officeHours: '24 hours, all days',
   /** ⚠️ A second WhatsApp line for corporate and wedding enquiries was
    *  requested. Add the number here once it exists. */
   whatsappEvents: '919187453373',  // ✅ corporate & wedding enquiries
@@ -70,8 +70,8 @@ export const PROPERTY = {
   rooms: 59,                      // ⚠️ CONFIRM — from a third-party listing
   acres: 12,                      // ✅ confirmed
   eventSpaceSqft: 22000,
-  restaurants: 2,                 // ✅ main restaurant & bar + Pan-Asian restaurant & bar
-  guestsHostedPerYear: 300000,    // ✅ 'approx 3 lakhs plus'
+  restaurants: 3,                 // ✅ Gazebo Multicuisine, Satellite Bar & Restaurant, Khingpar Pan Asian
+  guestsHostedPerYear: 100000,    // ✅ corrected 19/08/2026 — around 1 lakh per year
   checkIn: '14:00',
   checkInDisplay: '2:00 PM',
   checkOut: '12:00',
@@ -133,8 +133,9 @@ export const MEAL_TIMES = {
 /** ✅ Confirmed Sunday brunch. */
 export const BRUNCH = {
   pricePerAdultINR: 1499,
-  /** Children 6–10 are charged the same rate as adults; below 5 free. */
-  childSameAsAdult: true,
+  /** ✅ Children 6–10: ₹999 (confirmed 19/08/2026); below 5 free. */
+  pricePerChildINR: 999,
+  childAgeRange: '6–10',
   gstIncluded: false,
   childFreeUnder: 5,
   timings: '11:30 AM – 3:30 PM',

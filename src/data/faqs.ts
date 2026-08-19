@@ -227,7 +227,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "What is the Sunday brunch, and does it include the pool?",
-    a: "Sunday brunch runs 11:30 AM to 3:30 PM at ₹1,499 + 5% GST per person, and pool access is included. Expect 35+ dishes, 5+ live counters, live music, a caricature artist and pottery. Children under 5 are free; children 6 to 10 pay the same rate. Please book 2 to 3 days ahead — at least one day in advance.",
+    a: "Sunday brunch runs 11:30 AM to 3:30 PM at ₹1,499 + 5% GST per adult, and pool access is included. Expect 35+ dishes, 5+ live counters, live music, a caricature artist and pottery. Children under 5 are free and children aged 6 to 10 are ₹999 + GST. Please book 2 to 3 days ahead — at least one day in advance.",
     category: "Dining & Brunch",
   },
   {

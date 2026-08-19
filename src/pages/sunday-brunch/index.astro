@@ -30,7 +30,7 @@ const glance = [
   },
   {
     k: 'Price per child',
-    v: `Children aged 6–10 are charged the adult rate of ${formatINR(BRUNCH_ADULT_INR)} + GST, since they use the full buffet and every activity. Children under ${BRUNCH.childFreeUnder} eat free.`,
+    v: `Children aged ${BRUNCH.childAgeRange} are ${formatINR(BRUNCH.pricePerChildINR)} + GST. Children under ${BRUNCH.childFreeUnder} eat free.`,
   },
   {
     k: 'What is included',
@@ -71,7 +71,7 @@ const kids = [
   { t: 'Kids play area', d: 'Swings, slides and climbing frames on the lawn. Parental supervision is required.' },
   { t: 'Kids splash pool', d: 'A shallow water area for small children, separate from the main pool. Adults must supervise at all times.' },
   { t: 'Room to run', d: 'The lawns are the reason families pick this over a hotel restaurant — children are not stuck at a table for two hours.' },
-  { t: 'Food for children', d: `Simpler options are part of the spread. Children under ${BRUNCH.childFreeUnder} eat free; ages 6–10 are charged the adult rate since they use the buffet and every activity. Tell us their ages when you book.` },
+  { t: 'Food for children', d: `Simpler options are part of the spread. Children under ${BRUNCH.childFreeUnder} eat free, and ages ${BRUNCH.childAgeRange} pay the child rate of ${formatINR(BRUNCH.pricePerChildINR)} + GST. Tell us their ages when you book.` },
 ];
 
 const gallery = [

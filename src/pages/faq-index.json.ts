@@ -39,7 +39,7 @@ export const GET: APIRoute = () => {
     { q: 'Where is Gold Coins Club & Resort? What is the address?',
       a: `${ADDRESS.full}. It is roughly 3 km from Electronic City Phase 2 and about 10 minutes by road.`, cat: 'Getting Here', url: '/contact/' },
     { q: 'What is the phone number? How do I contact you?',
-      a: `Call ${CONTACT.phonePrimaryDisplay} or ${CONTACT.phoneSecondaryDisplay}, message WhatsApp on ${CONTACT.whatsappDisplay}, or email ${CONTACT.emailEnquiries}. Reception is open ${CONTACT.officeHours}.`, cat: 'Getting Here', url: '/contact/' },
+      a: `Call ${CONTACT.phonePrimaryDisplay} or ${CONTACT.phoneSecondaryDisplay}, message WhatsApp on ${CONTACT.whatsappDisplay}, or email ${CONTACT.emailBookings}. Reception is open ${CONTACT.officeHours}.`, cat: 'Getting Here', url: '/contact/' },
     { q: 'What are the check-in and check-out times?',
       a: `Check-in from ${PROPERTY.checkInDisplay}, check-out by ${PROPERTY.checkOutDisplay}, with one hour of grace. Early check-in or late check-out is ${formatINR(PROPERTY.earlyCheckInFeeINR)} plus GST, subject to availability.`, cat: 'Stays', url: '/stay/' },
     { q: 'What is the cancellation policy? Can I get a refund?',

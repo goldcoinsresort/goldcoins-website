@@ -16,18 +16,23 @@ import RelatedLinks from '@components/RelatedLinks.astro';
 
 const outlets = [
   {
-    t: 'The restaurant',
-    d: 'The main dining room, open to visitors as well as to guests staying with us. Pure vegetarian and non-vegetarian are both served, and there is a substantial vegetarian selection on the regular card. Seating works for a couple at one table and a family of fourteen at the next.',
+    t: 'Gazebo Multicuisine Restaurant',
+    d: 'The main dining room, open to visitors as well as to guests staying with us. A multicuisine kitchen serving pure vegetarian and non-vegetarian, with a substantial vegetarian selection on the regular card. Seating works for a couple at one table and a family of fourteen at the next.',
     fig: 'Restaurant interior in daylight with laid tables and the lawn visible through the windows',
   },
   {
-    t: 'The bar',
-    d: 'A bar on the property serving Indian and international brands, subject to stock. Service is to adults only and follows the licensing hours applicable in Karnataka. Drinks are billed on consumption, separately from any food package.',
+    t: 'Satellite Bar and Restaurant',
+    d: 'The resort’s bar and restaurant, serving Indian and international brands subject to stock, with food alongside. Service is to adults only at the bar and follows the licensing hours applicable in Karnataka. Drinks are billed on consumption, separately from any food package.',
     fig: 'The bar counter with bottles on the back shelf and stools in the foreground',
   },
   {
+    t: 'Khingpar Pan Asian Kitchen and Bar',
+    d: 'A Pan-Asian kitchen and bar on the property — wok dishes, noodles, dim sum-style plates and Asian flavours, with its own bar counter. Ask the team for the current Khingpar menu when you visit or enquire.',
+    fig: 'Pan asian dishes being served at the khingpar kitchen with the bar counter behind',
+  },
+  {
     t: 'Banquet, poolside and lawn dining',
-    d: 'For functions, food moves out of the restaurant and onto the lawns, the poolside or into the air-conditioned banquet hall, served as a buffet planned to your headcount. This is how weddings, birthdays and corporate groups eat here.',
+    d: 'For functions, food moves out of the restaurants and onto the lawns, the poolside or into the air-conditioned banquet hall, served as a buffet planned to your headcount. This is how weddings, birthdays and corporate groups eat here.',
     fig: 'Buffet counters set up on the lawn for an evening function with warm lighting',
   },
 ];
@@ -132,7 +137,7 @@ const cateringSchema = cateringRows.filter((r) => !isPending(r.value)).map((r) =
   <section class="section-sm">
     <div class="wrap">
       <p class="prose-col text-xl leading-relaxed md:text-[1.35rem] md:leading-[1.6]">
-        We are a resort with a restaurant and a bar, not a restaurant with a lawn attached. Most people eat here either side of something else — a day outing, a wedding, a Sunday in the pool — and the kitchen is built for that: buffets for two hundred as readily as a table for four.
+        We are a resort with three dining venues — the Gazebo Multicuisine Restaurant, the Satellite Bar and Restaurant, and the Khingpar Pan Asian Kitchen and Bar — not a restaurant with a lawn attached. Most people eat here either side of something else — a day outing, a wedding, a Sunday in the pool — and the kitchens are built for that: buffets for two hundred as readily as a table for four.
       </p>
       <p class="prose-col mt-5 text-[color:var(--color-ink-muted)]">
         {ADDRESS.full}. {PROPERTY.parking}, inside the campus.
@@ -144,8 +149,8 @@ const cateringSchema = cateringRows.filter((r) => !isPending(r.value)).map((r) =
   <section class="section" style="background: var(--color-canvas-alt)">
     <div class="wrap">
       <SectionHeader eyebrow="Where you eat" title="Three places to be fed"
-        intro="Same kitchen, three settings. Which one you end up in depends on whether you are here for a meal or for an occasion." />
-      <ul class="grid gap-6 md:grid-cols-3">
+        intro="Gazebo Multicuisine Restaurant, Satellite Bar and Restaurant, and Khingpar Pan Asian Kitchen and Bar — plus the lawns and banquet hall when the occasion needs them. Which one you end up in depends on whether you are here for a meal or for an occasion." />
+      <ul class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {outlets.map((o) => (
           <li class="card reveal">
             <Figure alt={o.fig} ratio="4/3" />
@@ -250,7 +255,7 @@ const cateringSchema = cateringRows.filter((r) => !isPending(r.value)).map((r) =
   <section class="section" id="menus">
     <div class="wrap">
       <SectionHeader eyebrow="The menus" title="What is on the menu"
-        intro="The full restaurant and bar menus, as printed. Prices are in rupees. Items are subject to availability and GST applies as per regulation." />
+        intro="The restaurant and bar menus, as printed. Prices are in rupees. Items are subject to availability and GST applies as per regulation. The Khingpar Pan Asian menu is shared on request while it is being typed up." />
       <div class="grid gap-20">
         <MenuList menu={RESTAURANT_MENU} id="restaurant" />
         <MenuList menu={BAR_MENU} id="bar" />

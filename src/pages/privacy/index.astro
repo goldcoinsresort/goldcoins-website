@@ -53,7 +53,7 @@ const formsOn = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPe
         <h2>Who we are</h2>
         <p>
           {SITE.legalName}, {ADDRESS.full}. If you want to ask about anything on this page, write to
-          <a href={`mailto:${CONTACT.emailEnquiries}`}>{CONTACT.emailEnquiries}</a> or call
+          <a href={`mailto:${CONTACT.emailBookings}`}>{CONTACT.emailBookings}</a> or call
           <a href={`tel:${CONTACT.phonePrimary}`} data-phone>{CONTACT.phonePrimaryDisplay}</a>.
           The named person responsible for data requests is
           <span class="legal-gap">to be confirmed</span>.
@@ -113,9 +113,8 @@ const formsOn = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPe
         <h2>Phone calls and email</h2>
         <p>
           Calling the numbers on this site connects you to the resort directly. Emails to
-          <a href={`mailto:${CONTACT.emailEnquiries}`}>{CONTACT.emailEnquiries}</a> and
           <a href={`mailto:${CONTACT.emailBookings}`}>{CONTACT.emailBookings}</a> arrive in the
-          resort's mailboxes and are handled by the booking team.
+          resort's mailbox and are handled by the booking team.
         </p>
       </div>
 
@@ -173,7 +172,7 @@ const formsOn = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPe
         <p>
           You can ask us what enquiry details we hold about you, ask for them to be corrected, or ask us
           to delete them, by writing to
-          <a href={`mailto:${CONTACT.emailEnquiries}`}>{CONTACT.emailEnquiries}</a> from the address you
+          <a href={`mailto:${CONTACT.emailBookings}`}>{CONTACT.emailBookings}</a> from the address you
           contacted us on, or by messaging the number you enquired from. If you would rather not leave
           anything in writing at all, simply call us instead — the phone works perfectly well.
         </p>
@@ -205,7 +204,7 @@ const formsOn = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPe
     { href: '/contact/', label: 'Contact' },
   ]} />
 
-  <CtaBand title="Rather just call?" text="No form, no data, no fuss. Reception picks up between 9 AM and 8 PM, every day." />
+  <CtaBand title="Rather just call?" text="No form, no data, no fuss. Reception picks up 24 hours, every day." />
 </Base>
 
 <style is:global>
