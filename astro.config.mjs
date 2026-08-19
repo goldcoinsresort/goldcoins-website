@@ -16,7 +16,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/design-system') &&
         !page.includes('/404') &&
-        !page.includes('/thank-you'),
+        !page.includes('/thank-you') &&
+        !page.includes('/enquiry-thanks'),
       changefreq: 'weekly',
       lastmod: new Date(),
       serialize(item) {

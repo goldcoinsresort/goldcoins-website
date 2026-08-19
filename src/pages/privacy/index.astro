@@ -16,7 +16,7 @@ import { SITE, CONTACT, ADDRESS, ANALYTICS, FORMS, isPending } from '@config/sit
 import RelatedLinks from '@components/RelatedLinks.astro';
 
 const analyticsOn = !isPending(ANALYTICS.ga4Id);
-const formsOn = !isPending(FORMS.accessKey);
+const formsOn = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPending(FORMS.actionUrl);
 ---
 <Base
   title="Privacy Notice | Gold Coins Club & Resort, Bengaluru"
@@ -78,12 +78,13 @@ const formsOn = !isPending(FORMS.accessKey);
           honeypot checkbox and a timestamp, all of which exist only to catch spam bots.
         </p>
         <p>
-          When you submit the form it is sent to <strong>Web3Forms</strong>, a third-party form
-          delivery service, which forwards it to the resort as an email. We do not run a database of
-          enquiries on this website — there is no login, no account and no stored profile.
+          When you submit the form it is sent directly to <strong>Zoho CRM</strong>, the customer
+          relationship system the resort uses to receive and answer enquiries. We do not run a
+          database of enquiries on this website itself — there is no login, no account and no stored
+          profile here.
           {!formsOn && (
             <>
-              {' '}Right now the Web3Forms key has not been configured yet, so the form does not send
+              {' '}Right now the Zoho connection has not been configured yet, so the form does not send
               anything to that service at all: it opens WhatsApp with your details typed into a message
               you can review and send yourself.
             </>

@@ -1,15 +1,27 @@
 ---
-import { CONTACT, FORMS, SITE, isPending, waLink } from '@config/site';
+import { CONTACT, FORMS, isPending } from '@config/site';
 interface Props { defaultOccasion?: string; compact?: boolean }
 const { defaultOccasion = '' } = Astro.props;
 const occasions = ['Day Outing','Stay','Wedding','Corporate Offsite','Birthday Party','Family Get-Together','Sunday Brunch','Photoshoot','Something else'];
-const configured = !isPending(FORMS.accessKey);
+const configured = !isPending(FORMS.xnQsjsdp) && !isPending(FORMS.xmIwtLD) && !isPending(FORMS.actionUrl);
 ---
-<form id="enquiry-form" class="grid gap-6" method="POST" action={FORMS.endpoint} novalidate
+{/* Posts natively to Zoho CRM Web-to-Lead. Zoho requires its own field names:
+    "Last Name" (mandatory in Zoho), "Phone", "Email", "Description", "Lead Source".
+    Everything the guest fills is packed into those fields by the submit handler. */}
+<form id="enquiry-form" class="grid gap-6" method="POST"
+      action={configured ? (FORMS.actionUrl as string) : ''} accept-charset="UTF-8" novalidate
       data-configured={configured ? 'true' : 'false'}>
-  <input type="hidden" name="access_key" value={configured ? FORMS.accessKey : ''} />
-  <input type="hidden" name="subject" value={`New website enquiry — ${SITE.name}`} />
-  <input type="hidden" name="from_name" value={SITE.name} />
+  {configured && (
+    <>
+      <input type="hidden" name="xnQsjsdp" value={FORMS.xnQsjsdp as string} />
+      <input type="hidden" name="xmIwtLD" value={FORMS.xmIwtLD as string} />
+      <input type="hidden" name="actionType" value={FORMS.actionType} />
+      <input type="hidden" name="returnURL" value={FORMS.returnUrl} />
+    </>
+  )}
+  <input type="hidden" name="Last Name" id="zoho-last-name" />
+  <input type="hidden" name="Lead Source" value="Website" />
+  <input type="hidden" name="Description" id="zoho-description" />
   <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
   <input type="hidden" name="_ts" id="form-ts" />
 
@@ -57,14 +69,14 @@ const configured = !isPending(FORMS.accessKey);
     </p>
     <p class="grid gap-1.5">
       <label for="f-phone" class="text-sm font-medium">Mobile <span aria-hidden="true">*</span></label>
-      <input id="f-phone" name="phone" type="tel" required inputmode="numeric" autocomplete="tel"
+      <input id="f-phone" name="Phone" type="tel" required inputmode="numeric" autocomplete="tel"
              pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"
              aria-describedby="f-phone-hint" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
       <span id="f-phone-hint" class="text-xs text-[color:var(--color-ink-muted)]">We will reply on WhatsApp unless you tell us otherwise.</span>
     </p>
     <p class="grid gap-1.5 sm:col-span-2">
       <label for="f-email" class="text-sm font-medium">Email <span class="font-normal text-[color:var(--color-ink-muted)]">(optional)</span></label>
-      <input id="f-email" name="email" type="email" autocomplete="email" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
+      <input id="f-email" name="Email" type="email" autocomplete="email" class="border border-[color:var(--color-line)] bg-white px-3 py-2.5" />
     </p>
     <p class="grid gap-1.5 sm:col-span-2">
       <label for="f-message" class="text-sm font-medium">Anything else we should know? <span class="font-normal text-[color:var(--color-ink-muted)]">(optional)</span></label>
@@ -80,7 +92,7 @@ const configured = !isPending(FORMS.accessKey);
     </p>
     {!configured && (
       <p class="mt-4 border border-dashed border-[color:var(--color-gold)] bg-[color:var(--color-gold-soft)]/40 p-3 text-xs">
-        ⚠️ Form delivery is not configured yet. Add a free Web3Forms access key to <code>src/config/site.ts</code>. Until then the form falls back to opening WhatsApp.
+        ⚠️ Form delivery is not configured yet. Paste the Zoho CRM web-to-lead tokens into <code>FORMS</code> in <code>src/config/site.ts</code>. Until then the form falls back to opening WhatsApp.
       </p>
     )}
   </div>
@@ -88,29 +100,19 @@ const configured = !isPending(FORMS.accessKey);
   <div id="form-status" role="status" aria-live="polite"></div>
 </form>
 
-<template id="form-success">
-  <div class="border border-[color:var(--color-line)] bg-white p-8 text-center">
-    <h3 class="mb-2">Got it. We will reply within 2 hours.</h3>
-    <p class="text-[color:var(--color-ink-muted)]">Between 9 AM and 8 PM. If it is outside those hours, first thing in the morning.</p>
-    <a id="success-wa" href={waLink('general')} target="_blank" rel="noopener noreferrer" data-wa="true" data-placement="form_success" class="btn btn-whatsapp mt-6">Want an answer right now? Chat on WhatsApp</a>
-  </div>
-</template>
-
 <script>
   import { CONTACT } from '@config/site';
   const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
   if (form) {
     (document.getElementById('form-ts') as HTMLInputElement).value = String(Date.now());
-    const status = document.getElementById('form-status')!;
-    const tpl = document.getElementById('form-success') as HTMLTemplateElement;
 
     const summarise = () => {
       const d = new FormData(form);
       const g = (k: string) => (d.get(k) as string) || '';
-      return `Hi Gold Coins, I sent an enquiry from your website.\nOccasion: ${g('occasion')}\nDate: ${g('date')}${g('date_end') ? ' to ' + g('date_end') : ''}\nAdults: ${g('adults')}  Children: ${g('children')} ${g('children_ages') ? '(' + g('children_ages') + ')' : ''}\nName: ${g('name')}\n${g('message')}`;
+      return `Occasion: ${g('occasion')}\nDate: ${g('date')}${g('date_end') ? ' to ' + g('date_end') : ''}\nAdults: ${g('adults')}  Children: ${g('children')} ${g('children_ages') ? '(' + g('children_ages') + ')' : ''}\nName: ${g('name')}\n${g('message')}`;
     };
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
@@ -122,23 +124,21 @@ const configured = !isPending(FORMS.accessKey);
         page_path: location.pathname,
       });
 
-      const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(summarise())}`;
+      const wa = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hi Gold Coins, I sent an enquiry from your website.\n' + summarise())}`;
 
       if (form.dataset.configured !== 'true') {
         window.open(wa, '_blank', 'noopener');
         btn.disabled = false; btn.textContent = 'Send enquiry';
         return;
       }
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-        if (!res.ok) throw new Error(String(res.status));
-        const node = tpl.content.cloneNode(true) as DocumentFragment;
-        (node.getElementById('success-wa') as HTMLAnchorElement).href = wa;
-        form.replaceWith(node);
-      } catch {
-        status.innerHTML = `<div class="border border-[color:var(--color-line)] bg-white p-5"><p class="font-medium">That did not go through.</p><p class="mt-1 text-sm">Please call <a class="underline" href="tel:${CONTACT.phonePrimary}">${CONTACT.phonePrimaryDisplay}</a> or <a class="underline" target="_blank" rel="noopener" href="${wa}">message us on WhatsApp</a> and we will pick it up straight away.</p></div>`;
-        btn.disabled = false; btn.textContent = 'Try again';
-      }
+
+      // Map our fields onto the Zoho CRM lead before the native POST.
+      const nameVal = ((new FormData(form).get('name') as string) || '').trim();
+      (document.getElementById('zoho-last-name') as HTMLInputElement).value = nameVal || 'Website enquiry';
+      (document.getElementById('zoho-description') as HTMLInputElement).value = summarise();
+
+      // Native POST — Zoho redirects the browser to returnURL (/enquiry-thanks/).
+      form.submit();
     });
 
     form.addEventListener('focusin', function once() {

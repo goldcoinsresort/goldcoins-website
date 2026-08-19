@@ -149,7 +149,7 @@ for (const [d, routes] of descs) if (routes.length > 1)
   add(blockers, routes[0], `Duplicate meta description on ${routes.length} pages (${routes.join(', ')})`);
 
 // Orphan pages and thin internal linking
-const skipOrphan = new Set(['/', '/404.html', '/design-system/']);
+const skipOrphan = new Set(['/', '/404.html', '/design-system/', '/enquiry-thanks/']); // enquiry-thanks is noindex; reached only via the form redirect
 for (const file of htmlFiles) {
   const route = routeOf(file);
   if (skipOrphan.has(route)) continue;
@@ -166,7 +166,7 @@ for (const k of new Set(dupKw))
   add(blockers, 'seo', `Two pages target the same primary keyword: "${k}" — that is keyword cannibalisation`);
 for (const file of htmlFiles) {
   const route = routeOf(file);
-  if (route === '/404.html' || route.startsWith('/design-system')) continue;
+  if (route === '/404.html' || route.startsWith('/design-system') || route === '/enquiry-thanks/') continue;
   if (!mappedRoutes.includes(route)) add(warnings, route, 'Route missing from src/data/keywordMap.ts');
 }
 

@@ -31,9 +31,9 @@ online and untouched the whole time, so there is no risk in taking this slowly.
 
 ## Stage 3 — Connections
 
-- [ ] Web3Forms access key set, and a test enquiry received in the right inbox
+- [ ] Zoho CRM web-to-lead tokens set in `FORMS` (`actionUrl`, `xnQsjsdp`, `xmIwtLD`), and a test enquiry appears as a Lead in Zoho CRM
 - [ ] Test the form for EVERY occasion option
-- [ ] GA4 measurement ID set in `ANALYTICS.ga4Id`
+- [x] GA4 measurement ID set in `ANALYTICS.ga4Id` (G-W1KSFJF84Z)
 - [ ] Microsoft Clarity ID set (optional but recommended)
 - [ ] WhatsApp number confirmed, on a WhatsApp **Business** account
 - [ ] Every WhatsApp link tested on a real phone — each must open with the correct pre-filled message

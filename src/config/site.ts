@@ -35,8 +35,8 @@ export const CONTACT = {
   phoneSecondary: '+917676217245',
   phoneSecondaryDisplay: '+91 76762 17245',
   /** International format. NO plus sign, NO spaces. wa.me requires exactly this. */
-  whatsapp: '919606748729',
-  whatsappDisplay: '+91 96067 48729',
+  whatsapp: '917676217256',        // ✅ updated 19/08/2026 (replaces 96067 48729)
+  whatsappDisplay: '+91 76762 17256',
   emailBookings: 'bookings@goldcoinsresort.in',
   emailEnquiries: 'enquiries@goldcoinsresort.in',
   responsePromise: 'We reply within 2 hours, 9 AM – 10 PM',
@@ -248,14 +248,26 @@ export const PROFILES = {
 } as const;
 
 export const ANALYTICS = {
-  ga4Id: PENDING as string | Pending,     // e.g. 'G-XXXXXXXXXX'
+  ga4Id: 'G-W1KSFJF84Z',                  // ✅ confirmed 19/08/2026
   clarityId: PENDING as string | Pending,
 } as const;
 
+/**
+ * Enquiry form → Zoho CRM Web-to-Lead (confirmed: Web3Forms is NOT used).
+ * The three PENDING values below come from the web-to-lead form generated in
+ * Zoho CRM (Setup → Channels → Webforms → Embed/Source code):
+ *   - actionUrl:  the <form action="..."> URL (crm.zoho.com or crm.zoho.in)
+ *   - xnQsjsdp / xmIwtLD: the two hidden token fields unique to that form
+ * Until they are filled, the form falls back to opening WhatsApp.
+ */
 export const FORMS = {
-  /** Web3Forms access key (free). Get one at https://web3forms.com — no backend needed. */
-  accessKey: PENDING as string | Pending,
-  endpoint: 'https://api.web3forms.com/submit',
+  provider: 'zoho-web-to-lead',
+  actionUrl: PENDING as string | Pending, // e.g. 'https://crm.zoho.in/crm/WebToLeadForm'
+  xnQsjsdp: PENDING as string | Pending,
+  xmIwtLD: PENDING as string | Pending,
+  /** Base64 of "Leads" — standard for web-to-lead; replace if the snippet differs. */
+  actionType: 'TGVhZHM=',
+  returnUrl: `${SITE.url}/enquiry-thanks/`,
 } as const;
 
 /* ------------------------------------------------------------------ */
