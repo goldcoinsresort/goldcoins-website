@@ -4,11 +4,11 @@ export interface Room {
   category: string;
   shortDescription: string;
   longDescription: string;
-  sizeSqft: number | '__PENDING__';
+  sizeSqft: number | '__PENDING__' | null;
   maxOccupancy: number;
   bedConfiguration: string;
   view: string;
-  fromPriceINR: number | '__PENDING__';
+  fromPriceINR: number | '__PENDING__' | null;
   amenities: { group: string; items: string[] }[];
   inclusions: string[];
   images: { src: string; alt: string }[];

@@ -22,82 +22,38 @@ export interface RoomRate {
 }
 
 export const ROOM_RATES: RoomRate[] = [
+  // ✅ CP (room + breakfast) rates confirmed by management, 19 Aug 2026.
+  //    MAP/AP rates as quoted by the sales team in Aug 2026 and on the tariff document.
+  //    All rates per room per night for two guests, exclusive of 5% GST.
   {
     roomSlug: 'aqua-room',
-    plans: [
-      { codes: ['EP', 'CP'], priceINR: 3499 },
-      { codes: ['MAP'],      priceINR: 5499 },
-      { codes: ['AP'],       priceINR: 6999 },
-    ],
-    note: 'Same rate for single or double occupancy.',
+    plans: [{ codes: ['CP'], priceINR: 3999 }],
+    note: 'Per room per night for two guests. Meal-plan upgrades priced on enquiry.',
   },
   {
     roomSlug: 'heritage-cottage',
     plans: [
-      { codes: ['EP', 'CP'], priceINR: 4499 },
-      { codes: ['MAP'],      priceINR: 6499 },
-      { codes: ['AP'],       priceINR: 8499 },
+      { codes: ['CP'],  priceINR: 4999 },
+      { codes: ['MAP'], priceINR: 6499 },
+      { codes: ['AP'],  priceINR: 8499 },
     ],
-    extraBedINR: [
-      { codes: ['EP', 'CP'], priceINR: 1499 },
-      { codes: ['MAP'],      priceINR: 2499 },
-      { codes: ['AP'],       priceINR: 3499 },
-    ],
-    childINR: [
-      { codes: ['CP'],  priceINR: 999 },
-      { codes: ['MAP'], priceINR: 1499 },
-      { codes: ['AP'],  priceINR: 1999 },
-    ],
-    note: 'Same rate for single or double occupancy.',
+    note: 'Per room per night for two guests.',
   },
   {
     roomSlug: 'suite-room',
     plans: [
-      { codes: ['EP', 'CP'], priceINR: 6999 },
-      { codes: ['MAP'],      priceINR: 8999 },
-      { codes: ['AP'],       priceINR: 10999 },
+      { codes: ['CP'],  priceINR: 6999 },
+      { codes: ['MAP'], priceINR: 8999 },
+      { codes: ['AP'],  priceINR: 10999 },
     ],
-    extraBedINR: [
-      { codes: ['EP', 'CP'], priceINR: 1999 },
-      { codes: ['MAP'],      priceINR: 2999 },
-      { codes: ['AP'],       priceINR: 3999 },
-    ],
-    childINR: [
-      { codes: ['CP'],  priceINR: 1499 },
-      { codes: ['MAP'], priceINR: 1999 },
-      { codes: ['AP'],  priceINR: 2499 },
-    ],
-    note: 'Same rate for single or double occupancy.',
+    note: 'Per room per night for two guests.',
   },
-  {
-    roomSlug: 'suite-room-with-private-pool',
-    plans: [
-      { codes: ['EP', 'CP'], priceINR: 9999 },
-      { codes: ['MAP'],      priceINR: 11999 },
-      { codes: ['AP'],       priceINR: 13999 },
-    ],
-    extraBedINR: [
-      { codes: ['EP', 'CP'], priceINR: 1999 },
-      { codes: ['MAP'],      priceINR: 2999 },
-      { codes: ['AP'],       priceINR: 3999 },
-    ],
-    childINR: [
-      { codes: ['CP'],  priceINR: 1499 },
-      { codes: ['MAP'], priceINR: 1999 },
-      { codes: ['AP'],  priceINR: 2499 },
-    ],
-    note: 'Same rate for single or double occupancy.',
-  },
-  {
-    roomSlug: 'sky-room',
-    plans: [{ codes: ['EP', 'CP'], priceINR: 10000 }],
-    note: '⚠️ Management confirmed ₹10,000 per night. The meal plan and occupancy for this rate are still to be confirmed.',
-  },
-  {
-    roomSlug: 'camping-room',
-    plans: [{ codes: ['EP'], priceINR: null }],
-    note: '⚠️ Not listed on the 2026 tariff. Confirm whether this room type is still offered.',
-  },
+  { roomSlug: 'suite-room-with-private-pool', plans: [{ codes: ['CP'], priceINR: null }],
+    note: 'Price on request — ask on WhatsApp and the team will quote for your dates.' },
+  { roomSlug: 'sky-room', plans: [{ codes: ['CP'], priceINR: null }],
+    note: 'Price on request — ask on WhatsApp and the team will quote for your dates.' },
+  { roomSlug: 'camping-room', plans: [{ codes: ['EP'], priceINR: null }],
+    note: 'Still offered; price on request.' },
 ];
 
 export const rateFor = (slug: string) => ROOM_RATES.find((r) => r.roomSlug === slug);
@@ -108,5 +64,5 @@ export const CHILD_POLICY = {
   freeUnder: 5,
   chargeableFrom: 6,
   chargeableTo: 10,
-  note: 'Children below 5 are complimentary. Children aged 6 to 10 are charged the rate below, which includes the extra bed and food.',
+  note: 'Children below 5 stay free. Children aged 6 to 10 are chargeable; extra beds and child rates are confirmed on enquiry.',
 } as const;

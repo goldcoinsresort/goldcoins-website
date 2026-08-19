@@ -18,7 +18,7 @@ const detail: Record<string, { lede: string; suits: string; notes: string[]; alt
     notes: [
       'The biggest space we have, so it sets the ceiling on your guest list',
       'Open to the sky — a covered structure or shamiana is put up by your decorator for a monsoon or peak-summer date',
-      'A DJ is permitted, with outdoor music stopping at the local sound curfew',
+      'A DJ is permitted, with music until 10:30 PM',
       'The Banquet Hall sits alongside it, which is how most weddings handle dining and rain',
     ],
     alt: 'Wide view of the main lawn at dusk set for a wedding reception, stage lit at one end and round tables across the grass',
@@ -56,6 +56,17 @@ const detail: Record<string, { lede: string; suits: string; notes: string[]; alt
     ],
     alt: 'Haldi function on the patio lawn in daylight, family in yellow, marigold decoration and low seating',
   },
+  'glass-house': {
+    lede: 'The smallest and most private of the five spaces — a covered glass pavilion that keeps a function intimate without feeling shut in. It is the room people pick when the guest list is family and close friends rather than the whole community.',
+    suits: 'Baby showers, engagements, private dinners, milestone birthdays and small functions that want their own space away from the lawns.',
+    notes: [
+      'Fully covered, so a monsoon or midday-summer date is not a gamble',
+      'Suits smaller private functions rather than a full wedding crowd',
+      'Custom menus are priced per head by our in-house kitchen',
+      'A DJ is permitted, with music until 10:30 PM',
+    ],
+    alt: 'Glass House pavilion set for an intimate function, one long table, greenery visible through the glass walls',
+  },
 };
 
 const venueSchema = VENUES.filter((v) => !isPending(v.floating)).map((v) => ({
@@ -85,7 +96,7 @@ const biggest = VENUES.reduce((a, b) => (b.floating > a.floating ? b : a));
 ---
 <Base
   title="Wedding Venues & Lawns in Electronic City, Bangalore"
-  description="Four wedding venues at Gold Coins Club & Resort: main lawn, banquet hall, poolside and patio lawn, with seated and floating capacity for each space."
+  description="Five wedding venues at Gold Coins Club & Resort: lawns, banquet hall and glass house — with seated and floating capacity for each space."
   waContext="wedding"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -97,7 +108,7 @@ const biggest = VENUES.reduce((a, b) => (b.floating > a.floating ? b : a));
   <Hero
     height="tall"
     h1="Wedding Venues and Lawns, Electronic City"
-    sub={`${VENUES.length} spaces on one campus — an open lawn for ${biggest.floating.toLocaleString('en-IN')} floating, an air-conditioned banquet hall, a pool deck and a smaller patio lawn for the daytime functions.`}
+    sub={`${VENUES.length} spaces on one campus — an open lawn for ${biggest.floating.toLocaleString('en-IN')} floating, an air-conditioned banquet hall, a pool deck, a smaller patio lawn for the daytime functions and a glass house for intimate ones.`}
     posterAlt="Aerial view of the resort showing the main lawn, banquet hall, pool and patio lawn together"
   >
     <Fragment slot="cta">
@@ -117,11 +128,11 @@ const biggest = VENUES.reduce((a, b) => (b.floating > a.floating ? b : a));
   <!-- COMPARISON TABLE -->
   <section class="section-sm">
     <div class="wrap">
-      <SectionHeader eyebrow="Compare the four" title="Capacity at a glance"
+      <SectionHeader eyebrow="Compare the five" title="Capacity at a glance"
         intro="Seated is a laid-out dinner with tables. Floating is a standing reception. Most weddings here use two spaces together, so read the numbers as a combination rather than a single ceiling." />
       <div class="overflow-x-auto">
         <table class="w-full min-w-[600px] text-left text-sm">
-          <caption class="sr-only">Comparison of the four event spaces at Gold Coins Club and Resort</caption>
+          <caption class="sr-only">Comparison of the five event spaces at Gold Coins Club and Resort</caption>
           <thead class="text-xs uppercase tracking-[0.1em] text-[color:var(--color-ink-muted)]">
             <tr>
               <th scope="col" class="py-3 pr-4 font-semibold">Space</th>
@@ -214,7 +225,7 @@ const biggest = VENUES.reduce((a, b) => (b.floating > a.floating ? b : a));
     <div class="wrap">
       <div class="mb-10 max-w-3xl">
         <p class="eyebrow mb-3" style="color: var(--color-gold-soft)">Across every space</p>
-        <h2>The same permissions apply in all four</h2>
+        <h2>The same permissions apply in all five</h2>
         <p class="mt-4 text-white/75">
           Whichever space you book, these do not change. Setup schedules, kitchen allotment and anything involving
           rigging, fire or heavy structures are agreed in advance with your vendors.

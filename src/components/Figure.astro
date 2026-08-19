@@ -69,7 +69,7 @@ const srcset = (ext: string) => WIDTHS.map((w) => `${base}-${w}.${ext} ${w}w`).j
 <style is:global>
   .photo-needed{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
-    width:100%;height:100%;padding:1.25rem;text-align:center;
+    width:100%;height:auto;min-width:0;padding:1.25rem;text-align:center;
     background:repeating-linear-gradient(45deg,#EFE7DA 0 12px,#E8DECD 12px 24px);
     border:1px dashed #C9B896;color:#6B5B3E;
   }

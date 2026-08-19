@@ -8,16 +8,13 @@ import SectionHeader from '@components/SectionHeader.astro';
 import Figure from '@components/Figure.astro';
 import Accordion from '@components/Accordion.astro';
 import CtaBand from '@components/CtaBand.astro';
-import { SITE, ADDRESS, PENDING, waLink, formatINR, isPending } from '@config/site';
+import { SITE, ADDRESS, BRUNCH, waLink, formatINR, isPending } from '@config/site';
 import { FAQS } from '../../data/faqs';
 import { DRIVE_TIMES } from '../../data/driveTimes';
 
-/* Brunch rates are not confirmed by management yet, so they sit as PENDING and
-   render as "on enquiry". The moment real numbers land in the config, these two
-   constants move there and the page starts printing them. Nothing is invented. */
-const BRUNCH_ADULT_INR: number | typeof PENDING = PENDING;
-const BRUNCH_CHILD_INR: number | typeof PENDING = PENDING;
-const BRUNCH_TIMINGS: string | typeof PENDING = PENDING;
+/* Confirmed by management. All figures exclusive of GST (5% extra). */
+const BRUNCH_ADULT_INR = BRUNCH.pricePerAdultINR;
+const BRUNCH_TIMINGS = BRUNCH.timings;
 
 const ecRow = DRIVE_TIMES.find((d) => d.from === 'Electronic City Phase 2');
 
@@ -25,31 +22,25 @@ const glance = [
   { k: 'When', v: 'Every Sunday.' },
   {
     k: 'Timings',
-    v: isPending(BRUNCH_TIMINGS)
-      ? 'Serving times are confirmed for the Sunday you are booking. Ask us when you enquire so your table is held for the right slot.'
-      : `${BRUNCH_TIMINGS}. Confirmed for your date when you book.`,
+    v: `${BRUNCH_TIMINGS}, with the pool, games and lawns open around the meal.`,
   },
   {
     k: 'Price per adult',
-    v: isPending(BRUNCH_ADULT_INR)
-      ? 'On enquiry. The rate depends on which version you book — see the note below.'
-      : `${formatINR(BRUNCH_ADULT_INR as number)} per adult.`,
+    v: `${formatINR(BRUNCH_ADULT_INR)} per adult, plus 5% GST.`,
   },
   {
     k: 'Price per child',
-    v: isPending(BRUNCH_CHILD_INR)
-      ? 'On enquiry. A lower child rate applies and very young children are usually not charged.'
-      : `${formatINR(BRUNCH_CHILD_INR as number)} per child.`,
+    v: `Children aged 6–10 are charged the adult rate of ${formatINR(BRUNCH_ADULT_INR)} + GST, since they use the full buffet and every activity. Children under ${BRUNCH.childFreeUnder} eat free.`,
   },
   {
-    k: 'Pool access',
-    v: 'Some brunch packages include pool and rain dance access and some are food only. That is the main thing that changes the price, so confirm which version you are booking.',
+    k: 'What is included',
+    v: '35+ buffet delicacies, 5+ live food counters, live music, a caricature artist, pottery activities, the swimming pool and rain dance, and the indoor, outdoor and adventure activities.',
   },
   {
     k: 'Alcohol',
     v: 'There is a bar on the property and alcohol is permitted. Service is to adults only and follows Karnataka licensing hours. Drinks are billed separately from the brunch.',
   },
-  { k: 'Booking', v: 'Required. The kitchen cooks to a confirmed headcount and Sundays fill up, so a walk-in table cannot be promised.' },
+  { k: 'Booking', v: `Required — ${BRUNCH.bookingLeadTime}. The kitchen cooks to a confirmed headcount and Sundays fill up, so a walk-in table cannot be promised.` },
   {
     k: 'Where',
     v: ecRow && !isPending(ecRow.km)
@@ -61,14 +52,16 @@ const glance = [
 const spread = [
   { t: 'Starters and a salad counter', d: 'Vegetarian and non-vegetarian starters set out together, with a salad and chaat-style counter to graze from while the family arrives.' },
   { t: 'A full main course buffet', d: 'Indian mains in both vegetarian and non-vegetarian, with rice, breads and accompaniments. Served as a buffet so a table of twelve eats at the same time.' },
+  { t: 'Five-plus live counters', d: 'Live food counters cooked in front of you, alongside the buffet. The line-up rotates week to week.' },
   { t: 'Desserts', d: 'A dessert counter to finish, which is usually where the children end up first.' },
+  { t: 'Live music, caricature and pottery', d: 'A live act plays through the service, a caricature artist sketches the table, and there are pottery activities for anyone who wants to take something home.' },
   { t: 'Tea, coffee and soft drinks', d: 'Non-alcoholic drinks through the service. Alcohol comes from the bar and is billed separately.' },
   { t: 'Vegetarian, non-vegetarian and Jain', d: 'Pure vegetarian and non-vegetarian are both served. Jain, no-onion-no-garlic and South Indian preferences can be arranged when you tell us in advance.' },
   { t: 'Allergies', d: 'Tell us about serious allergies in writing before you come. Buffet service means shared serving areas, so the kitchen needs notice to do this properly.' },
 ];
 
 const halfDay = [
-  { t: 'The pool', d: 'A large pool with a separate shallow section, changing rooms and showers alongside. Included with some brunch packages — confirm which one you are booking.' },
+  { t: 'The pool', d: 'A large pool with a separate shallow section, changing rooms and showers alongside. Pool and rain dance access is included with brunch.' },
   { t: 'Rain dance', d: 'Runs in scheduled sessions with music rather than continuously. The single most popular thing here with children and with groups.' },
   { t: 'Lawns and outdoor games', d: 'Cricket, volleyball, badminton and throwball on the main lawn. Equipment is issued at the activity desk.' },
   { t: 'Indoor games', d: 'Carrom, chess, table tennis, foosball, snooker and pool, which is where everyone goes when the sun is high.' },
@@ -78,7 +71,7 @@ const kids = [
   { t: 'Kids play area', d: 'Swings, slides and climbing frames on the lawn. Parental supervision is required.' },
   { t: 'Kids splash pool', d: 'A shallow water area for small children, separate from the main pool. Adults must supervise at all times.' },
   { t: 'Room to run', d: 'The lawns are the reason families pick this over a hotel restaurant — children are not stuck at a table for two hours.' },
-  { t: 'Food for children', d: 'Simpler options are part of the spread, and children who eat little are usually charged at a lower rate or not at all. Tell us their ages when you book.' },
+  { t: 'Food for children', d: `Simpler options are part of the spread. Children under ${BRUNCH.childFreeUnder} eat free; ages 6–10 are charged the adult rate since they use the buffet and every activity. Tell us their ages when you book.` },
 ];
 
 const gallery = [
@@ -148,7 +141,7 @@ const eventSchema = [{
   <section class="section-sm">
     <div class="wrap">
       <SectionHeader eyebrow="At a glance" title="Sunday brunch, in eight lines"
-        intro="Rates and serving times for Sunday brunch are being reconfirmed with the resort team, so this page says on enquiry rather than printing a number we cannot stand behind. Message us and you will get the real figure the same day." />
+        intro={`${BRUNCH.headline} All prices are exclusive of GST at 5%.`} />
       <dl class="grid gap-x-10 border-t border-[color:var(--color-line)] sm:grid-cols-[minmax(11rem,16rem)_1fr]">
         {glance.map((g) => (
           <div class="contents">
@@ -158,7 +151,7 @@ const eventSchema = [{
         ))}
       </dl>
       <div class="mt-8 flex flex-wrap gap-3">
-        <Btn href={waLink('brunch')} variant="whatsapp" external dataContext="brunch" dataPlacement="at_a_glance">Ask for this Sunday's rate</Btn>
+        <Btn href={waLink('brunch')} variant="whatsapp" external dataContext="brunch" dataPlacement="at_a_glance">Book this Sunday on WhatsApp</Btn>
         <Btn href="/enquire/" variant="secondary">Send an enquiry</Btn>
       </div>
     </div>
@@ -202,7 +195,7 @@ const eventSchema = [{
         ))}
       </ul>
       <p class="mt-9 text-sm text-white/60">
-        Pool and rain dance access is included with some brunch packages and not with others. Confirm which version you are booking so nobody arrives with swimwear they cannot use.
+        Pool and rain dance access is included with brunch, so carry swimwear, a towel and a change of clothes — the changing rooms are next to the pool.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <Btn href={waLink('brunch')} variant="whatsapp" external dataContext="brunch" dataPlacement="why_here">WhatsApp us</Btn>

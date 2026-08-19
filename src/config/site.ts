@@ -43,7 +43,7 @@ export const CONTACT = {
   officeHours: '9:00 AM – 10:00 PM, all days',
   /** ⚠️ A second WhatsApp line for corporate and wedding enquiries was
    *  requested. Add the number here once it exists. */
-  whatsappEvents: PENDING as string | Pending,
+  whatsappEvents: '919187453373',  // ✅ corporate & wedding enquiries
 } as const;
 
 export const ADDRESS = {
@@ -57,8 +57,8 @@ export const ADDRESS = {
   countryName: 'India',
   full: 'No. 45/1, Andapura, Off Huskur Road, Electronic City Phase II, Anekal Taluk, Bengaluru, Karnataka 560100',
   // ⚠️ CONFIRM — replace with the exact GPS pin of the property gate
-  latitude: PENDING as number | Pending,
-  longitude: PENDING as number | Pending,
+  latitude: 12.828526,   // ✅ gate GPS confirmed
+  longitude: 77.701773,
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Gold+Coins+Club+%26+Resort+Electronic+City+Bengaluru',
   directionsUrl:
@@ -68,10 +68,10 @@ export const ADDRESS = {
 export const PROPERTY = {
   establishedYear: 1994,          // ✅ confirmed by management (matches the logo, "SINCE 1994")
   rooms: 59,                      // ⚠️ CONFIRM — from a third-party listing
-  acres: PENDING as number | Pending,               // ⚠️ still needed
+  acres: 12,                      // ✅ confirmed
   eventSpaceSqft: 22000,
-  restaurants: PENDING as number | Pending,         // ⚠️ still needed
-  guestsHostedPerYear: PENDING as number | Pending, // ⚠️ still needed
+  restaurants: 2,                 // ✅ main restaurant & bar + Pan-Asian restaurant & bar
+  guestsHostedPerYear: 300000,    // ✅ 'approx 3 lakhs plus'
   checkIn: '14:00',
   checkInDisplay: '2:00 PM',
   checkOut: '12:00',
@@ -79,34 +79,47 @@ export const PROPERTY = {
   graceHours: 1,
   earlyCheckInFeeINR: 1000,       // + 5% GST
   lateCheckOutFeeINR: 1000,       // + 5% GST
-  minCheckInAge: 18,              // ⚠️ CONFIRM — carried over from the old site
-  dayOutTimings: PENDING as string | Pending,  // ⚠️ "24/7" was given; needs a real guest-facing window
+  minCheckInAge: 18,              // ✅ confirmed 18+
+  dayOutTimings: '9:00 AM – 6:00 PM',  // ✅ confirmed, same on weekends
   parking: 'Free on-site parking',
   wheelchairAccessible: true,
   petsAllowed: true,              // ✅ confirmed
   gstPercent: 5,
 } as const;
 
-/** ✅ Confirmed policies. */
+/** ✅ Confirmed policies (management answer book, 19 Aug 2026). */
 export const POLICIES = {
   cancellation: [
     { window: 'More than 48 hours before arrival', refund: '75% refund' },
     { window: 'Within 24 hours of arrival',        refund: '50% refund' },
   ],
   advancePercent: 40,
+  weddingAdvancePercent: 50,
   childFreeUnder: 5,
   childChargeableFrom: 6,
   childChargeableTo: 10,
-  outsideFoodAllowed: false,      // for day guests and room guests
-  outsideCateringAllowed: true,   // for events
-  outsideCateringRoyaltyPercent: 25,
+  idRequired: 'Any government photo ID except PAN card',
+  outsideFoodAllowed: false,
+  /** Weddings & events: in-house catering. Outside caterers only in very rare
+   *  cases, and only after discussion with management. */
+  outsideCateringAllowed: false,
+  outsideCateringNote: 'In-house catering. Outside caterers are considered only in very rare cases, after discussion with management.',
   outsideDecoratorAllowed: true,
-  musicCurfew: '11:00 PM',
+  outsideAlcoholAllowed: false,
+  corkagePercentMRP: 40,
+  musicCurfew: '10:30 PM',
+  poolHours: '8:00 AM – 6:00 PM',
+  poolSwimwearNote: 'Proper swimwear (nylon or polyester) is mandatory. Changing rooms are available. Towels are provided for resident guests; day guests bring their own.',
+  rainDanceSession: '3:30 PM – 4:30 PM',
+  smokingNote: 'Permitted in allocated areas only; the team will guide you on site.',
+  transportArranged: false,
   barLicenceHours: '11:00 AM – 11:00 PM',
   nonResidentsWelcomeToDine: true,
   jainFoodAvailable: true,
   generatorBackup: '24/7 power backup',
   rightsOfAdmissionReserved: true,
+  adventureMinAge: 12,
+  nearestMetro: 'Huskur Road Metro, 2.5 km — Ola and Uber available from the station',
 } as const;
 
 /** ✅ Confirmed meal service times. */
@@ -120,6 +133,8 @@ export const MEAL_TIMES = {
 /** ✅ Confirmed Sunday brunch. */
 export const BRUNCH = {
   pricePerAdultINR: 1499,
+  /** Children 6–10 are charged the same rate as adults; below 5 free. */
+  childSameAsAdult: true,
   gstIncluded: false,
   childFreeUnder: 5,
   timings: '11:30 AM – 3:30 PM',
@@ -127,17 +142,43 @@ export const BRUNCH = {
   alcoholAvailable: true,
   alcoholChargedSeparately: true,
   bookingRequired: true,
+  bookingLeadTime: '2–3 days ahead is ideal; minimum 1 day prior',
+  headline: '35+ buffet dishes and 5+ live counters, with live music, a caricature artist and pottery.',
+  includes: ['35+ buffet delicacies', '5+ live food counters', 'Live music', 'Caricature artist', 'Pottery activities', 'Swimming pool and rain dance', 'Indoor, outdoor and adventure activities'],
 } as const;
 
 /** ✅ Confirmed corporate capability. */
 export const CORPORATE = {
-  meetingTheatrePax: 120,
-  meetingClusterPax: 70,
+  meetingTheatrePax: 100,
+  meetingClusterPax: 50,
+  meetingUShapePax: 50,
   teamActivityMaxPax: 90,
-  av: true, generator: true, wifi: true, airConditioning: true, breakoutSpaces: true,
-  transportArranged: true,
+  /** AV on site, exactly as confirmed: screen, microphones, PA, stage, podium. */
+  av: ['Screen', 'Microphones', 'PA system', 'Stage', 'Podium'],
+  generator: true, wifi: true, airConditioning: true, breakoutSpaces: true,
+  transportArranged: false,
   advanceNoticeDays: 3,
-  sampleAgendaAvailable: true,
+  teamBuildingNote: 'Facilitated team-building sessions run 1 to 1.5 hours depending on group size, for up to 90 participants.',
+  /** ✅ Corporate catering per head, exclusive of GST. Minimum 20 people. */
+  catering: {
+    breakfastOnly: 699,
+    workingLunchVeg: 1299,
+    workingLunchNonVeg: 1699,
+    teaBreakWithSnacks: 225,
+    fullDayWithDinnerVeg: 3499,
+    fullDayWithDinnerNonVeg: 3899,
+    minimumPax: 20,
+    gstIncluded: false,
+  },
+  /** Anonymised, real, confirmed by management. */
+  recentGroups: [
+    '180-person corporate day outing — 1 August 2026',
+    '400-person school picnic — 5 August 2026',
+    '180-person corporate event — 24 July 2026',
+    '175-person corporate day — 9 July 2026',
+    '150-person corporate event — 3 July 2026',
+    '200-person corporate day — 19 June 2026',
+  ],
 } as const;
 
 /**
@@ -147,26 +188,37 @@ export const CORPORATE = {
  * "3 wedding venues open" and asked to hold the Banquet Hall figures for now.
  */
 export const VENUES = [
-  { slug: 'main-lawn',    name: 'Main Lawn',    seated: 1000, floating: 2000, areaSqft: 10000,
+  // ✅ Head counts confirmed by the events team, 19 Aug 2026. Areas confirmed earlier.
+  { slug: 'main-lawn',    name: 'Main Lawn',    seated: 400, floating: 1000, areaSqft: 10000,
+    theatre: 400, uShape: 200, cluster: 200,
     suitableFor: ['Weddings', 'Receptions', 'Large corporate events', 'Sangeet'] },
-  { slug: 'poolside',     name: 'Poolside',     seated: 250,  floating: 350,  areaSqft: 15000,
-    suitableFor: ['Cocktail evenings', 'Pool parties', 'Birthdays', 'Mehendi'] },
-  { slug: 'patio-lawn',   name: 'Patio Lawn',   seated: 300,  floating: 500,  areaSqft: 5000,
+  { slug: 'poolside',     name: 'Poolside Lawn', seated: 800, floating: 2000, areaSqft: 15000,
+    theatre: 800, uShape: 400, cluster: 400,
+    suitableFor: ['Weddings', 'Large receptions', 'Cocktail evenings', 'Pool parties'] },
+  { slug: 'patio-lawn',   name: 'Patio Lawn',   seated: 250, floating: 350,  areaSqft: 5000,
+    theatre: 250, uShape: 125, cluster: 100,
     suitableFor: ['Haldi', 'Mehendi', 'Intimate weddings', 'Team lunches'] },
-  { slug: 'banquet-hall', name: 'Banquet Hall', seated: 600,  floating: 800,
+  { slug: 'banquet-hall', name: 'Banquet Hall', seated: 300, floating: 500,
     areaSqft: PENDING as number | Pending,
+    theatre: 300, uShape: 200, cluster: 150,
     suitableFor: ['Weddings', 'Conferences', 'Birthday parties', 'Air-conditioned events'] },
+  { slug: 'glass-house',  name: 'Glass House',  seated: 100, floating: 150,
+    areaSqft: PENDING as number | Pending,
+    theatre: 100, uShape: 50, cluster: 50,
+    suitableFor: ['Baby showers', 'Intimate functions', 'Private dinners'] },
 ] as const;
 
 /** What the venue permits — decision-critical, currently only documented on WedMeGood. */
 export const VENUE_POLICIES = [
-  { label: 'Outside catering permitted', allowed: true,  note: '25% royalty applies' },
-  { label: 'Outside decorators',         allowed: true,  note: '' },
-  { label: 'DJ and live music',          allowed: true,  note: 'Music until 11:00 PM' },
-  { label: 'Bar and alcohol service',    allowed: true,  note: 'Licensed 11:00 AM – 11:00 PM' },
-  { label: '24/7 power backup',          allowed: true,  note: '' },
-  { label: 'Wheelchair access',          allowed: true,  note: '' },
-  { label: 'Ample free parking',         allowed: true,  note: '' },
+  { label: 'In-house catering',            allowed: true,  note: 'Outside caterers only in very rare cases, with management approval' },
+  { label: 'Outside decorators',           allowed: true,  note: 'Partner decorators can also be recommended' },
+  { label: 'DJ and live music',            allowed: true,  note: 'Until 10:30 PM' },
+  { label: 'Bar and alcohol service',      allowed: true,  note: 'Licensed 11:00 AM – 11:00 PM. Outside alcohol not permitted' },
+  { label: 'Mandap setup and baraat entry',allowed: true,  note: '' },
+  { label: 'Green rooms',                  allowed: true,  note: 'Two rooms available' },
+  { label: '24/7 power backup',            allowed: true,  note: '' },
+  { label: 'Wheelchair access',            allowed: true,  note: '' },
+  { label: 'Ample free parking',           allowed: true,  note: '' },
 ] as const;
 
 /** ✅ Confirmed per-plate catering rates. GST is extra at 5%. */
@@ -180,9 +232,10 @@ export const CATERING = {
 } as const;
 
 export const SOCIAL = {
-  instagram: 'https://www.instagram.com/goldcoinsclubresort',  // ✅ from the tariff card
-  facebook: 'https://www.facebook.com/goldcoinsclub',          // ✅ from the tariff card
-  youtube: PENDING as string | Pending,                        // ⚠️ still needed
+  instagram: 'https://www.instagram.com/goldcoinsclub',           // ✅ corrected handle
+  facebook: 'https://www.facebook.com/share/1JSBhHTfzt/',          // ✅ confirmed
+  youtube: 'https://youtube.com/@goldcoinsclubresort',             // ✅ confirmed
+  linkedin: 'https://www.linkedin.com/company/goldcoinsclub/',     // ✅ confirmed
 } as const;
 
 /** Third-party profiles — used for sameAs schema and the reviews page. */

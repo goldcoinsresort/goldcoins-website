@@ -67,14 +67,15 @@ const lines = [
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
       <div>
-        <SectionHeader eyebrow="Since 1996" title="The one thing a new resort cannot buy"
+        <SectionHeader eyebrow={`Since ${PROPERTY.establishedYear}`} title="The one thing a new resort cannot buy"
           intro={`Anyone can build a lawn and a swimming pool. Nobody can buy ${years} years of finding out what actually goes wrong at a wedding for eight hundred people, or how to feed four hundred office colleagues without a queue.`} />
         <div class="prose-col space-y-4 text-[color:var(--color-ink-muted)]">
           <p>
-            {SITE.name} has been in Andapura, off Huskur Road, since {PROPERTY.establishedYear}. At that
-            point Electronic City was a young industrial estate rather than the district it is today.
-            The resort was here before most of its neighbours, and it has been running continuously
-            ever since.
+            {SITE.name} was founded in {PROPERTY.establishedYear} by Mr. Dayananda Reddy, on twelve
+            acres in Andapura, off Huskur Road. At that point Electronic City was a young industrial
+            estate rather than the district it is today. The resort was here before most of its
+            neighbours, and it has been running continuously ever since — around three lakh guests
+            now pass through in a year.
           </p>
           <p>
             That length of service is the honest reason to consider us over a newer property twice as

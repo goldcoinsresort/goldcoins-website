@@ -4,7 +4,7 @@ const path = Astro.url.pathname;
 const isHome = path === '/';
 const celebrate = [
   { href: '/weddings/', label: 'Weddings', blurb: 'Lawns for 2,000, banquet for 800' },
-  { href: '/corporate-team-outing/', label: 'Corporate Offsites', blurb: '20 to 500 people, 20 min from Electronic City' },
+  { href: '/corporate-team-outing/', label: 'Corporate Offsites', blurb: '20 to 500 people, 10 min from Electronic City' },
   { href: '/birthday-party-venue/', label: 'Birthday Parties', blurb: 'Poolside, lawn or banquet hall' },
   { href: '/family-get-together/', label: 'Family Get-Togethers', blurb: 'A whole day, not just a meal' },
   { href: '/pre-wedding-photoshoot/', label: 'Pre-Wedding Photoshoots', blurb: 'Lawns, water and heritage corners' },
@@ -18,10 +18,7 @@ const dine = [
   class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
   <div class="wrap-wide flex items-center justify-between gap-6 h-[72px] md:h-[88px]">
     <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label={`${SITE.name} home`}>
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" class="shrink-0">
-        <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-        <circle cx="16" cy="16" r="8"  fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </svg>
+      <img src="/images/brand/mark-512.png" alt="" width="34" height="34" class="shrink-0" />
       <span class="font-[family-name:var(--font-display)] text-[0.95rem] md:text-base leading-tight">
         Gold Coins<span class="block text-[0.6rem] tracking-[0.18em] uppercase opacity-70 font-[family-name:var(--font-body)]">Club &amp; Resort</span>
       </span>

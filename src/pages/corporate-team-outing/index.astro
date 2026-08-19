@@ -14,7 +14,7 @@ import SectionHeader from '@components/SectionHeader.astro';
 import Figure from '@components/Figure.astro';
 import Accordion from '@components/Accordion.astro';
 import CtaBand from '@components/CtaBand.astro';
-import { SITE, PROPERTY, VENUES, CATERING, CONTACT, waLink, formatINR, isPending } from '@config/site';
+import { SITE, PROPERTY, VENUES, CATERING, CORPORATE, CONTACT, waLink, formatINR, isPending } from '@config/site';
 import { FAQS } from '../../data/faqs';
 
 const corporateFaqs = FAQS.filter((f) => f.category === 'Corporate');
@@ -68,12 +68,12 @@ const tiers = [
 ];
 
 const avList = [
-  { k: 'Projector and screen', v: 'Can be arranged for the Banquet Hall. Some equipment is charged separately.' },
+  { k: 'Screen for presentations', v: 'A screen is set up in the Banquet Hall. Tell us your laptop and connector setup in advance so it is tested before the group arrives.' },
   { k: 'Microphones and sound system', v: 'Handheld and stand microphones, with a PA system for the hall and the lawns.' },
   { k: 'Air conditioning', v: 'The Banquet Hall is fully covered and air conditioned.' },
   { k: 'Power backup', v: 'Generator backup on site. Tell us the total load for heavy DJ, lighting or AV setups.' },
   { k: 'Wi-Fi', v: 'Available on the property. If your session depends on a live stream or a large upload, flag it in advance.' },
-  { k: 'Stage, podium and backdrop', v: 'Arranged on request, and normally handled along with your branding and decor vendor.' },
+  { k: 'Stage and podium', v: 'A stage and podium are available on site. Backdrops and branding are normally handled along with your decor vendor.' },
   { k: 'Breakout areas', v: 'The lawns and the poolside work as informal breakout spaces between sessions.' },
   { k: 'Parking', v: PROPERTY.parking + ' inside the campus, including space for buses and tempo travellers.' },
 ];
@@ -101,18 +101,16 @@ const teamBuilding = [
   },
 ];
 
+// This is the resort's own working itinerary, shared with corporate groups on enquiry.
 const agenda = [
-  { t: '9:00 AM', a: 'Buses arrive. Welcome tea, coffee and registration at the porch.' },
-  { t: '9:30 AM', a: 'Everyone seated in the Banquet Hall. Leadership address or kick-off.' },
-  { t: '10:15 AM', a: 'Business session one — quarterly review, training or strategy block.' },
-  { t: '11:15 AM', a: 'Tea break on the lawn. Fifteen minutes, and it gets people outdoors.' },
-  { t: '11:30 AM', a: 'Team-building block one. Outdoor games or a facilitated module on the Main Lawn.' },
-  { t: '1:00 PM', a: 'Buffet lunch. Larger groups eat in two batches so the counters keep moving.' },
-  { t: '2:00 PM', a: 'Pool and rain dance session. The point in the day where the hierarchy disappears.' },
-  { t: '3:30 PM', a: 'Team-building block two, or indoor games for anyone who wants a slower afternoon.' },
-  { t: '4:30 PM', a: 'Hi-tea and snacks.' },
-  { t: '5:00 PM', a: 'Awards, closing address and the group photograph on the lawn.' },
-  { t: '5:30 PM', a: 'Departure. Buses loaded and out before the Hosur Road evening peak thickens.' },
+  { t: '8:00 – 9:30 AM', a: 'Arrival and breakfast. Guests settle in and network over breakfast as the buses come in.' },
+  { t: '9:45 – 11:15 AM', a: 'Facilitated team-building and engagement session — collaboration, communication, leadership and problem-solving, scheduled straight after breakfast while energy is high.' },
+  { t: '11:15 AM – 1:00 PM', a: 'Recreation block. Swimming pool, indoor games, outdoor sports, adventure activities and informal team time, at each person’s own pace.' },
+  { t: '1:00 – 2:30 PM', a: 'Buffet lunch. Larger groups eat in batches so the counters keep moving.' },
+  { t: '2:30 – 3:30 PM', a: 'Free exploration — people drift back to the games, the lawns or the shade.' },
+  { t: '3:30 PM', a: 'Rain dance session. The point in the day where the hierarchy disappears.' },
+  { t: '4:30 – 5:30 PM', a: 'Hi-tea and refreshments. A dedicated networking break with tea, coffee and snacks.' },
+  { t: '5:30 – 6:00 PM', a: 'Wrap-up. Casual networking, the group photograph on the lawn, and buses loaded out before the Hosur Road evening peak thickens.' },
 ];
 
 const gallery = [
@@ -342,19 +340,22 @@ const serviceSchema = {
           <li class="flex gap-2"><span aria-hidden="true" class="text-[color:var(--color-gold)]">✓</span>Welcome tea and coffee, a mid-morning break and hi-tea built into the day</li>
           <li class="flex gap-2"><span aria-hidden="true" class="text-[color:var(--color-gold)]">✓</span>Bar on site. Alcohol is billed separately, per consumption or as a package</li>
         </ul>
-        {(!isPending(CATERING.vegPerPlate) || !isPending(CATERING.nonVegPerPlate)) && (
-          <div class="mt-8 card p-6">
-            <p class="eyebrow">Indicative plated catering rates</p>
-            <ul class="mt-3 space-y-1 text-[1.0625rem]">
-              {!isPending(CATERING.vegPerPlate) && <li>Vegetarian — from {formatINR(CATERING.vegPerPlate)} per plate{CATERING.gstIncluded ? '' : ' + GST'}</li>}
-              {!isPending(CATERING.nonVegPerPlate) && <li>Non-vegetarian — from {formatINR(CATERING.nonVegPerPlate)} per plate{CATERING.gstIncluded ? '' : ' + GST'}</li>}
-            </ul>
-            <p class="mt-3 text-sm text-[color:var(--color-ink-muted)]">
-              These are event catering rates and are a starting point, not your final quote. A day outing package
-              bundles meals into the per-head rate instead, which usually works out lower for a full-day group.
-            </p>
-          </div>
-        )}
+        <div class="mt-8 card p-6">
+          <p class="eyebrow">Corporate catering, per head</p>
+          <ul class="mt-3 space-y-1 text-[1.0625rem]">
+            <li>Breakfast only — {formatINR(CORPORATE.catering.breakfastOnly)}</li>
+            <li>Working lunch, vegetarian — {formatINR(CORPORATE.catering.workingLunchVeg)}</li>
+            <li>Working lunch, non-vegetarian — {formatINR(CORPORATE.catering.workingLunchNonVeg)}</li>
+            <li>Tea break with snacks — {formatINR(CORPORATE.catering.teaBreakWithSnacks)}</li>
+            <li>Full day with dinner, vegetarian — {formatINR(CORPORATE.catering.fullDayWithDinnerVeg)}</li>
+            <li>Full day with dinner, non-vegetarian — {formatINR(CORPORATE.catering.fullDayWithDinnerNonVeg)}</li>
+          </ul>
+          <p class="mt-3 text-sm text-[color:var(--color-ink-muted)]">
+            All rates are per person, exclusive of GST (5% extra), for a minimum of {CORPORATE.catering.minimumPax} people.
+            A day outing package bundles meals into the per-head rate instead, which usually works out lower for a
+            full-day group — these menus are for meetings and events that need catering on its own.
+          </p>
+        </div>
       </div>
       <div class="space-y-6">
         <Figure ratio="3/2" alt="Buffet counters laid out for a corporate lunch with live counters and staff serving" />
@@ -392,6 +393,12 @@ const serviceSchema = {
         days, the same agenda runs as sessions and team games on day one, dinner with a DJ, and a slow morning before
         check-out at {PROPERTY.checkOutDisplay} — see <a href="/stay/" class="font-medium text-[color:var(--color-gold)] underline">rooms and cottages</a>.
       </p>
+      <div class="mt-10 card p-6">
+        <p class="eyebrow">Groups we have hosted recently</p>
+        <ul class="mt-3 grid gap-x-8 gap-y-1 text-sm text-[color:var(--color-ink-muted)] sm:grid-cols-2">
+          {CORPORATE.recentGroups.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
     </div>
   </section>
 

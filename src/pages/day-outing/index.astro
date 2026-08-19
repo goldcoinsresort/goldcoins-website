@@ -70,13 +70,14 @@ const glance = [
 ];
 
 const itinerary = [
-  { when: 'On arrival', what: 'Reporting and welcome drink', detail: 'Register at the desk, collect your wristbands and settle in. Changing rooms are pointed out at this stage.' },
-  { when: 'Morning', what: 'Breakfast', detail: 'Breakfast is served in the dining area. Groups are seated together where the headcount allows.' },
-  { when: 'Late morning', what: 'Pool, rain dance and games', detail: 'The busiest part of the day. Rain dance runs in scheduled sessions, so ask the activity desk for the times on your date.' },
+  { when: '9:00 AM', what: 'Reporting and welcome', detail: 'The day runs 9:00 AM to 6:00 PM, weekends included. Register at the desk, settle in, and the changing rooms are pointed out at this stage.' },
+  { when: 'Morning', what: 'Breakfast (Adventure Retreat package)', detail: 'Breakfast is part of the Adventure Retreat package and is served in the dining area on arrival.' },
+  { when: 'Late morning', what: 'Pool and games', detail: 'The busiest part of the day. The pool, the lawns, and the indoor games hall all open up.' },
   { when: 'Midday', what: 'Buffet lunch', detail: 'Vegetarian and non-vegetarian buffet, cooked to your confirmed headcount.' },
   { when: 'Afternoon', what: 'Pool, lawns and indoor games', detail: 'Cricket, volleyball and throwball on the lawn, carrom, chess, table tennis and snooker indoors when the sun is high.' },
+  { when: '3:30 – 4:30 PM', what: 'Rain dance session', detail: 'The scheduled rain dance hour, with music. The part of the day most groups remember.' },
   { when: 'Late afternoon', what: 'Evening hi-tea', detail: 'Tea, coffee and snacks before the drive home.' },
-  { when: 'Evening', what: 'Departure', detail: 'Collect belongings from the changing rooms and settle any extras billed separately, such as adventure activities or the bar.' },
+  { when: 'By 6:00 PM', what: 'Departure', detail: 'Collect belongings from the changing rooms and settle any extras billed separately, such as the bar.' },
 ];
 
 const policies = [
@@ -286,7 +287,7 @@ const faqSchema = faqItems.length
     </div>
   </section>
 
-  <!-- Itinerary. [[CONFIRM]] the real reporting, meal and departure times with the resort team. -->
+  <!-- Itinerary — timings confirmed by management: 9 AM – 6 PM, rain dance 3:30–4:30 PM. -->
   <section class="section">
     <div class="wrap">
       <SectionHeader eyebrow="The shape of the day" title="Your day, hour by hour"

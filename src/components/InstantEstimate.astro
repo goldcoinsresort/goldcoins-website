@@ -26,7 +26,8 @@ const options = [
     id: 'sunday-brunch',
     label: 'Sunday Brunch',
     adult: BRUNCH.pricePerAdultINR,
-    child: null,
+    // Confirmed: children 6–10 pay the same rate as adults at brunch.
+    child: BRUNCH.pricePerAdultINR,
     unit: 'per person, 11:30 AM – 3:30 PM',
   },
 ];

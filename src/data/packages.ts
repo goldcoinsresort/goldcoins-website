@@ -1,12 +1,14 @@
 import type { DayOutPackage } from './types';
 
 /**
- * ✅ Premium and Adventure Retreat prices CONFIRMED by management (18 Aug 2026):
- *    Premium          ₹1,499 adult / ₹799 child   (without adventure games)
- *    Adventure Retreat ₹1,799 adult / ₹899 child   (with adventure games)
- *    GST is extra at 5%. Children below 5 are free; 6–10 charged the child rate.
- *    Included: lunch and hi-tea with snacks.
- * ⚠️ A third group/corporate tier is still to be supplied.
+ * ✅ CONFIRMED by management, 19 Aug 2026. All prices exclusive of 5% GST.
+ * Two packages only — there is no third tier and no minimum group size.
+ * Prices are the same on weekdays and weekends.
+ *
+ * Note: the sales team's WhatsApp quotes described ₹1,799 as the
+ * "with breakfast" package; management defines the difference as the
+ * adventure games. Both are reflected: Adventure Retreat includes breakfast
+ * AND the adventure games. ⚠️ Confirm this merge with the sales team.
  */
 export const PACKAGES: DayOutPackage[] = [
   {
@@ -17,16 +19,16 @@ export const PACKAGES: DayOutPackage[] = [
     pricePerChildINR: 799,
     gstIncluded: false,
     childAgeBand: '6 to 10 years. Children below 5 are free.',
-    headline: 'The full day, with everything most groups actually use.',
+    headline: 'The full day: lunch, hi-tea, the pool and every standard game.',
     inclusions: [
-      'Welcome drink on arrival',
-      'Breakfast',
       'Buffet lunch, veg and non-veg',
-      'Evening hi-tea',
+      'Evening hi-tea with snacks',
       'Swimming pool access',
-      'Rain dance',
-      'Indoor games',
-      'Outdoor games',
+      'Rain dance session (3:30 – 4:30 PM)',
+      'Cricket, football and basketball',
+      'Indoor badminton and pickleball',
+      'Table tennis, chess and carrom',
+      'Tug of war',
       'Free parking',
     ],
     extras: [],
@@ -40,31 +42,16 @@ export const PACKAGES: DayOutPackage[] = [
     pricePerChildINR: 899,
     gstIncluded: false,
     childAgeBand: '6 to 10 years. Children below 5 are free.',
-    headline: 'Everything in Premium, plus the adventure games.',
+    headline: 'Everything in Premium, plus breakfast and the adventure zone.',
     inclusions: [
       'Everything in the Premium Day Outing',
-      'Adventure games',
+      'Breakfast on arrival',
+      'Zipline',
+      'Sky cycling',
+      '20 rope activities',
+      'Wall climbing',
     ],
-    extras: ['Adventure activity inventory — see the activities list'],
+    extras: [],
     minGroupSize: 1,
-  },
-  {
-    slug: 'group-corporate',
-    name: 'Group & Corporate Day Outing',
-    tier: 3,
-    pricePerAdultINR: '__PENDING__',
-    pricePerChildINR: '__PENDING__',
-    gstIncluded: false,
-    childAgeBand: '__PENDING__',
-    headline: 'Built around a group. Rates by headcount, with a dedicated coordinator.',
-    inclusions: [
-      'Everything in the Adventure Retreat',
-      'Dedicated event coordinator',
-      'Reserved seating and dining area',
-      'Team activity facilitation',
-      'GST invoice for your finance team',
-    ],
-    extras: ['Meeting space', 'AV equipment', 'Transport coordination'],
-    minGroupSize: 20,
   },
 ];

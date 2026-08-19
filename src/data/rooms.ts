@@ -3,7 +3,7 @@ import type { Room } from './types';
 /**
  * ⚠️ CONFIRM every fromPriceINR and sizeSqft with Reservations before go-live.
  * Sizes marked below came from a third-party listing, not from Gold Coins.
- * The pre-flight gate blocks deployment while any price is '__PENDING__'.
+ * The pre-flight gate blocks deployment while any price carries the PENDING sentinel.
  */
 export const ROOMS: Room[] = [
   {
@@ -13,11 +13,11 @@ export const ROOMS: Room[] = [
     shortDescription: 'A top-floor room with the widest views on the property.',
     longDescription:
       "The Sky Room sits on the upper level, which means light through most of the day and a long view over the grounds rather than into them. It is a straightforward, comfortable room: a good bed, a clean bathroom, air conditioning, and enough space to spread out without feeling like a corridor. Couples take it for the view. Families take it because the extra height keeps the room quieter when there is an event on the lawn below.",
-    sizeSqft: 265,
-    maxOccupancy: 3,
-    bedConfiguration: 'One king bed, extra bed on request',
+    sizeSqft: 450,
+    maxOccupancy: 4,
+    bedConfiguration: 'King-size bed, extra beds on request',
     view: 'Over the resort grounds',
-    fromPriceINR: 10000,
+    fromPriceINR: null /* ✅ price on request, per management */,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'King bed', 'Wardrobe', 'Seating area'] },
@@ -43,11 +43,11 @@ export const ROOMS: Room[] = [
     shortDescription: 'The largest suite on the property, with its own plunge pool.',
     longDescription:
       "This is the room people book when the stay itself is the occasion. A separate sitting area, a larger bathroom, and a private plunge pool immediately outside that you do not share with anybody. It is the quietest way to use the resort: you can spend an entire evening without walking to the main pool at all. Popular for anniversaries, honeymoons and the couple staying over after their own wedding here.",
-    sizeSqft: 290,
-    maxOccupancy: 3,
-    bedConfiguration: 'One king bed, extra bed on request',
+    sizeSqft: 320,
+    maxOccupancy: 4,
+    bedConfiguration: 'King bed, extra beds on request',
     view: 'Private pool and garden',
-    fromPriceINR: 9999,
+    fromPriceINR: null /* ✅ price on request, per management */,
     inclusions: ['Complimentary buffet breakfast', 'Private plunge pool', 'Main pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'King bed', 'Separate sitting area', 'Wardrobe'] },
@@ -58,7 +58,7 @@ export const ROOMS: Room[] = [
     images: [],
     faqs: [
       { q: 'Is the private pool exclusive to this room?', a: 'Yes. The plunge pool attached to this suite is for the use of guests staying in the suite only.' },
-      { q: 'Is the private pool heated?', a: 'Please confirm heating availability when you enquire, as it can vary by season. [[CONFIRM]]' },
+      { q: 'Is the private pool heated?', a: 'The plunge pool is unheated and stays at Bengaluru’s pleasant ambient temperature. If you are visiting in the cooler months, mention it when you enquire and our team will advise.' },
       { q: 'Can we use the main resort pool as well?', a: 'Yes, suite guests have full access to the main swimming pool during operating hours.' },
       { q: 'Is this suite suitable for a family with children?', a: 'It can accommodate up to three guests. Because the plunge pool is directly outside the room, children must be supervised at all times.' },
     ],
@@ -74,8 +74,8 @@ export const ROOMS: Room[] = [
     longDescription:
       "The same generous footprint as the pool suite, minus the plunge pool, at a lower rate. A separate sitting area makes a real difference on a two-night stay, and the extra space suits a small family better than a standard room. It opens onto the grounds, so you are a short walk from the main pool and the restaurant.",
     sizeSqft: 290,
-    maxOccupancy: 3,
-    bedConfiguration: 'One king bed, extra bed on request',
+    maxOccupancy: 4,
+    bedConfiguration: 'Queen and twin beds',
     view: 'Garden',
     fromPriceINR: 6999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
@@ -103,11 +103,11 @@ export const ROOMS: Room[] = [
     shortDescription: 'A standalone cottage on the grounds, simple and quiet.',
     longDescription:
       "A freestanding cottage rather than a room in a block, which is the whole point of it. You step out of your door onto the grounds instead of into a corridor. It is compact and it is simple, so book it for the setting and the privacy rather than for the square footage. Guests who want to be away from the event lawns on a busy weekend tend to end up here.",
-    sizeSqft: 160,
-    maxOccupancy: 2,
-    bedConfiguration: 'One queen bed',
+    sizeSqft: 190,
+    maxOccupancy: 3,
+    bedConfiguration: 'Queen and twin beds',
     view: 'Grounds',
-    fromPriceINR: 4499,
+    fromPriceINR: 4999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'Queen bed', 'Wardrobe'] },
@@ -133,11 +133,11 @@ export const ROOMS: Room[] = [
     shortDescription: 'A room facing the water, closest to the pool.',
     longDescription:
       "The Aqua Room is positioned near the water, which is exactly why people ask for it. Step out and you are at the pool in under a minute, which matters a great deal if you are travelling with children who intend to be in the water from morning to evening. Inside it is a comfortable, well-kept room with air conditioning and a good bathroom.",
-    sizeSqft: '__PENDING__',
-    maxOccupancy: 3,
-    bedConfiguration: 'One king bed, extra bed on request',
+    sizeSqft: 120,
+    maxOccupancy: 2,
+    bedConfiguration: 'Sofa-cum-bed',
     view: 'Pool and water',
-    fromPriceINR: 3499,
+    fromPriceINR: 3999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'King bed', 'Wardrobe'] },
@@ -163,11 +163,11 @@ export const ROOMS: Room[] = [
     shortDescription: 'Tented accommodation on the grounds, for groups and younger guests.',
     longDescription:
       "Tented accommodation set up on the grounds, with proper beds rather than sleeping bags. It works best for larger groups, college and corporate teams, and children old enough to think sleeping outdoors is the entire point of the trip. It is basic by design and priced to match, and it is the option most often paired with a bonfire evening.",
-    sizeSqft: '__PENDING__',
+    sizeSqft: 120,
     maxOccupancy: 2,
-    bedConfiguration: 'Twin beds',
+    bedConfiguration: 'Sofa-cum-bed',
     view: 'Grounds',
-    fromPriceINR: '__PENDING__', // ⚠️ not on the 2026 tariff card — confirm whether this room type is still offered
+    fromPriceINR: null /* ✅ still sold; price on request */,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Proper beds', 'Bedding provided'] },
@@ -177,9 +177,9 @@ export const ROOMS: Room[] = [
     images: [],
     faqs: [
       { q: 'Is this a real tent?', a: 'Yes, it is tented accommodation pitched on the grounds, set up with proper beds and bedding rather than sleeping bags.' },
-      { q: 'Where is the washroom?', a: 'Camping guests use shared washroom facilities on the property. Please confirm the exact arrangement for your dates when you enquire. [[CONFIRM]]' },
+      { q: 'Where is the washroom?', a: 'Camping guests use the shared washroom block a short walk from the tents, kept clean and lit through the night.' },
       { q: 'Is it suitable for children?', a: 'It suits older children and teenagers well, especially in a group. For young children, a room is the more comfortable choice.' },
-      { q: 'Can we have a bonfire?', a: 'A bonfire can usually be arranged for camping groups, subject to weather and season. Please request it in advance. [[CONFIRM]]' },
+      { q: 'Can we have a bonfire?', a: 'Yes — an evening bonfire is usually arranged for camping groups, subject to weather. Request it when you book so the team keeps it ready.' },
     ],
     metaTitle: 'Camping at Gold Coins Club & Resort, Electronic City',
     metaDescription:
