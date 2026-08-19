@@ -264,8 +264,8 @@ export const ANALYTICS = {
 export const FORMS = {
   provider: 'bigin-webform',
   actionUrl: 'https://bigin.zoho.in/crm/WebForm',
-  xnQsjsdp: PENDING as string | Pending,
-  xmIwtLD: PENDING as string | Pending,
+  xnQsjsdp: '6d3c722784fcfffdbc75fad0f6e6780752bd5a722336a78821925c7ad42e8570',
+  xmIwtLD: 'cca7a672790fdfb3aebf71e13ebf940645607917eb2e265254311360528a2b2180d48b8e4d3c347807f3e5513d5ab6ae',
   /** Base64 of "Potentials" — read from the live form. */
   actionType: 'UG90ZW50aWFscw==',
   pipeline: 'Room Bookings Standard',
