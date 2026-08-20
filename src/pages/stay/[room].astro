@@ -82,6 +82,17 @@ const galleries: Record<string, { alt: string; ratio: string }[]> = {
 };
 const gallery = galleries[room.slug] ?? [];
 
+/* Hero poster per room — files live in /public/images/heroes/. */
+const heroPosters: Record<string, string> = {
+  'sky-room': '/images/heroes/sky-room-interior-gold-coins-resort-hero.jpg',
+  'suite-room-with-private-pool': '/images/heroes/suite-private-pool-aerial-gold-coins-resort-hero.jpg',
+  'suite-room': '/images/heroes/suite-room-building-gold-coins-resort-hero.jpg',
+  'heritage-cottage': '/images/heroes/heritage-cottage-path-gold-coins-resort-hero.jpg',
+  'aqua-room': '/images/heroes/aqua-rooms-water-court-dusk-gold-coins-resort-hero.jpg',
+  'camping-room': '/images/heroes/camping-rooms-walkway-gold-coins-resort-hero.jpg',
+};
+const heroPoster = heroPosters[room.slug];
+
 /* Two siblings — never a dead end. */
 const idx = ROOMS.findIndex((r) => r.slug === room.slug);
 const siblings = [ROOMS[(idx + 1) % ROOMS.length], ROOMS[(idx + 2) % ROOMS.length]];
@@ -154,7 +165,8 @@ const crumbs = [
     height="tall"
     h1={room.name}
     sub={room.shortDescription}
-    posterAlt={`Wide shot of the ${room.name} at ${SITE.name}, shot from the doorway in daylight`}
+    poster={heroPoster}
+    posterAlt={`Wide shot of the ${room.name} at ${SITE.name}`}
   >
     <Fragment slot="cta">
       <Btn href="/enquire/" variant="primary">Check availability</Btn>
