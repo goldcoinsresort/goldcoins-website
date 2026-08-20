@@ -12,7 +12,7 @@
  *
  * Run `npm run media` to generate the file names and optimise raw photographs.
  */
-import { altToSlug, pathToCategory, WIDTHS } from '@lib/imageSlug.mjs';
+import { altToSlug, pathToCategory } from '@lib/imageSlug.mjs';
 import { AVAILABLE } from '../data/imageIndex';
 
 interface Props {
@@ -37,9 +37,11 @@ const {
 const cat = category ?? pathToCategory(Astro.url.pathname);
 const slug = name ?? altToSlug(alt);
 const key = `${cat}/${slug}`;
-const has = src ? true : AVAILABLE.includes(key);
+const widths: number[] = AVAILABLE[key] ?? [];
+const has = src ? true : widths.length > 0;
 const base = `/images/${key}`;
-const srcset = (ext: string) => WIDTHS.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const fallbackW = widths.includes(1200) ? 1200 : (widths[widths.length - 1] ?? 1200);
+const srcset = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
 ---
 {has ? (
   src ? (
@@ -50,7 +52,7 @@ const srcset = (ext: string) => WIDTHS.map((w) => `${base}-${w}.${ext} ${w}w`).j
     <picture>
       <source type="image/avif" srcset={srcset('avif')} sizes={sizes} />
       <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
-      <img src={`${base}-1200.jpg`} srcset={srcset('jpg')} sizes={sizes} alt={alt}
+      <img src={`${base}-${fallbackW}.jpg`} srcset={srcset('jpg')} sizes={sizes} alt={alt}
         width="1200" height="900" class={`w-full h-full object-cover ${cls}`}
         style={`aspect-ratio:${ratio}`}
         loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'}
