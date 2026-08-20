@@ -28,6 +28,21 @@ const { title, description, ogImage, noindex, waContext = 'general', schema, bre
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date()); gtag('config', id);
+          /* The site's components report events with dataLayer.push({event: ...}),
+             which plain gtag.js ignores (that syntax is for Tag Manager). This
+             shim forwards every such push to GA4 as a real event, so WhatsApp
+             clicks, phone taps, form starts and leads all appear in Analytics. */
+          (function () {
+            var orig = window.dataLayer.push.bind(window.dataLayer);
+            window.dataLayer.push = function (x) {
+              if (x && typeof x === 'object' && !Array.isArray(x) && typeof x.event === 'string') {
+                var p = {}; for (var k in x) if (k !== 'event') p[k] = x[k];
+                gtag('event', x.event, p);
+                return window.dataLayer.length;
+              }
+              return orig(x);
+            };
+          })();
         </script>
       </>
     )}
