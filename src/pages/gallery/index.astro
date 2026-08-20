@@ -11,6 +11,7 @@ import Base from '@layouts/Base.astro';
 import Hero from '@components/Hero.astro';
 import Btn from '@components/Btn.astro';
 import SectionHeader from '@components/SectionHeader.astro';
+import VideoFigure from '@components/VideoFigure.astro';
 import Figure from '@components/Figure.astro';
 import CtaBand from '@components/CtaBand.astro';
 import { CONTACT, waLink } from '@config/site';
@@ -133,6 +134,43 @@ const total = groups.reduce((n, g) => n + g.shots.length, 0);
         <p class="mt-4">
           <a href={waLink('general')} target="_blank" rel="noopener noreferrer" data-wa="true" data-context="general" data-placement="gallery_note" class="text-sm font-medium underline hover:text-[color:var(--color-gold)]">Ask for photos of a specific space →</a>
         </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section-sm" id="film">
+    <div class="wrap">
+      <SectionHeader
+        level={2}
+        title="On film"
+        intro="Four short films shot on the property — the reception hall, the water court, the climbing wall and the whole campus from the air. Nothing loads until you press play."
+      />
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <VideoFigure
+          src="/videos/film-property-aerial-gold-coins.mp4"
+          poster="/images/film/film-property-aerial-gold-coins.jpg"
+          label="The resort from the air"
+          caption="The whole campus from directly above — cottages under the tree canopy, the pools, the courts and the lawns."
+        />
+        <VideoFigure
+          src="/videos/film-reception-interior-gold-coins.mp4"
+          poster="/images/film/film-reception-interior-gold-coins.jpg"
+          label="Reception and lounge"
+          caption="The reception hall, with the carved tree wall and the backlit stone counter."
+        />
+        <VideoFigure
+          src="/videos/film-water-court-koi-gold-coins.mp4"
+          poster="/images/film/film-water-court-koi-gold-coins.jpg"
+          label="The water court"
+          caption="The pillared corridor along the koi channel, where the Aqua Rooms open onto the water."
+        />
+        <VideoFigure
+          src="/videos/film-climbing-wall-gold-coins.mp4"
+          poster="/images/film/film-climbing-wall-gold-coins.jpg"
+          label="Climbing wall"
+          caption="One of the adventure activities included with a corporate outing or a full-day package."
+        />
       </div>
     </div>
   </section>
