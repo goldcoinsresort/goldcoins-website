@@ -297,7 +297,7 @@ export const AVAILABLE: Record<string, number[]> = {
   1200,
   1800
  ],
- "resort/exterior-suite-room-private-pool-dusk": [
+ "resort/exterior-suite-rooms-gold-coins-club-resort": [
   480,
   768,
   1200
@@ -339,12 +339,12 @@ export const AVAILABLE: Record<string, number[]> = {
   768,
   1200
  ],
- "stay-aqua-room/aqua-room-block-water-court-lit-night": [
+ "stay-aqua-room/aqua-room-king-bed-water-visible-through-window": [
   480,
   768,
   1200
  ],
- "stay-aqua-room/aqua-room-king-bed-water-visible-through-window": [
+ "stay-aqua-room/aqua-room-water-court-greenery-along-water": [
   480,
   768,
   1200
