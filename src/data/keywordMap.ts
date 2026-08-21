@@ -50,7 +50,14 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   { route: '/dine/', primary: 'restaurant near electronic city bangalore',
     secondary: ['bar near electronic city'], intent: 'transactional' },
 
-  { route: '/near/electronic-city/', primary: 'resort near electronic city for one day trip', secondary: [], intent: 'transactional' },
+  /* Retargeted 21 Aug from 'resort near electronic city for one day trip'.
+     Search Console shows that phrasing gets no impressions at all, while
+     'resorts near electronic city for day outing' pulled 198 impressions in 28
+     days at position 8.7 — the single largest non-brand opportunity the site
+     has, and the one term already close enough to page one to be worth moving. */
+  { route: '/near/electronic-city/', primary: 'resorts near electronic city for day outing',
+    secondary: ['resort near electronic city', 'family resorts near electronic city for day outing'],
+    intent: 'transactional' },
   { route: '/near/hosur-road/', primary: 'day out resort near hosur road', secondary: [], intent: 'transactional' },
   { route: '/near/bommasandra/', primary: 'resorts near bommasandra for day outing', secondary: [], intent: 'transactional' },
   { route: '/near/attibele/', primary: 'day outing near attibele', secondary: [], intent: 'transactional' },
