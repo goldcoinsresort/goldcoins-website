@@ -4,11 +4,13 @@ import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE } from './src/config/site.ts';
+import rehypeScrollableTables from './src/lib/rehype-scrollable-tables.mjs';
 
 export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
+  markdown: { rehypePlugins: [rehypeScrollableTables] },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [
     mdx(),

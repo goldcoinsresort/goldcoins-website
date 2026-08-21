@@ -167,3 +167,16 @@
   }
   .reveal{ opacity:1; transform:none; }
 }
+
+/* Wide tables inside prose (blog posts) scroll on their own instead of dragging
+   the whole page sideways on a phone. The wrapper is added by the
+   rehype-scrollable-tables plugin; the focus ring keeps the keyboard-reachable
+   scroll region visible when it is tabbed to. */
+.table-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.post table, .prose-col table { min-width: 32rem; }

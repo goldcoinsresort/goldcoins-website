@@ -5,8 +5,8 @@ interface Props { limit?: number }
 const { limit } = Astro.props;
 const rows = (limit ? DRIVE_TIMES.slice(0, limit) : DRIVE_TIMES).filter(r => !isPending(r.km));
 ---
-<div class="overflow-hidden border border-[color:var(--color-line)] bg-white">
-  <table class="w-full text-left text-[0.9375rem]">
+<div class="min-w-0 max-w-full overflow-x-auto border border-[color:var(--color-line)] bg-white">
+  <table class="w-full min-w-[440px] text-left text-[0.9375rem]">
     <caption class="sr-only">Distance and drive time to Gold Coins Club &amp; Resort</caption>
     <thead class="bg-[color:var(--color-canvas-alt)] text-xs uppercase tracking-[0.1em] text-[color:var(--color-ink-muted)]">
       <tr>
