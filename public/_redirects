@@ -72,3 +72,7 @@
 /category/*                                             /404.html                        410
 /product/*                                              /stay/                           301
 /room/*                                                 /stay/                           301
+
+# --- Gaps found in the 21 Aug SEO audit against the live WordPress sitemap ----
+/restaurant-in-bangalore                                /dine/                           301
+/blog-pre-wedding-photoshoot-resort-bangalore           /pre-wedding-photoshoot/         301
