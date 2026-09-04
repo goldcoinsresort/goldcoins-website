@@ -73,6 +73,11 @@ const { title, description, ogImage, noindex, waContext = 'general', schema, bre
         if (el && el.classList.contains('grid')) {
           const vis = Array.from(el.children).filter((k) => !(k as HTMLElement).hidden);
           if (vis.length === 1) (el as HTMLElement).style.gridTemplateColumns = '1fr';
+        } else if (el && s.parentElement === el && !(el as HTMLElement).hidden) {
+          /* The slot sits beside real content (a card image spot). Show it as
+             a quiet branded panel so the card does not gape while the
+             photograph is awaited — the photo replaces it automatically. */
+          s.hidden = false;
         }
       });
 

@@ -191,3 +191,15 @@
 :is(li, div, figure, aside):has(> span[data-photo-slot]):not(:has(> *:not(span[data-photo-slot]))) {
   display: none !important;
 }
+
+/* A slot the page script chose to show (it sits beside real card content):
+   a quiet branded panel with the resort mark, in place of the photograph. */
+span.photo-tbd:not([hidden]) {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  background: linear-gradient(150deg, var(--color-canvas-alt, #EFE8D8) 0%, #E9DfC8 55%, #E4D6BB 100%);
+}
+span.photo-tbd:not([hidden])::after {
+  content: ''; width: 64px; height: 64px; opacity: .3;
+  background: url('/favicon.svg') center / contain no-repeat;
+}

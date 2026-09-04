@@ -3,6 +3,9 @@
  * 112 photograph(s) currently available; value = generated widths.
  */
 export const AVAILABLE: Record<string, number[]> = {
+ "resort/birthday-party-set-poolside-decoration": [
+  480
+ ],
  "about/aerial-elevated-whole-campus-pool-main-lawn-banquet": [
   480,
   768,

@@ -62,5 +62,5 @@ const srcset = (ext: string) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).j
     </picture>
   )
 ) : (
-  <span hidden aria-hidden="true" data-photo-slot={key} data-photo-alt={alt}></span>
+  <span hidden aria-hidden="true" data-photo-slot={key} data-photo-alt={alt} class="photo-tbd" style={`aspect-ratio:${ratio}`}></span>
 )}
