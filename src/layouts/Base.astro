@@ -57,6 +57,25 @@ const { title, description, ogImage, noindex, waContext = 'general', schema, bre
 
     <script>
       window.dataLayer = window.dataLayer || [];
+
+      // Photographs not yet supplied render as hidden <span data-photo-slot>
+      // markers. Hide any container left holding only markers, and when a
+      // split band's photo column is gone, let the text run full width.
+      // Everything here stops matching by itself once the photo files exist.
+      document.querySelectorAll('span[data-photo-slot]').forEach((s) => {
+        let el = s.parentElement;
+        while (el && el !== document.body) {
+          const kids = Array.from(el.children);
+          if (!kids.every((k) => k.matches('span[data-photo-slot]') || (k as HTMLElement).hidden)) break;
+          (el as HTMLElement).hidden = true;
+          el = el.parentElement;
+        }
+        if (el && el.classList.contains('grid')) {
+          const vis = Array.from(el.children).filter((k) => !(k as HTMLElement).hidden);
+          if (vis.length === 1) (el as HTMLElement).style.gridTemplateColumns = '1fr';
+        }
+      });
+
       // Scroll reveal — never applied above the fold.
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e, i) => {

@@ -4,6 +4,7 @@
  * the poster image is all that loads, so a page of these costs no more than
  * a page of photographs.
  */
+import { SITE } from '@config/site';
 interface Props {
   src: string;
   poster: string;
@@ -12,6 +13,21 @@ interface Props {
   ratio?: string;
 }
 const { src, poster, label, caption, ratio = '16/9' } = Astro.props;
+
+/* Each clip declares itself so the gallery is indexable as video, not just as
+   a page that happens to contain some. */
+const abs = (u: string) => new URL(u, SITE.url).href;
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: label,
+  description: caption || label,
+  thumbnailUrl: [abs(poster)],
+  contentUrl: abs(src),
+  uploadDate: '2026-08-20',
+  isFamilyFriendly: true,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
 ---
 <figure class="vf">
   <div class="vf__frame" style={`aspect-ratio:${ratio}`}>
@@ -27,6 +43,7 @@ const { src, poster, label, caption, ratio = '16/9' } = Astro.props;
     </button>
   </div>
   {caption && <figcaption class="vf__cap">{caption}</figcaption>}
+  <script type="application/ld+json" set:html={JSON.stringify(videoLd)} />
 </figure>
 
 <style>

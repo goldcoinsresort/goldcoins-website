@@ -49,12 +49,13 @@ export interface Menu {
 export const RESTAURANT_MENU: Menu = {
   name: 'Restaurant Menu',
   note:
-    'Lunch & Dinner: 12.00 PM to 3.00 PM & 7.00 PM to 11.00 PM. Evening Menu: 3.00 PM to 7.00 PM. ' +
-    'Items subject to availability. Kindly allow 20-25 minutes for the preparation of your order. GST as applicable.',
+    'Lunch and dinner 12.00 to 3.00 and 7.00 to 11.00. The evening menu runs between, 3.00 to 7.00. ' +
+    'Everything is cooked to order, so allow twenty to twenty-five minutes. Items are subject to availability. ' +
+    'We do not print prices here — the card at the table is always current. Ask us on WhatsApp if you are planning ahead.',
   sections: [
     {
       title: 'Soup - Veg',
-      note: 'All soups in this section are priced at 140',
+      note: 'Bowls to start with, from a clear ginger shorba to something thicker and creamier.',
       items: [
         {
           name: 'Adrak Ka Shorba',
@@ -109,7 +110,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Soup - Non Veg',
-      note: 'All soups in this section are priced at 160',
+      note: 'Chicken and mutton broths, some clear and warming, some rich enough to be a small meal.',
       items: [
         {
           name: 'Lung Fung Chicken Soup',
@@ -159,6 +160,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Salads - Veg',
+      note: 'Cold, crisp and simple — the plates people reach for between a swim and lunch.',
       items: [
         {
           name: 'Waldorf Veg Salad',
@@ -189,6 +191,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Salads - Non Veg',
+      note: 'Chicken and fish, dressed and served cold.',
       items: [
         {
           name: 'Hawaiian Chicken Salad',
@@ -207,6 +210,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Vegetarian',
+      note: 'The plates that arrive first and disappear fastest.',
       items: [
         {
           name: 'Kaju Mushroom',
@@ -237,6 +241,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Indian & Tandoor (Vegetarian)',
+      note: 'Straight off the tandoor — paneer, mushroom and vegetables cooked hard and fast against the clay.',
       items: [
         {
           name: 'Paneer Tikka',
@@ -290,6 +295,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Continental (Vegetarian)',
+      note: 'Fried, crumbed and grilled — the familiar things, done properly.',
       items: [
         {
           name: 'Corn Cheese Ball',
@@ -308,6 +314,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Oriental (Vegetarian)',
+      note: 'Wok-tossed and sauced, from mild garlic to a chilli that means it.',
       items: [
         {
           name: 'Stir Fried Mushroom & Spinach',
@@ -361,6 +368,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Non Vegetarian',
+      note: 'Chicken, mutton and prawn, before the main plates arrive.',
       items: [
         {
           name: 'Telangana Kodi Vepudu',
@@ -390,6 +398,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Tandoor (Non Vegetarian)',
+      note: 'Marinated overnight, then finished in the tandoor and brought out still smoking.',
       items: [
         {
           name: 'Chicken Tikka',
@@ -448,6 +457,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Starters - Oriental (Non Vegetarian)',
+      note: 'Chicken and prawn through the wok, in sauces that range from gentle to fierce.',
       items: [
         {
           name: 'Chicken - Manchurian / Chilli / Dragon',
@@ -483,6 +493,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'North Indian (Vegetarian)',
+      note: 'The gravies a table shares — paneer, vegetables and lentils, with bread to sweep the bowl.',
       items: [
         {
           name: 'Paneer Khurchan',
@@ -573,6 +584,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Dal',
+      note: 'Slow lentils. The dish everything else on the table is measured against.',
       items: [
         {
           name: 'Dal Makhani',
@@ -597,6 +609,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Oriental (Vegetarian)',
+      note: 'Vegetable mains in Chinese and South-East Asian sauces, meant to be eaten with rice or noodles.',
       items: [
         {
           name: 'Mushroom with Choice of Sauce',
@@ -604,7 +617,10 @@ export const RESTAURANT_MENU: Menu = {
           priceINR: 260,
           veg: true,
         },
-        { name: 'Baby Corn with Garlic Sauce', priceINR: 240, veg: true },
+        {
+          name: 'Baby Corn with Garlic Sauce',
+          description: 'Crisp baby corn tossed through a glossy garlic sauce.',
+          priceINR: 240, veg: true },
         {
           name: 'Veg Balls with Choice of Sauce',
           description: 'Manchurian / hot garlic / Szechwan / sweet & sour sauce.',
@@ -627,6 +643,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Sizzler - Non Veg Sizzler',
+      note: 'Brought to the table on a hot iron plate, still spitting.',
       items: [
         {
           name: 'Shahjahani Sizzler',
@@ -639,6 +656,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Sizzler - Veg Sizzler',
+      note: 'The same hot plate, the same theatre, without the meat.',
       items: [
         {
           name: 'Pasta & Vegetable Sizzler',
@@ -650,6 +668,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Non Vegetarian',
+      note: 'Chicken, mutton, fish and prawn mains.',
       items: [
         {
           name: 'Andhra Kodi Kura',
@@ -679,6 +698,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'North Indian (Non Vegetarian)',
+      note: 'Butter chicken, roghan josh and the rest of the gravies that built the North Indian table.',
       items: [
         {
           name: 'Anda Champ Masala',
@@ -764,30 +784,54 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Oriental (Non Vegetarian)',
+      note: 'Chicken, prawn and fish through the wok, sauced and served hot.',
       items: [
         {
           name: 'Chicken with Hong Kong / Szechwan / Garlic / Chilli Sauce',
+          description: 'Your choice of four sauces, from the gentle to the genuinely hot.',
           priceINR: 320,
           veg: false,
         },
-        { name: 'Chicken Manchurian', priceINR: 320, veg: false },
+        {
+          name: 'Chicken Manchurian',
+          description: 'The Indo-Chinese standard — fried chicken in a dark, tangy, garlicky gravy.',
+          priceINR: 320, veg: false },
         {
           name: 'Pepper Wrapped Chicken',
           description: 'Tender pieces of chicken marinated with black pepper wrapped with light soya sauce.',
           priceINR: 320,
           veg: false,
         },
-        { name: 'Chicken with Hunan / Lemon Sauce', priceINR: 320, veg: false },
+        {
+          name: 'Chicken with Hunan / Lemon Sauce',
+          description: 'Hunan for heat and depth, lemon for something brighter and sharper.',
+          priceINR: 320, veg: false },
       ],
     },
     {
       title: 'Indian Breads',
+      note: 'From the tandoor as you order them — plain, stuffed, buttered.',
       items: [
-        { name: 'Roti - Pudina / Methi / Pyaz', priceINR: 50, veg: true },
-        { name: 'Naan / Kulcha - Plain', priceINR: 70, veg: true },
-        { name: 'Naan / Kulcha - Stuffed / Paneer / Kashmiri / Butter', priceINR: 80, veg: true },
-        { name: 'Paratha - Stuffed / Paneer / Masala / Butter', priceINR: 80, veg: true },
-        { name: 'Rumali Roti', priceINR: 70, veg: true },
+        {
+          name: 'Roti - Pudina / Methi / Pyaz',
+          description: 'Whole wheat roti worked through with mint, fenugreek or onion.',
+          priceINR: 50, veg: true },
+        {
+          name: 'Naan / Kulcha - Plain',
+          description: 'Soft, blistered and straight off the tandoor wall.',
+          priceINR: 70, veg: true },
+        {
+          name: 'Naan / Kulcha - Stuffed / Paneer / Kashmiri / Butter',
+          description: 'Filled and folded before baking — paneer, or the sweeter Kashmiri version with nuts and fruit.',
+          priceINR: 80, veg: true },
+        {
+          name: 'Paratha - Stuffed / Paneer / Masala / Butter',
+          description: 'Layered, flaky and substantial enough to be a meal beside a bowl of dal.',
+          priceINR: 80, veg: true },
+        {
+          name: 'Rumali Roti',
+          description: 'Stretched paper-thin and folded like a handkerchief, which is what the name means.',
+          priceINR: 70, veg: true },
         {
           name: 'Baby Tokri',
           description: 'An assortment of 6 varieties of mini Indian breads.',
@@ -798,8 +842,12 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Rice & Noodles - Vegetarian',
+      note: 'Biryanis, fried rice and noodles, either as a base or as the meal itself.',
       items: [
-        { name: 'Ethnic Rice - Gongura', priceINR: 210, veg: true },
+        {
+          name: 'Ethnic Rice - Gongura',
+          description: 'Rice cooked with gongura, the sour sorrel leaf that Andhra kitchens are built on.',
+          priceINR: 210, veg: true },
         {
           name: 'Pulao - Cashew / Jeera / Veg',
           description:
@@ -820,7 +868,10 @@ export const RESTAURANT_MENU: Menu = {
           priceINR: 210,
           veg: true,
         },
-        { name: 'Veg Fried Rice - Plain / Szechwan', priceINR: 220, veg: true },
+        {
+          name: 'Veg Fried Rice - Plain / Szechwan',
+          description: 'Plain, or fired up with Szechwan chilli.',
+          priceINR: 220, veg: true },
         {
           name: 'Veg Noodles - Hakka / Singapore / Szechwan',
           description: 'Fresh noodles preparation with exotic vegetables and choice of flavours.',
@@ -843,10 +894,20 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Rice & Noodles - Non Vegetarian',
+      note: 'Chicken, egg and prawn, folded through rice or noodles.',
       items: [
-        { name: 'Fried Rice - Egg', priceINR: 230, veg: false },
-        { name: 'Fried Rice - Chicken', priceINR: 249, veg: false },
-        { name: 'Fried Rice - Mixed', priceINR: 280, veg: false },
+        {
+          name: 'Fried Rice - Egg',
+          description: 'Wok-tossed rice with egg folded through it.',
+          priceINR: 230, veg: false },
+        {
+          name: 'Fried Rice - Chicken',
+          description: 'Rice tossed hard in the wok with chicken and spring onion.',
+          priceINR: 249, veg: false },
+        {
+          name: 'Fried Rice - Mixed',
+          description: 'Chicken, prawn and egg, all in the one wok.',
+          priceINR: 280, veg: false },
         {
           name: 'Mee Goreng',
           description:
@@ -854,9 +915,18 @@ export const RESTAURANT_MENU: Menu = {
           priceINR: 280,
           veg: false,
         },
-        { name: 'Noodles - Egg', priceINR: 230, veg: false },
-        { name: 'Noodles - Chicken', priceINR: 250, veg: false },
-        { name: 'Noodles - Mixed', priceINR: 280, veg: false },
+        {
+          name: 'Noodles - Egg',
+          description: 'Hakka noodles with egg through them.',
+          priceINR: 230, veg: false },
+        {
+          name: 'Noodles - Chicken',
+          description: 'Noodles tossed with chicken and vegetables.',
+          priceINR: 250, veg: false },
+        {
+          name: 'Noodles - Mixed',
+          description: 'The full mix — chicken, prawn and egg.',
+          priceINR: 280, veg: false },
         {
           name: 'American Chop Suey - Non Veg',
           description: 'Crispy noodles blended with chicken and your choice of sauces.',
@@ -867,6 +937,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Continental / Italian - Vegetarian',
+      note: 'Pasta, pizza and grills for anyone who has had enough spice for one day.',
       items: [
         {
           name: 'Baked Spinach Au Gratin',
@@ -902,6 +973,7 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Continental / Italian - Non Vegetarian',
+      note: 'Chicken and fish, grilled or in pasta, on the plainer side of the menu.',
       items: [
         {
           name: 'Fusilli Chicken Arrabbiata',
@@ -933,41 +1005,85 @@ export const RESTAURANT_MENU: Menu = {
     },
     {
       title: 'Dessert',
+      note: 'The last course, and the one children negotiate for first.',
       items: [
-        { name: 'Gulab Jamun (2 Nos)', priceINR: 140, veg: true },
-        { name: 'Rasgulla', priceINR: 160, veg: true },
-        { name: 'Mini Shahi Falooda', priceINR: 180, veg: true },
-        { name: 'Chocolate Sundae', priceINR: 180, veg: true },
+        {
+          name: 'Gulab Jamun (2 Nos)',
+          description: 'Warm, syrup-soaked and served two to a bowl.',
+          priceINR: 140, veg: true },
+        {
+          name: 'Rasgulla',
+          description: 'Spongy cheese dumplings in light sugar syrup, served chilled.',
+          priceINR: 160, veg: true },
+        {
+          name: 'Mini Shahi Falooda',
+          description: 'Rose syrup, vermicelli, basil seeds and ice cream in a glass.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Chocolate Sundae',
+          description: 'Ice cream, chocolate sauce and nuts.',
+          priceINR: 180, veg: true },
         {
           name: 'Exotic Ice Creams',
           description: 'Butterscotch / chocolate / pista.',
           priceINR: 160,
           veg: true,
         },
-        { name: 'Fruit Salad with Ice Cream', priceINR: 160, veg: true },
-        { name: 'Chocolate Crepe', priceINR: 160, veg: true },
+        {
+          name: 'Fruit Salad with Ice Cream',
+          description: 'Cut seasonal fruit under a scoop of vanilla.',
+          priceINR: 160, veg: true },
+        {
+          name: 'Chocolate Crepe',
+          description: 'A thin pancake folded around warm chocolate.',
+          priceINR: 160, veg: true },
       ],
     },
     {
       title: 'Evening Menu - Vegetarian',
-      note: '3.00 PM to 7.00 PM',
+      note: 'Between lunch and dinner the kitchen keeps a shorter list going — snacks to eat by the pool without sitting down to a full meal. 3.00 PM to 7.00 PM',
       items: [
-        { name: 'Grilled Sandwiches - Veg / Cheese', priceINR: 200, veg: true },
-        { name: 'French Fries', priceINR: 160, veg: true },
-        { name: 'Peanut Masala', priceINR: 180, veg: true },
-        { name: 'Paneer Finger', priceINR: 240, veg: true },
-        { name: 'Cheese Cherry Pineapple', priceINR: 200, veg: true },
-        { name: 'Mini Aloo Bonda (4 Nos)', priceINR: 180, veg: true },
-        { name: 'Bajji - Onion / Potato / Capsicum', priceINR: 180, veg: true },
-        { name: 'Masala Papad (Roasted / Fried)', priceINR: 150, veg: true },
+        {
+          name: 'Grilled Sandwiches - Veg / Cheese',
+          description: 'Pressed hot, cut on the diagonal.',
+          priceINR: 200, veg: true },
+        {
+          name: 'French Fries',
+          description: 'Salted, and gone before they cool.',
+          priceINR: 160, veg: true },
+        {
+          name: 'Peanut Masala',
+          description: 'Peanuts tossed with raw onion, tomato, lime and chilli. The classic thing to eat beside a cold beer.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Paneer Finger',
+          description: 'Batons of paneer, crumbed and fried.',
+          priceINR: 240, veg: true },
+        {
+          name: 'Cheese Cherry Pineapple',
+          description: 'Cheese, glace cherry and pineapple on a stick — the old club snack, unapologetically.',
+          priceINR: 200, veg: true },
+        {
+          name: 'Mini Aloo Bonda (4 Nos)',
+          description: 'Spiced potato in a gram flour shell, fried small, four to a plate.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Bajji - Onion / Potato / Capsicum',
+          description: 'Sliced, dipped in gram flour batter and fried. Best in the rain.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Masala Papad (Roasted / Fried)',
+          description: 'Papad under chopped onion, tomato and coriander.',
+          priceINR: 150, veg: true },
       ],
     },
     {
       title: 'Evening Menu - Non Vegetarian',
-      note: '3.00 PM to 7.00 PM',
+      note: 'The same quiet hours, with chicken and egg on the list. 3.00 PM to 7.00 PM',
       items: [
         {
           name: 'Omelette - Plain / Masala',
+          description: 'Two eggs, plain or with onion and green chilli.',
           priceINR: 160,
           veg: false,
           variants: [
@@ -975,23 +1091,56 @@ export const RESTAURANT_MENU: Menu = {
             { label: 'Masala', priceINR: 180 },
           ],
         },
-        { name: 'Spanish Omelette', priceINR: 190, veg: false },
-        { name: 'Grilled Chicken Sandwich', priceINR: 240, veg: false },
-        { name: 'Chicken Pakora', priceINR: 290, veg: false },
-        { name: 'Egg Bonda (4 Nos)', priceINR: 199, veg: false },
+        {
+          name: 'Spanish Omelette',
+          description: 'Thicker and set with potato, cut in wedges.',
+          priceINR: 190, veg: false },
+        {
+          name: 'Grilled Chicken Sandwich',
+          description: 'Grilled chicken pressed between toast.',
+          priceINR: 240, veg: false },
+        {
+          name: 'Chicken Pakora',
+          description: 'Chicken in a spiced gram flour batter, fried until crisp.',
+          priceINR: 290, veg: false },
+        {
+          name: 'Egg Bonda (4 Nos)',
+          description: 'Boiled egg in spiced batter, fried whole.',
+          priceINR: 199, veg: false },
       ],
     },
     {
       title: 'Evening Menu - Beverages',
-      note: '3.00 PM to 7.00 PM',
+      note: 'Coffee, shakes and juice through the afternoon. 3.00 PM to 7.00 PM',
       items: [
-        { name: 'Seasonal Fresh Fruit Juice', priceINR: 180, veg: true },
-        { name: 'Milkshakes - Vanilla / Strawberry / Chocolate / Butterscotch', priceINR: 180, veg: true },
-        { name: 'Cold Coffee with Ice Cream', priceINR: 180, veg: true },
-        { name: 'Lassi - Sweet / Salt', priceINR: 120, veg: true },
-        { name: 'Hot Chocolate / Horlicks', priceINR: 120, veg: true },
-        { name: 'Coffee / Tea / Milk', priceINR: 60, veg: true },
-        { name: 'Fresh Lime Water', priceINR: 120, veg: true },
+        {
+          name: 'Seasonal Fresh Fruit Juice',
+          description: 'Whatever is ripe that week, pressed to order.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Milkshakes - Vanilla / Strawberry / Chocolate / Butterscotch',
+          description: 'Thick, cold and blended to order.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Cold Coffee with Ice Cream',
+          description: 'Cold coffee with a scoop floating in it.',
+          priceINR: 180, veg: true },
+        {
+          name: 'Lassi - Sweet / Salt',
+          description: 'Churned yoghurt, sweet or salted.',
+          priceINR: 120, veg: true },
+        {
+          name: 'Hot Chocolate / Horlicks',
+          description: 'Hot and milky, for the end of a long day in the water.',
+          priceINR: 120, veg: true },
+        {
+          name: 'Coffee / Tea / Milk',
+          description: 'The ordinary essentials, served all day.',
+          priceINR: 60, veg: true },
+        {
+          name: 'Fresh Lime Water',
+          description: 'Lime, water, sugar or salt. Still the best thing after an afternoon in the sun.',
+          priceINR: 120, veg: true },
       ],
     },
   ],
@@ -1000,25 +1149,54 @@ export const RESTAURANT_MENU: Menu = {
 export const BAR_MENU: Menu = {
   name: 'Bar Menu',
   note:
-    'Gold Coins Club & Resort, No. 45/1, Andapura, Off Huskur Road, Electronic City Phase II, Anekal Taluk, Bengaluru, Karnataka - 560100. ' +
-    'The bar menu prints no statement about GST, service charge or service timings.',
+    'Beer, spirits and wine by the peg, the bottle and the glass, alongside a mocktail list for anyone not drinking. ' +
+    'Prices are not printed here; ask at the bar. Served to residents and day guests alike.',
   sections: [
     {
       title: 'Cold Beverages',
+      note: 'Juices, sodas and water, cold and uncomplicated.',
       items: [
-        { name: 'Canned Juice', priceINR: 220 },
-        { name: 'Fresh Lime Juice', priceINR: 100 },
-        { name: 'Fresh Lime Soda', priceINR: 100 },
-        { name: 'Soda (1/2 Ltr)', priceINR: 60 },
-        { name: 'Mineral Water (1 Ltr)', priceINR: 40 },
-        { name: 'Soft Drinks (600 ml)', priceINR: 120 },
-        { name: 'Fresh Seasonal Fruits Juice', priceINR: 200 },
-        { name: 'Tonic Water', priceINR: 100 },
-        { name: 'Ginger Ale', priceINR: 120 },
+        {
+          name: 'Canned Juice',
+          description: 'Chilled, by the can.',
+          priceINR: 220 },
+        {
+          name: 'Fresh Lime Juice',
+          description: 'Squeezed to order, sweet or salted.',
+          priceINR: 100 },
+        {
+          name: 'Fresh Lime Soda',
+          description: 'The same, with soda for the fizz.',
+          priceINR: 100 },
+        {
+          name: 'Soda (1/2 Ltr)',
+          description: 'Plain soda, half a litre.',
+          priceINR: 60 },
+        {
+          name: 'Mineral Water (1 Ltr)',
+          description: 'Sealed bottle, one litre.',
+          priceINR: 40 },
+        {
+          name: 'Soft Drinks (600 ml)',
+          description: 'The usual bottles, cold.',
+          priceINR: 120 },
+        {
+          name: 'Fresh Seasonal Fruits Juice',
+          description: 'Pressed from whatever the season is giving.',
+          priceINR: 200 },
+        {
+          name: 'Tonic Water',
+          description: 'For gin, or on its own over ice.',
+          priceINR: 100 },
+        {
+          name: 'Ginger Ale',
+          description: 'Dry, gingery and good with whisky.',
+          priceINR: 120 },
       ],
     },
     {
       title: 'Mocktail',
+      note: 'Everything a cocktail is, minus the alcohol — mixed to order, not poured from a bottle.',
       items: [
         {
           name: 'Virgin Mojito',
@@ -1059,6 +1237,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Imported Beer (330 ml)',
+      note: 'A short imported list, kept cold.',
       items: [
         { name: 'Hoegaarden Beer', priceINR: 375, variants: [{ label: '330 ml', priceINR: 375 }] },
         { name: 'Corona Beer', priceINR: 375, variants: [{ label: '330 ml', priceINR: 375 }] },
@@ -1066,6 +1245,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Domestic Beer (330 ml)',
+      note: 'The familiar Indian labels, by the bottle.',
       items: [
         { name: 'Kingfisher Premium', priceINR: 220, variants: [{ label: '330 ml', priceINR: 220 }] },
         { name: 'Kingfisher Strong', priceINR: 230, variants: [{ label: '330 ml', priceINR: 230 }] },
@@ -1081,6 +1261,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Domestic Beer - 500 ml Can',
+      note: 'The same labels in the larger can.',
       items: [
         { name: 'KF Can Premium', priceINR: 310, variants: [{ label: '500 ml can', priceINR: 310 }] },
         { name: 'KF Can Strong', priceINR: 330, variants: [{ label: '500 ml can', priceINR: 330 }] },
@@ -1091,6 +1272,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Domestic Beer - 650 ml Can',
+      note: 'The big cans, for a table rather than a person.',
       items: [
         { name: 'KF Strong', priceINR: 360, variants: [{ label: '650 ml', priceINR: 360 }] },
         { name: 'KF Ultra Max Premium', priceINR: 430, variants: [{ label: '650 ml', priceINR: 430 }] },
@@ -1109,6 +1291,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Bacardi Breezer',
+      note: 'Sweet, light and low on alcohol.',
       items: [
         {
           name: 'Breezer',
@@ -1119,6 +1302,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Breezer (275 ml)',
+      note: 'The full run of flavours, chilled.',
       items: [
         { name: 'Breezer Cranberry', priceINR: 300, variants: [{ label: '275 ml', priceINR: 300 }] },
         { name: 'Breezer Lime', priceINR: 300, variants: [{ label: '275 ml', priceINR: 300 }] },
@@ -1132,6 +1316,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Bacardi+ (275 ml)',
+      note: 'The stronger version of the same bottle.',
       items: [
         { name: 'Bacardi Cranberry', priceINR: 295, variants: [{ label: '275 ml', priceINR: 295 }] },
         { name: 'Bacardi Lime', priceINR: 295, variants: [{ label: '275 ml', priceINR: 295 }] },
@@ -1145,6 +1330,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Cocktail',
+      note: 'Mixed at the bar, one at a time.',
       items: [
         {
           name: 'Mojito',
@@ -1210,6 +1396,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Regular Scotch (30 ml)',
+      note: 'Poured by the peg, thirty millilitres at a time.',
       items: [
         { name: 'Teachers 50', priceINR: 400, variants: [{ label: '30 ml', priceINR: 400 }] },
         { name: 'Teachers Highland', priceINR: 260, variants: [{ label: '30 ml', priceINR: 260 }] },
@@ -1222,6 +1409,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Premium Whisky (30 ml)',
+      note: 'The Indian premium shelf.',
       items: [
         { name: "Blender's Pride", priceINR: 200, variants: [{ label: '30 ml', priceINR: 200 }] },
         { name: 'Signature', priceINR: 200, variants: [{ label: '30 ml', priceINR: 200 }] },
@@ -1231,6 +1419,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Deluxe Scotch (30 ml)',
+      note: 'The top shelf, for when the occasion deserves it.',
       items: [
         { name: 'Black Label', priceINR: 600, variants: [{ label: '30 ml', priceINR: 600 }] },
         { name: 'Chivas Regal', priceINR: 675, variants: [{ label: '30 ml', priceINR: 675 }] },
@@ -1240,6 +1429,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'American Whisky (30 ml)',
+      note: 'Bourbon, sweeter and rounder than the Scotch beside it.',
       items: [
         { name: "Jack Daniel's", priceINR: 600, variants: [{ label: '30 ml', priceINR: 600 }] },
         { name: 'Jim Beam', priceINR: 400, variants: [{ label: '30 ml', priceINR: 400 }] },
@@ -1247,6 +1437,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Brandy',
+      note: 'Warming, and quietly popular here on a cool Bengaluru evening.',
       items: [
         {
           name: 'Mansion House Brandy',
@@ -1268,6 +1459,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Rum (30 ml)',
+      note: 'White and dark, neat or long.',
       items: [
         { name: 'Bacardi White Rum', priceINR: 200, variants: [{ label: '30 ml', priceINR: 200 }] },
         { name: 'Old Monk Rum', priceINR: 95, variants: [{ label: '30 ml', priceINR: 95 }] },
@@ -1275,6 +1467,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Vodka (30 ml)',
+      note: 'Plain and flavoured, best with something cold and citrus.',
       items: [
         { name: 'Absolut Vodka', priceINR: 395, variants: [{ label: '30 ml', priceINR: 395 }] },
         { name: 'Smirnoff Vodka', priceINR: 200, variants: [{ label: '30 ml', priceINR: 200 }] },
@@ -1286,6 +1479,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Gin (30 ml)',
+      note: 'Botanical and dry. Ask for tonic and a wedge of lime.',
       items: [
         { name: 'Blue Riband', priceINR: 125, variants: [{ label: '30 ml', priceINR: 125 }] },
         { name: 'Bombay Sapphire', priceINR: 425, variants: [{ label: '30 ml', priceINR: 425 }] },
@@ -1293,6 +1487,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Wine (150 ml)',
+      note: 'Indian wine by the glass — red, white and rosé.',
       items: [
         { name: 'Sula Red Wine', priceINR: 550, variants: [{ label: '150 ml', priceINR: 550 }] },
         { name: 'Sula White Wine', priceINR: 550, variants: [{ label: '150 ml', priceINR: 550 }] },
@@ -1301,6 +1496,7 @@ export const BAR_MENU: Menu = {
     },
     {
       title: 'Shots (30 ml)',
+      note: 'Tequila and Jagermeister, served the way they are meant to be.',
       items: [
         { name: 'Tequila Camino', priceINR: 400, variants: [{ label: '30 ml', priceINR: 400 }] },
         { name: 'Tequila Gold Camino', priceINR: 400, variants: [{ label: '30 ml', priceINR: 400 }] },

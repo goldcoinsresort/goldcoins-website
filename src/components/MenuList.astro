@@ -1,6 +1,5 @@
 ---
 import type { Menu } from '../data/menus';
-import { formatINR } from '@config/site';
 interface Props { menu: Menu; id?: string }
 const { menu, id } = Astro.props;
 ---
@@ -19,11 +18,14 @@ const { menu, id } = Astro.props;
     </ul>
   </nav>
 
-  <div class="grid gap-12 md:grid-cols-2">
+  {/* Columns, not grid: sections are wildly different lengths, and a grid leaves
+      a ragged hole wherever one column runs short. Multi-column flows them like
+      a printed menu, which is what break-inside-avoid below was always for. */}
+  <div class="md:columns-2 md:gap-12">
     {menu.sections.map((s) => (
-      <section id={`${id}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`} class="scroll-mt-28 break-inside-avoid">
+      <section id={`${id}-${s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`} class="scroll-mt-28 break-inside-avoid mb-12">
         <h4 class="eyebrow mb-1">{s.title}</h4>
-        {s.note && <p class="mb-3 text-xs text-[color:var(--color-ink-muted)]">{s.note}</p>}
+        {s.note && <p class="mb-4 max-w-[46ch] text-sm italic leading-relaxed text-[color:var(--color-ink-muted)]">{s.note}</p>}
         <ul class="divide-y divide-[color:var(--color-line)]">
           {s.items.map((it) => (
             <li class="flex items-baseline justify-between gap-4 py-2.5">
@@ -35,11 +37,15 @@ const { menu, id } = Astro.props;
                 </span>
                 {it.description && <span class="mt-0.5 block text-sm text-[color:var(--color-ink-muted)]">{it.description}</span>}
               </span>
-              <span class="shrink-0 tabular-nums text-sm font-medium">
-                {it.variants?.length
-                  ? it.variants.map((v) => `${v.label} ${formatINR(v.priceINR)}`).join(' · ')
-                  : it.priceINR !== null ? formatINR(it.priceINR) : '—'}
-              </span>
+              {/* Prices are deliberately not published. A menu on a website goes
+                  stale the moment the kitchen reprices, and a wrong price is worse
+                  than no price. The measures stay, because knowing a pour is 30 ml
+                  or a bottle is something a guest actually needs. */}
+              {it.variants?.length ? (
+                <span class="shrink-0 text-xs uppercase tracking-[0.08em] text-[color:var(--color-ink-muted)]">
+                  {[...new Set(it.variants.map((v) => v.label))].join(' · ')}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>

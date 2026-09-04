@@ -1,11 +1,10 @@
 ---
 /**
  * GALLERY — doubles as the photography brief.
- * No photographs have been supplied, so every <Figure> renders its honest
- * "photo needed" placeholder with a specific shot description. Each alt text
- * below describes ONE distinct frame a photographer can be sent to capture.
- * When real images arrive, add src= to each Figure and delete the
- * [data-prelaunch-note] banner near the top of this page.
+ * Every shot in `groups` below is one distinct frame. Only the shots whose
+ * photograph exists in /public/images/gallery/ are rendered; the rest wait
+ * invisibly and appear automatically once their file lands and
+ * `npm run media` regenerates the image index.
  */
 import Base from '@layouts/Base.astro';
 import Hero from '@components/Hero.astro';
@@ -16,6 +15,7 @@ import Figure from '@components/Figure.astro';
 import CtaBand from '@components/CtaBand.astro';
 import { CONTACT, waLink } from '@config/site';
 import RelatedLinks from '@components/RelatedLinks.astro';
+import { hasPhoto } from '@lib/photos';
 
 const groups = [
   {
@@ -99,7 +99,13 @@ const groups = [
     ],
   },
 ];
-const total = groups.reduce((n, g) => n + g.shots.length, 0);
+/* Only photographs that actually exist are laid out. The full wish list above
+   stays as the photography brief — a shot reappears here automatically once
+   its file lands in /public/images/gallery/. */
+const shown = groups
+  .map((g) => ({ ...g, shots: g.shots.filter((s) => hasPhoto('gallery', s.alt)) }))
+  .filter((g) => g.shots.length > 0);
+const total = shown.reduce((n, g) => n + g.shots.length, 0);
 ---
 <Base
   title="Photo Gallery | Gold Coins Club & Resort, Bangalore"
@@ -118,25 +124,6 @@ const total = groups.reduce((n, g) => n + g.shots.length, 0);
       <Btn href={waLink('general')} variant="light" external dataContext="general" dataPlacement="hero">Ask for photos on WhatsApp</Btn>
     </Fragment>
   </Hero>
-
-  <section class="section-sm">
-    <div class="wrap">
-      <div data-prelaunch-note
-        class="border border-dashed border-[color:var(--color-gold)] bg-[color:var(--color-gold-soft)]/40 p-6">
-        <h2 class="text-lg">Photography is being finalised</h2>
-        <p class="mt-2 text-[0.9375rem] text-[color:var(--color-ink-muted)]">
-          We would rather show you nothing than show you someone else's stock photographs. A new shoot
-          covering every space on this page is underway, and the frames below describe exactly what is
-          being captured. In the meantime, ask us on WhatsApp for current pictures of any space, or come
-          and walk the property yourself — reception is open {CONTACT.officeHours.replace(', all days', '')},
-          every day.
-        </p>
-        <p class="mt-4">
-          <a href={waLink('general')} target="_blank" rel="noopener noreferrer" data-wa="true" data-context="general" data-placement="gallery_note" class="text-sm font-medium underline hover:text-[color:var(--color-gold)]">Ask for photos of a specific space →</a>
-        </p>
-      </div>
-    </div>
-  </section>
 
 
   <section class="section-sm" id="film">
@@ -181,7 +168,7 @@ const total = groups.reduce((n, g) => n + g.shots.length, 0);
         <p class="eyebrow mb-3">Show me</p>
         <ul class="flex flex-wrap gap-2" id="gallery-filters">
           <li><button type="button" class="gallery-chip is-active" data-filter="all" aria-pressed="true">Everything</button></li>
-          {groups.map((g) => (
+          {shown.map((g) => (
             <li><button type="button" class="gallery-chip" data-filter={g.id} aria-pressed="false">{g.name}</button></li>
           ))}
         </ul>
@@ -189,7 +176,7 @@ const total = groups.reduce((n, g) => n + g.shots.length, 0);
     </div>
   </section>
 
-  {groups.map((g, i) => (
+  {shown.map((g, i) => (
     <section class="section-sm gallery-group" data-cat={g.id} id={g.id}
       style={i % 2 === 1 ? 'background: var(--color-canvas-alt)' : undefined}>
       <div class="wrap">
