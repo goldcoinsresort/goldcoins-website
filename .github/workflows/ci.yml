@@ -8,9 +8,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
-      - run: npx astro build
-      - name: Pre-flight gate
-        run: node scripts/check-build.mjs
+      # npm run build = hero variants + astro build + the pre-flight gate.
+      # heroIndex.ts is generated, not committed, so the heroes step must run.
+      - run: npm run build
       # Before go-live, switch the line above to the strict version so that
       # missing prices, photos and testimonials also fail the build:
       # run: node scripts/check-build.mjs --strict
