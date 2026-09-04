@@ -76,3 +76,8 @@
 # --- Gaps found in the 21 Aug SEO audit against the live WordPress sitemap ----
 /restaurant-in-bangalore                                /dine/                           301
 /blog-pre-wedding-photoshoot-resort-bangalore           /pre-wedding-photoshoot/         301
+
+# --- Staff short links (also configured in netlify.toml; kept here so they
+# --- work on any host that honours a _redirects file, e.g. Cloudflare Pages)
+/dashboard  https://script.google.com/macros/s/AKfycbzoOCRzpALzFe0ESQJtNLueizh5kWAfiRWJJScSPMJ12Lg0h6BaRAZOdfok6F7aO99-/exec?page=dash  302
+/whatsapp   https://script.google.com/macros/s/AKfycbzoOCRzpALzFe0ESQJtNLueizh5kWAfiRWJJScSPMJ12Lg0h6BaRAZOdfok6F7aO99-/exec?page=send  302
