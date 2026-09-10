@@ -13,7 +13,7 @@
  * not stop you testing locally.
  */
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { join, extname } from 'node:path';
+import { join, extname, basename } from 'node:path';
 
 const DIST = 'dist';
 const isCI = process.argv.includes('--strict') || process.env.GOLDCOINS_STRICT === '1';
@@ -24,7 +24,15 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? walk(p) : [p];
 });
-const htmlFiles = walk(DIST).filter((f) => extname(f) === '.html');
+/* Search-engine ownership tokens (Google Search Console, Bing, Yandex) are
+   served as .html but are not pages: one line of text, no title, no h1. They
+   are dropped verbatim into public/ by whoever verifies a property, so the page
+   audit has to skip them or the next verification breaks the build. Matched on
+   the bare file name, so the test behaves identically on Windows and Linux. */
+const VERIFICATION_FILE = /^(google[0-9a-z]+|BingSiteAuth|yandex_[0-9a-z]+)\.html$/i;
+const htmlFiles = walk(DIST)
+  .filter((f) => extname(f) === '.html')
+  .filter((f) => !VERIFICATION_FILE.test(basename(f)));
 
 const blockers = [];
 const warnings = [];
