@@ -15,7 +15,10 @@ export const isPending = (v: unknown): boolean =>
   v === PENDING || v === undefined || v === null || v === '' || v === 0;
 
 export const SITE = {
-  url: 'https://goldcoinsresort.in',
+  /* The host serves www as the primary address and 308-redirects the bare
+     domain to it, so canonicals, the sitemap and schema must all say www —
+     a canonical that points at a redirecting URL is a mixed signal to Google. */
+  url: 'https://www.goldcoinsresort.in',
   /** The ONE canonical brand string. Never vary it. */
   name: 'Gold Coins Club & Resort',
   shortName: 'Gold Coins',

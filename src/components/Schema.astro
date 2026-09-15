@@ -26,6 +26,9 @@ const resort: Record<string, unknown> = {
   checkinTime: PROPERTY.checkIn,
   checkoutTime: PROPERTY.checkOut,
   foundingDate: String(PROPERTY.establishedYear),
+  /* Rough public band, from the published day-outing rates (exclusive of GST).
+     Google shows it as an affordability hint next to the listing. */
+  priceRange: '₹1,499–₹1,799',
   currenciesAccepted: 'INR',
   hasMap: ADDRESS.mapsUrl,
   amenityFeature: [
