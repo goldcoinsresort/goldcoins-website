@@ -1,0 +1,299 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/dashboard",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/whatsapp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/day-out-3",
+      "destination": "/day-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/day-outing-resort-in-bangalore",
+      "destination": "/day-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/day-out",
+      "destination": "/day-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/local-activities",
+      "destination": "/day-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-resort-in-bangalore",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/why-gold-coins-club-resort-best-resort-in-bangalore",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-the-hotel",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/sample-home-page",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/resort-in-electronic-city-bangalore",
+      "destination": "/near/electronic-city/",
+      "permanent": true
+    },
+    {
+      "source": "/best-luxury-wedding-resort-bangalore",
+      "destination": "/weddings/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-team-outing-resort-in-bangalore",
+      "destination": "/corporate-team-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/events-meetings",
+      "destination": "/corporate-team-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/sports-venues",
+      "destination": "/corporate-team-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-party-venue-in-bangalore",
+      "destination": "/birthday-party-venue/",
+      "permanent": true
+    },
+    {
+      "source": "/family-get-togethers",
+      "destination": "/family-get-together/",
+      "permanent": true
+    },
+    {
+      "source": "/activity-detail",
+      "destination": "/pre-wedding-photoshoot/",
+      "permanent": true
+    },
+    {
+      "source": "/photoshoots",
+      "destination": "/pre-wedding-photoshoot/",
+      "permanent": true
+    },
+    {
+      "source": "/pre-wedding-photoshoots",
+      "destination": "/pre-wedding-photoshoot/",
+      "permanent": true
+    },
+    {
+      "source": "/best-sunday-brunch-in-bangalore",
+      "destination": "/sunday-brunch/",
+      "permanent": true
+    },
+    {
+      "source": "/eat",
+      "destination": "/dine/",
+      "permanent": true
+    },
+    {
+      "source": "/the-restaurant",
+      "destination": "/dine/",
+      "permanent": true
+    },
+    {
+      "source": "/menu-page",
+      "destination": "/dine/",
+      "permanent": true
+    },
+    {
+      "source": "/product/sky-room",
+      "destination": "/stay/sky-room/",
+      "permanent": true
+    },
+    {
+      "source": "/room/sky-room",
+      "destination": "/stay/sky-room/",
+      "permanent": true
+    },
+    {
+      "source": "/product/aqua-room",
+      "destination": "/stay/aqua-room/",
+      "permanent": true
+    },
+    {
+      "source": "/room/aqua-rooms",
+      "destination": "/stay/aqua-room/",
+      "permanent": true
+    },
+    {
+      "source": "/product/suite-room",
+      "destination": "/stay/suite-room/",
+      "permanent": true
+    },
+    {
+      "source": "/room/suite-rooms",
+      "destination": "/stay/suite-room/",
+      "permanent": true
+    },
+    {
+      "source": "/product/suite-room-with-pool-view",
+      "destination": "/stay/suite-room-with-private-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/room/suite-rooms-with-pool",
+      "destination": "/stay/suite-room-with-private-pool/",
+      "permanent": true
+    },
+    {
+      "source": "/product/heritage-cottage",
+      "destination": "/stay/heritage-cottage/",
+      "permanent": true
+    },
+    {
+      "source": "/room/heritage-cottage",
+      "destination": "/stay/heritage-cottage/",
+      "permanent": true
+    },
+    {
+      "source": "/product/camping-room",
+      "destination": "/stay/camping-room/",
+      "permanent": true
+    },
+    {
+      "source": "/room/camping-room",
+      "destination": "/stay/camping-room/",
+      "permanent": true
+    },
+    {
+      "source": "/stay",
+      "destination": "/stay/",
+      "permanent": true
+    },
+    {
+      "source": "/blogs",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/why-gold-coins-club-resort-is-among-the-best-resorts-in-bangalore",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-choose-the-best-wedding-venue-in-bangalore",
+      "destination": "/weddings/",
+      "permanent": true
+    },
+    {
+      "source": "/why-resorts-are-are-the-choice-for-corporate-meetings-events",
+      "destination": "/corporate-team-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/10-reasons-why-gold-coins-club-resort-is-the-best-birthday-venue-in-bangalore",
+      "destination": "/birthday-party-venue/",
+      "permanent": true
+    },
+    {
+      "source": "/perfect-day-outing-destination-in-bangalore",
+      "destination": "/day-outing/",
+      "permanent": true
+    },
+    {
+      "source": "/product/:path*",
+      "destination": "/stay/",
+      "permanent": true
+    },
+    {
+      "source": "/room/:path*",
+      "destination": "/stay/",
+      "permanent": true
+    },
+    {
+      "source": "/restaurant-in-bangalore",
+      "destination": "/dine/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-pre-wedding-photoshoot-resort-bangalore",
+      "destination": "/pre-wedding-photoshoot/",
+      "permanent": true
+    },
+    {
+      "source": "/dashboard",
+      "destination": "https://script.google.com/macros/s/AKfycbzoOCRzpALzFe0ESQJtNLueizh5kWAfiRWJJScSPMJ12Lg0h6BaRAZOdfok6F7aO99-/exec?page=dash",
+      "permanent": false
+    },
+    {
+      "source": "/whatsapp",
+      "destination": "https://script.google.com/macros/s/AKfycbzoOCRzpALzFe0ESQJtNLueizh5kWAfiRWJJScSPMJ12Lg0h6BaRAZOdfok6F7aO99-/exec?page=send",
+      "permanent": false
+    }
+  ]
+}
