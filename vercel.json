@@ -76,6 +76,11 @@
       "statusCode": 301
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-index.xml",
+      "statusCode": 301
+    },
+    {
       "source": "/day-out-3",
       "destination": "/day-outing/",
       "statusCode": 301
