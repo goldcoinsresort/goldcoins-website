@@ -6,27 +6,27 @@ export const FAQS: Faq[] = [
   // ---------------------------------------------------------------------------
   {
     q: "Is the swimming pool included in the day outing package?",
-    a: "Yes. The swimming pool, rain dance, lawns and all standard indoor and outdoor games are part of both day outing packages, and nothing costs extra once you are on the property. The pool is open from 8:00 AM to 6:00 PM. Just carry swimwear — nylon or polyester only — a towel and a change of clothes.",
+    a: "Yes. The swimming pool, rain dance, lawns and all standard indoor and outdoor games are part of all three day outing packages, and nothing costs extra once you are on the property. The pool is open from 8:00 AM to 6:00 PM. Just carry swimwear — nylon or polyester only — a towel and a change of clothes.",
     category: "Day Outings",
   },
   {
     q: "Can we bring outside food or snacks for a day outing?",
-    a: "Outside food is not permitted, because every day outing package includes meals cooked in our own kitchen — buffet lunch and evening hi-tea, with breakfast on the Adventure Retreat package. A birthday cake, baby food or medically required food is fine; please just mention it when you arrive.",
+    a: "Outside food is not permitted, because every day outing package includes meals cooked in our own kitchen — buffet lunch and evening hi-tea, with buffet breakfast on the Corporate Day Out package. A birthday cake, baby food or medically required food is fine; please just mention it when you arrive.",
     category: "Day Outings",
   },
   {
     q: "What time does a day outing start and what time do we have to leave?",
-    a: "Day outings run from 9:00 AM to 6:00 PM, and the timings are the same on weekends. Within the day, breakfast (Adventure Retreat package) is served 8:00 to 10:00 AM, buffet lunch 1:00 to 2:30 PM and hi-tea 4:30 to 5:30 PM, so you get the whole day here rather than a few hours.",
+    a: "Day outings run from 9:00 AM to 6:00 PM, and the timings are the same on weekends. Within the day, breakfast (Corporate Day Out package) is served 8:00 to 10:00 AM, buffet lunch 1:00 to 2:30 PM and hi-tea 4:30 to 5:30 PM, so you get the whole day here rather than a few hours.",
     category: "Day Outings",
   },
   {
     q: "Is the rain dance included, and does it run all day?",
-    a: "Rain dance is included in the day outing and is one of the most popular parts of the visit, especially with groups and children. It runs as a fixed daily session from 3:30 to 4:30 PM rather than continuously, so the area can be cleaned and the music managed properly. Carry swimwear — nylon or polyester only — and a towel.",
+    a: "Rain dance is included in the day outing and is one of the most popular parts of the visit, especially with groups and children. It runs as a fixed daily session from 3:30 to 4:00 PM rather than continuously, so the area can be cleaned and the music managed properly. Carry swimwear — nylon or polyester only — and a towel.",
     category: "Day Outings",
   },
   {
     q: "Do children under five pay for a day outing?",
-    a: "Children below 5 are free on a day outing. Children aged 6 to 10 are charged the child rate: ₹799 on the Premium Day Outing and ₹899 on the Adventure Retreat, plus 5% GST. From 11 upwards the adult rate applies. Tell us the ages when you enquire and we will price it exactly.",
+    a: "Children below 5 years are complimentary on a day outing. From 5 years and above, children are chargeable at a child rate that is confirmed on enquiry. Tell us the ages when you enquire and we will price it exactly.",
     category: "Day Outings",
   },
   {
@@ -46,7 +46,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Which games and activities are included, and which cost extra?",
-    a: "Nothing costs extra on the property. The Premium Day Outing (₹1,499 per adult + 5% GST) covers the pool, rain dance and all standard indoor and outdoor games. The Adventure Retreat (₹1,799 per adult + 5% GST) adds breakfast plus the zipline, sky cycling, 20 rope activities and wall climbing. Adventure activities have a minimum age of 12.",
+    a: "Nothing costs extra on the property. The Premium Day Out (₹1,499 per adult + GST) covers the welcome drink, lunch, hi-tea, the pool, rain dance and all standard indoor and outdoor games. The Adventure Retreat (₹1,699 per adult + GST) adds the adventure zone — zipline, sky cycling, 20 rope activities and wall climbing. The Corporate Day Out (₹1,999 per adult + GST) adds buffet breakfast on top of that. Adventure activities have a minimum age of 12.",
     category: "Day Outings",
   },
   {
@@ -61,12 +61,12 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Do teenagers pay the adult rate?",
-    a: "Yes. From age 11 upwards the adult rate applies, so a 13-year-old is charged as an adult: ₹1,499 on the Premium Day Outing or ₹1,799 on the Adventure Retreat, plus 5% GST. Children aged 6 to 10 pay the child rate and children below 5 are free. Adventure activities have a minimum age of 12.",
+    a: "Children below 5 years are complimentary, and from 5 years and above a child rate applies. The age at which the full adult rate starts, and the child rate itself, are confirmed on enquiry — share the ages of everyone under 18 and we will price the group exactly. Adventure activities have a minimum age of 12.",
     category: "Day Outings",
   },
   {
     q: "What time is the rain dance?",
-    a: "The rain dance runs as a daily session from 3:30 to 4:30 PM and is included in every day outing package. Carry swimwear — nylon or polyester only — and a towel, and you can head straight from the session to hi-tea at 4:30 PM.",
+    a: "The rain dance runs as a daily session from 3:30 to 4:00 PM and is included in every day outing package. Carry swimwear — nylon or polyester only — and a towel, and you can head from the session straight into hi-tea at 4:30 PM.",
     category: "Day Outings",
   },
 

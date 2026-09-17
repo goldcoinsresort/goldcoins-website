@@ -37,7 +37,7 @@ const glance = [
   {
     k: 'Timings',
     v: isPending(PROPERTY.dayOutTimings)
-      ? 'A full daytime slot, breakfast through to evening hi-tea. Confirmed when you book.'
+      ? 'A full daytime slot, morning through to evening hi-tea. Confirmed when you book.'
       : `A full daytime slot, typically ${PROPERTY.dayOutTimings}. Exact reporting and departure times are confirmed for your date when you book.`,
   },
   {
@@ -48,7 +48,7 @@ const glance = [
   },
   {
     k: 'Children',
-    v: 'A lower child rate applies and very young children are usually not charged. Age bands and the child rate are confirmed on enquiry — tell us the ages of the children in your group.',
+    v: 'Children below 5 years are complimentary. From 5 years and above a child rate applies — it is confirmed on enquiry, so tell us the ages of the children in your group.',
   },
   {
     k: 'Group minimum',
@@ -70,12 +70,12 @@ const glance = [
 ];
 
 const itinerary = [
-  { when: '9:00 AM', what: 'Reporting and welcome', detail: 'The day runs 9:00 AM to 6:00 PM, weekends included. Register at the desk, settle in, and the changing rooms are pointed out at this stage.' },
-  { when: 'Morning', what: 'Breakfast (Adventure Retreat package)', detail: 'Breakfast is part of the Adventure Retreat package and is served in the dining area on arrival.' },
+  { when: '9:00 AM', what: 'Reporting and welcome drink', detail: 'The day runs 9:00 AM to 6:00 PM, weekends included. Register at the desk, collect the welcome drink, and the changing rooms are pointed out at this stage.' },
+  { when: 'Morning', what: 'Breakfast (Corporate Day Out package)', detail: 'Buffet breakfast is part of the Corporate Day Out package and is served in the dining area on arrival.' },
   { when: 'Late morning', what: 'Pool and games', detail: 'The busiest part of the day. The pool, the lawns, and the indoor games hall all open up.' },
   { when: 'Midday', what: 'Buffet lunch', detail: 'Vegetarian and non-vegetarian buffet, cooked to your confirmed headcount.' },
   { when: 'Afternoon', what: 'Pool, lawns and indoor games', detail: 'Cricket, volleyball and throwball on the lawn, carrom, chess, table tennis and snooker indoors when the sun is high.' },
-  { when: '3:30 – 4:30 PM', what: 'Rain dance session', detail: 'The scheduled rain dance hour, with music. The part of the day most groups remember.' },
+  { when: '3:30 – 4:00 PM', what: 'Rain dance session', detail: 'The scheduled rain dance session, with music. The part of the day most groups remember.' },
   { when: 'Late afternoon', what: 'Evening hi-tea', detail: 'Tea, coffee and snacks before the drive home.' },
   { when: 'By 6:00 PM', what: 'Departure', detail: 'Collect belongings from the changing rooms and settle any extras billed separately, such as the bar.' },
 ];
@@ -127,7 +127,7 @@ const faqSchema = faqItems.length
 ---
 <Base
   title="Day Outing Resorts Near Bangalore | Gold Coins Club"
-  description="Day outing resort in Electronic City, Bangalore. Breakfast to hi-tea, swimming pool, rain dance, lawns and games in one per-person price. Book on WhatsApp."
+  description="Day outing resort in Electronic City, Bangalore. Buffet lunch to evening hi-tea, swimming pool, rain dance, lawns and games in one per-person price. Book on WhatsApp."
   waContext="day-outing"
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Day Outing', href: '/day-outing/' }]}
   schema={[...offerSchema, ...faqSchema]}
@@ -135,7 +135,7 @@ const faqSchema = faqItems.length
   <Hero
     height="tall"
     h1="Day Outing Resort in Bangalore, Near Electronic City"
-    sub="One price per person covers breakfast, buffet lunch and evening hi-tea, plus the swimming pool, rain dance, lawns and the indoor and outdoor games. Twenty minutes from Electronic City, not two hours down Hosur Road."
+    sub="One price per person covers the welcome drink, buffet lunch and evening hi-tea, plus the swimming pool, rain dance, lawns and the indoor and outdoor games. Twenty minutes from Electronic City, not two hours down Hosur Road."
     poster="/images/heroes/swimming-pool-aerial-day-outing-gold-coins-resort.jpg" posterAlt="The swimming pool and clubhouse from the air with guests in the water on a day outing"
     video="/videos/swimming-pool-aerial-day-outing-gold-coins.mp4">
     <Fragment slot="cta">
@@ -287,7 +287,7 @@ const faqSchema = faqItems.length
     </div>
   </section>
 
-  <!-- Itinerary — timings confirmed by management: 9 AM – 6 PM, rain dance 3:30–4:30 PM. -->
+  <!-- Itinerary — timings confirmed by management: 9 AM – 6 PM, rain dance 3:30–4:00 PM. -->
   <section class="section">
     <div class="wrap">
       <SectionHeader eyebrow="The shape of the day" title="Your day, hour by hour"
@@ -330,8 +330,12 @@ const faqSchema = faqItems.length
         </p>
         <dl class="mt-8 space-y-5 border-t border-white/15 pt-6">
           <div>
-            <dt class="font-medium">Welcome drink and breakfast</dt>
-            <dd class="mt-1 text-white/70 text-[0.95rem]">A drink on arrival, then breakfast served in the dining area before the pool opens up for the day.</dd>
+            <dt class="font-medium">Welcome drink</dt>
+            <dd class="mt-1 text-white/70 text-[0.95rem]">A drink on arrival, in every package, while the group registers and settles in.</dd>
+          </div>
+          <div>
+            <dt class="font-medium">Buffet breakfast (Corporate Day Out package)</dt>
+            <dd class="mt-1 text-white/70 text-[0.95rem]">The Corporate Day Out package adds a buffet breakfast, served in the dining area before the pool opens up for the day.</dd>
           </div>
           <div>
             <dt class="font-medium">Buffet lunch</dt>

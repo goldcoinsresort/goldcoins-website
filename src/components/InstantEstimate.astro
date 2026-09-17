@@ -37,7 +37,7 @@ const GST = 5;
   <div class="estimate__head">
     <p class="eyebrow">Instant estimate</p>
     <h3>Know your number before you call anyone</h3>
-    <p class="estimate__sub">Pick a package and your headcount. Children below 5 are free; ages 6 to 10 pay the child rate.</p>
+    <p class="estimate__sub">Pick a package and your headcount. Children below 5 are complimentary; from 5 up a child rate applies, confirmed on enquiry.</p>
   </div>
 
   <form class="estimate__form" aria-label="Estimate calculator">
@@ -59,11 +59,11 @@ const GST = 5;
         <input id="est-adults" type="number" min="1" max="2000" value="2" inputmode="numeric" />
       </p>
       <p class="estimate__field">
-        <label for="est-kids">Children 6–10</label>
+        <label for="est-kids">Children 5 and above</label>
         <input id="est-kids" type="number" min="0" max="500" value="0" inputmode="numeric" />
       </p>
       <p class="estimate__field">
-        <label for="est-tots">Under 5 <span class="estimate__opt">(free)</span></label>
+        <label for="est-tots">Under 5 <span class="estimate__opt">(complimentary)</span></label>
         <input id="est-tots" type="number" min="0" max="500" value="0" inputmode="numeric" />
       </p>
     </div>
@@ -107,15 +107,15 @@ const GST = 5;
 
       rows.innerHTML = `
         <div class="est-row"><span>${a} adult${a>1?'s':''} × ${inr(pa)}</span><span>${inr(a*pa)}</span></div>
-        ${k ? `<div class="est-row"><span>${k} child${k>1?'ren':''} (6–10) × ${inr(pc)}${childKnown?'':' *'}</span><span>${inr(k*pc)}</span></div>` : ''}
-        ${t ? `<div class="est-row"><span>${t} under 5</span><span>Free</span></div>` : ''}
+        ${k ? `<div class="est-row"><span>${k} child${k>1?'ren':''} (5+) × ${inr(pc)}${childKnown?'':' *'}</span><span>${inr(k*pc)}</span></div>` : ''}
+        ${t ? `<div class="est-row"><span>${t} under 5</span><span>Complimentary</span></div>` : ''}
         <div class="est-row"><span>GST at ${GST}%</span><span>${inr(gst)}</span></div>
         ${k && !childKnown ? `<div class="est-row est-row--note"><span>* child rate for this option is confirmed on enquiry; adult rate shown</span><span></span></div>` : ''}`;
       total.textContent = inr(grand);
 
       const when = date.value ? new Date(date.value).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : 'to be decided';
       const msg = `Hi Gold Coins, I used the estimate tool on your website.\n` +
-        `${o.dataset.label}\nDate: ${when}\nAdults: ${a}  Children 6-10: ${k}  Under 5: ${t}\n` +
+        `${o.dataset.label}\nDate: ${when}\nAdults: ${a}  Children 5+: ${k}  Under 5: ${t}\n` +
         `Estimated total: ${inr(grand)} including GST\n` +
         `Please confirm availability and the final price.`;
       wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
