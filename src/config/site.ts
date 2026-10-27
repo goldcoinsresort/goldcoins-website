@@ -38,8 +38,8 @@ export const CONTACT = {
   phoneSecondary: '+917676217245',
   phoneSecondaryDisplay: '+91 76762 17245',
   /** International format. NO plus sign, NO spaces. wa.me requires exactly this. */
-  whatsapp: '917676217256',        // ✅ updated 19/08/2026 (replaces 96067 48729)
-  whatsappDisplay: '+91 76762 17256',
+  whatsapp: '917676217242',        // ✅ updated 19/08/2026 (replaces 96067 48729)
+  whatsappDisplay: '+91 76762 17242',
   /** ✅ Single public email — bookings only, per management (19/08/2026). */
   emailBookings: 'bookings@goldcoinsresort.in',
   responsePromise: 'We reply within 2 hours, 24×7',
