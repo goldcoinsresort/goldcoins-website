@@ -9,9 +9,10 @@ import Accordion from '@components/Accordion.astro';
 import AnswerBar from '@components/AnswerBar.astro';
 import DriveTimeTable from '@components/DriveTimeTable.astro';
 import CtaBand from '@components/CtaBand.astro';
+import AutoRow from '@components/AutoRow.astro';
 import RelatedLinks from '@components/RelatedLinks.astro';
 import { SITE, PROPERTY, VENUES, waLink, formatINR, isPending } from '@config/site';
-import { PACKAGES } from '../data/packages';
+import { PACKAGES, BREAKFAST_ADDON_INR } from '../data/packages';
 import { ROOMS } from '../data/rooms';
 import { FAQS } from '../data/faqs';
 import { TESTIMONIALS } from '../data/testimonials';
@@ -53,7 +54,7 @@ const faqSchema = homeFaqs.length ? [{
     h1="Resort in Electronic City, Bangalore"
     sub={`${PROPERTY.rooms} rooms, lawns for 2,000 guests, and ten minutes from Electronic City. Built for day outings, celebrations and corporate escapes.`}
     poster="/images/heroes/swimming-pool-lawn-clubhouse-aerial-gold-coins-electronic-city.jpg" posterAlt="Aerial view across the main lawn to the swimming pool and clubhouse at Gold Coins Club & Resort, Electronic City"
-    video="/videos/resort-pool-lawn-aerial-gold-coins.mp4">
+    video="/videos/main.mp4">
     <Fragment slot="cta">
       <Btn href="/day-outing/" variant="primary">Plan a day outing</Btn>
       <Btn href={waLink('general')} variant="light" external dataContext="general" dataPlacement="hero">WhatsApp us</Btn>
@@ -81,20 +82,20 @@ const faqSchema = homeFaqs.length ? [{
     <div class="wrap">
       <SectionHeader eyebrow="What brings you here" title="Six good reasons to make the drive"
         intro="Most people come for one of these. Pick the closest and we will shape the rest around it." />
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <AutoRow label="Reasons to visit">
         {occasions.map((o) => (
-          <li class="card reveal">
-            <a href={o.href} class="block h-full no-underline">
-              <Figure alt={o.label} ratio="4/3" />
-              <div class="p-6">
+          <li class="card">
+            <a href={o.href} class="flex h-full flex-col no-underline">
+              <Figure alt={o.label} ratio="4/3" sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+              <div class="flex flex-1 flex-col p-6">
                 <h3 class="mb-2">{o.title}</h3>
                 <p class="text-sm text-[color:var(--color-ink-muted)]">{o.hook}</p>
-                <span class="mt-4 inline-block text-sm font-medium text-[color:var(--color-gold)]">Explore →</span>
+                <span class="mt-auto pt-4 inline-block text-sm font-medium text-[color:var(--color-gold)]">Explore →</span>
               </div>
             </a>
           </li>
         ))}
-      </ul>
+      </AutoRow>
     </div>
   </section>
 
@@ -102,9 +103,12 @@ const faqSchema = homeFaqs.length ? [{
   <section class="section">
     <div class="wrap">
       <SectionHeader eyebrow="The main event" title="Day outings, priced simply"
-        intro="One price per person, from the welcome drink through to evening hi-tea. Pool, rain dance and games are included in every package." />
-      <ul class="grid gap-6 md:grid-cols-3">
-        {PACKAGES.map((p) => (
+        intro={`One price per person for the full day, ${PROPERTY.dayOutTimings}. Pool, rain dance and games are included in both packages.`} />
+      <ul class="grid gap-6 md:grid-cols-2">
+        {PACKAGES.map((p) => {
+          const lower = PACKAGES.find((q) => q.tier === p.tier - 1);
+          const lines = lower ? p.inclusions.filter((i) => !lower.inclusions.includes(i)) : p.inclusions;
+          return (
           <li class="card flex flex-col p-7 reveal">
             <p class="eyebrow">Tier {p.tier}</p>
             <h3 class="mt-2">{p.name}</h3>
@@ -114,15 +118,21 @@ const faqSchema = homeFaqs.length ? [{
                 ? <span class="text-base text-[color:var(--color-ink-muted)]">Price on enquiry</span>
                 : <>{formatINR(p.pricePerAdultINR as number)}<span class="text-sm font-[family-name:var(--font-body)] text-[color:var(--color-ink-muted)]"> per adult{p.gstIncluded ? '' : ' + GST'}</span></>}
             </p>
-            <ul class="mt-5 flex-1 space-y-1.5 text-sm text-[color:var(--color-ink-muted)]">
-              {p.inclusions.slice(0, 6).map((i) => (<li class="flex gap-2"><span aria-hidden="true" class="text-[color:var(--color-gold)]">✓</span>{i}</li>))}
+            {lower && <p class="mt-5 text-sm font-medium">Everything in {lower.name}, plus:</p>}
+            <ul class={`${lower ? 'mt-2' : 'mt-5'} flex-1 space-y-1.5 text-sm text-[color:var(--color-ink-muted)]`}>
+              {lines.map((i) => (<li class="flex gap-2"><span aria-hidden="true" class="text-[color:var(--color-gold)]">✓</span>{i}</li>))}
             </ul>
             <div class="mt-6 flex flex-col gap-2">
               <Btn href="/day-outing/" variant="secondary" size="sm">See what's included</Btn>
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
+      <div class="card mt-6 p-6 text-sm reveal" style="background: var(--color-canvas-alt)">
+        <p><strong>Both packages include:</strong> welcome drink, buffet lunch and evening hi-tea.</p>
+        <p class="mt-1.5"><strong>Add-on:</strong> buffet breakfast at {formatINR(BREAKFAST_ADDON_INR)} + GST per person.</p>
+      </div>
       <div class="mt-10">
         <Btn href="/day-outing/packages-and-prices/" variant="primary">Compare all packages</Btn>
       </div>

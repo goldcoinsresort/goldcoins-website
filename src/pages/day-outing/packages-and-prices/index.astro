@@ -38,7 +38,7 @@ const childOf = (p: (typeof PACKAGES)[number]) =>
   isPending(p.pricePerChildINR) ? 'Child rate on enquiry' : `${formatINR(p.pricePerChildINR as number)} per child`;
 
 const drivers = [
-  { t: 'Which tier you pick', d: 'The base tier covers lunch, hi-tea, the pool, rain dance and games. The Adventure Retreat adds the adventure zone, and the Corporate Day Out adds buffet breakfast on top of that.' },
+  { t: 'Which tier you pick', d: 'The base tier covers lunch, hi-tea, the pool, rain dance and games. The Adventure Retreat adds the adventure zone. Buffet breakfast is an add-on to either, at ₹349 + GST per person.' },
   { t: 'Adults and children', d: `Children below 5 years are complimentary; from 5 years and above a child rate applies. ${anyChildPrice ? 'Child rates are shown below.' : 'The child rate is confirmed on enquiry, so send us the ages with your headcount.'}` },
   { t: 'Group size', d: 'Larger groups change how meals and activity rotations are planned, so a very large booking is quoted on headcount even though the per-person rates stay the anchor.' },
   { t: 'Day of the week and season', d: 'Weekends, school holidays and long weekends are the busiest slots and fill first. Availability, not just price, is the reason to book early.' },
@@ -70,7 +70,7 @@ const faqSchema = faqItems.length
 ---
 <Base
   title="Day Out Packages in Bangalore With Prices | Gold Coins"
-  description="Compare our three day out packages near Electronic City, Bangalore: what each one includes, adult and child rates, GST treatment and group minimums."
+  description="Compare our two day out packages near Electronic City, Bangalore: what each one includes, adult and child rates, GST treatment and group minimums."
   waContext="day-outing"
   breadcrumbs={[
     { name: 'Home', href: '/' },
@@ -79,10 +79,10 @@ const faqSchema = faqItems.length
   ]}
   schema={[...offerSchema, ...faqSchema]}
 >
-  <Hero
-    height="mid"
+  <Hero video="/videos/swimming-pool-aerial-day-outing-gold-coins.mp4"
+    height="full"
     h1="Day Out Packages in Bangalore, With Prices"
-    sub="Three tiers, one price per person, everything in one table. No hourly billing, no gate charges, and nothing on this page that we will not put on your quote."
+    sub="Two packages, one price per person, everything in one table. No hourly billing, no gate charges, and nothing on this page that we will not put on your quote."
     poster="/images/heroes/resort-overhead-pool-lawns-dining-gold-coins.jpg" posterAlt="Overhead shot of the resort showing the pool, lawns and dining area together"
   >
     <Fragment slot="cta">

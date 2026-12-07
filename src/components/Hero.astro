@@ -10,9 +10,15 @@ import { SITE } from '@config/site';
 interface Props {
   h1: string; sub?: string; poster?: string; video?: string;
   height?: 'full'|'tall'|'mid'; posterAlt?: string;
+  /** Video playback speed, e.g. 0.5 for half-speed slow motion. */
+  videoRate?: number;
 }
-const { h1, sub, poster, video, height='full', posterAlt='' } = Astro.props;
-const h = height==='full' ? 'min-h-[92svh]' : height==='tall' ? 'min-h-[70svh]' : 'min-h-[52svh]';
+const { h1, sub, poster, video, height='full', posterAlt='', videoRate=1 } = Astro.props;
+/* 'full' fills exactly one screen on every device (svh = the visible height
+   with the mobile browser bars showing, so nothing hides under them). It is a
+   minimum, so on a short landscape phone the text can still push it taller
+   rather than being clipped. */
+const h = height==='full' ? 'hero-full' : height==='tall' ? 'min-h-[70svh]' : 'min-h-[52svh]';
 
 /* The poster is the LCP element on every page, so it gets the same responsive
    treatment as every other photograph rather than being shipped as one large
@@ -66,8 +72,8 @@ const videoLd = video ? {
       <div class="hero-fallback" aria-hidden="true"></div>
     )}
     {video && (
-      <video id="hero-video" muted loop playsinline preload="none" poster={poster}
-             class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+      <video id="hero-video" muted loop playsinline preload="none" poster={poster} data-rate={videoRate}
+             class="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-500"
              aria-hidden="true" tabindex="-1">
         <source src={video} type="video/mp4" />
       </video>
@@ -75,7 +81,8 @@ const videoLd = video ? {
     <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(15,12,9,.78) 0%, rgba(15,12,9,.32) 45%, rgba(15,12,9,.30) 100%)"></div>
   </div>
 
-  <div class="wrap-wide relative w-full pb-14 pt-32 md:pb-20 text-white">
+  <!-- pb-24 on phones clears the fixed Enquire / WhatsApp bar (StickyMobileBar, md:hidden). -->
+  <div class="wrap-wide relative w-full pb-24 pt-32 md:pb-20 text-white">
     <h1 class="max-w-4xl">{h1}</h1>
     {sub && <p class="mt-5 max-w-2xl text-lg text-white/85">{sub}</p>}
     <div class="mt-8 flex flex-wrap gap-3"><slot name="cta" /></div>
@@ -90,14 +97,28 @@ const videoLd = video ? {
     const conn = (navigator as any).connection;
     const cheap = conn?.saveData || /2g|3g/.test(conn?.effectiveType ?? '');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const small = window.matchMedia('(max-width: 767px)').matches;
-    if (!cheap && !reduce && !small) {
+    // Plays on every screen size (the hero films are ~2 MB). Only data-saver,
+    // slow connections and reduced-motion stay on the still poster.
+    if (!cheap && !reduce) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
+          // iOS Safari only autoplays when muted is set as a property, and it
+          // often never fires canplaythrough before play(), so fade in on
+          // 'playing' instead.
+          v.muted = true;
           v.preload = 'auto';
-          v.addEventListener('canplaythrough', () => { v.play().catch(() => {}); v.style.opacity = '1'; }, { once: true });
+          v.addEventListener('playing', () => { v.style.opacity = '1'; }, { once: true });
+          // Belt and braces for the loop: if a browser ever ends instead of
+          // looping, jump straight back to the start with no fade.
+          v.addEventListener('ended', () => { v.currentTime = 0; v.play().catch(() => {}); });
           v.load();
+          // load() resets playbackRate, so set the speed after it; the default
+          // rate also carries through each loop.
+          const rate = Number(v.dataset.rate) || 1;
+          v.defaultPlaybackRate = rate;
+          v.playbackRate = rate;
+          v.play().catch(() => {});
           io.disconnect();
         });
       }, { rootMargin: '200px' });
@@ -107,6 +128,7 @@ const videoLd = video ? {
 </script>
 
 <style>
+  .hero-full{ min-height:100vh; min-height:100svh; }
   .hero-fallback{
     height:100%;width:100%;
     background:

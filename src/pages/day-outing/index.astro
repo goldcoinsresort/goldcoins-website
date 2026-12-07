@@ -71,7 +71,7 @@ const glance = [
 
 const itinerary = [
   { when: '9:00 AM', what: 'Reporting and welcome drink', detail: 'The day runs 9:00 AM to 6:00 PM, weekends included. Register at the desk, collect the welcome drink, and the changing rooms are pointed out at this stage.' },
-  { when: 'Morning', what: 'Breakfast (Corporate Day Out package)', detail: 'Buffet breakfast is part of the Corporate Day Out package and is served in the dining area on arrival.' },
+  { when: 'Morning', what: 'Breakfast (add-on)', detail: 'Buffet breakfast can be added to either package at ₹349 + GST per person, served in the dining area on arrival.' },
   { when: 'Late morning', what: 'Pool and games', detail: 'The busiest part of the day. The pool, the lawns, and the indoor games hall all open up.' },
   { when: 'Midday', what: 'Buffet lunch', detail: 'Vegetarian and non-vegetarian buffet, cooked to your confirmed headcount.' },
   { when: 'Afternoon', what: 'Pool, lawns and indoor games', detail: 'Cricket, volleyball and throwball on the lawn, carrom, chess, table tennis and snooker indoors when the sun is high.' },
@@ -133,7 +133,7 @@ const faqSchema = faqItems.length
   schema={[...offerSchema, ...faqSchema]}
 >
   <Hero
-    height="tall"
+    height="full"
     h1="Day Outing Resort in Bangalore, Near Electronic City"
     sub="One price per person covers the welcome drink, buffet lunch and evening hi-tea, plus the swimming pool, rain dance, lawns and the indoor and outdoor games. Twenty minutes from Electronic City, not two hours down Hosur Road."
     poster="/images/heroes/swimming-pool-aerial-day-outing-gold-coins-resort.jpg" posterAlt="The swimming pool and clubhouse from the air with guests in the water on a day outing"
@@ -197,9 +197,9 @@ const faqSchema = faqItems.length
   <!-- Package tiers -->
   <section class="section">
     <div class="wrap">
-      <SectionHeader eyebrow="Packages" title="Three tiers, one price per person"
+      <SectionHeader eyebrow="Packages" title="Two packages, one price per person"
         intro="Pick the tier that matches your group. Nothing is priced by the hour and nothing is charged at the gate." />
-      <ul class="grid gap-6 md:grid-cols-3">
+      <ul class="grid gap-6 md:grid-cols-2">
         {PACKAGES.map((p) => (
           <li class="card flex flex-col p-7 reveal">
             <p class="eyebrow">Tier {p.tier}</p>
@@ -334,8 +334,8 @@ const faqSchema = faqItems.length
             <dd class="mt-1 text-white/70 text-[0.95rem]">A drink on arrival, in every package, while the group registers and settles in.</dd>
           </div>
           <div>
-            <dt class="font-medium">Buffet breakfast (Corporate Day Out package)</dt>
-            <dd class="mt-1 text-white/70 text-[0.95rem]">The Corporate Day Out package adds a buffet breakfast, served in the dining area before the pool opens up for the day.</dd>
+            <dt class="font-medium">Buffet breakfast</dt>
+            <dd class="mt-1 text-white/70 text-[0.95rem]">An add-on to either package at ₹349 + GST per person, served in the dining area before the pool opens up for the day.</dd>
           </div>
           <div>
             <dt class="font-medium">Buffet lunch</dt>

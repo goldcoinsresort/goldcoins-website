@@ -91,8 +91,8 @@ const crumbs = [
   schema={[placeSchema, ...faqSchema]}
 >
   <!-- 1. Hero -->
-  <Hero
-    height="tall"
+  <Hero video="/videos/resort-campus-aerial-corporate-gold-coins.mp4"
+    height="full"
     h1={`Resort Near ${location.displayName}, Bangalore`}
     sub={`Day outings, overnight stays and events at Andapura, off Huskur Road${hasKm ? `, about ${location.distanceKm} km from ${location.displayName}` : ''}. Swimming pool, rain dance, lawns and a banquet hall, without the drive out of the city.`}
     poster="/images/heroes/entrance-gate-driveway-gold-coins-club-andapura.jpg" posterAlt={`The resort gate and driveway at Andapura, the arrival point for guests coming from ${location.displayName}`}
@@ -207,9 +207,9 @@ const crumbs = [
   <!-- 5. Day outing packages -->
   <section class="section" style="background: var(--color-canvas-alt)">
     <div class="wrap">
-      <SectionHeader eyebrow="Day outing packages" title="Three tiers, one price per person"
+      <SectionHeader eyebrow="Day outing packages" title="Two packages, one price per person"
         intro="The same packages whichever direction you drive in from. Everything is per person for the full day, and nothing is charged at the gate." />
-      <ul class="grid gap-6 md:grid-cols-3">
+      <ul class="grid gap-6 md:grid-cols-2">
         {PACKAGES.map((p) => (
           <li class="card flex flex-col p-7 reveal">
             <p class="eyebrow">Tier {p.tier}</p>

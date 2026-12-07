@@ -13,6 +13,7 @@ import SectionHeader from '@components/SectionHeader.astro';
 import VideoFigure from '@components/VideoFigure.astro';
 import Figure from '@components/Figure.astro';
 import CtaBand from '@components/CtaBand.astro';
+import AutoRow from '@components/AutoRow.astro';
 import { CONTACT, waLink } from '@config/site';
 import RelatedLinks from '@components/RelatedLinks.astro';
 import { hasPhoto } from '@lib/photos';
@@ -102,6 +103,17 @@ const groups = [
 /* Only photographs that actually exist are laid out. The full wish list above
    stays as the photography brief — a shot reappears here automatically once
    its file lands in /public/images/gallery/. */
+const films = [
+  { src: '/videos/film-property-aerial-gold-coins.mp4', poster: '/images/film/film-property-aerial-gold-coins.jpg',
+    label: 'The resort from the air', caption: 'The whole campus from directly above — cottages under the tree canopy, the pools, the courts and the lawns.' },
+  { src: '/videos/film-reception-interior-gold-coins.mp4', poster: '/images/film/film-reception-interior-gold-coins.jpg',
+    label: 'Reception and lounge', caption: 'The reception hall, with the carved tree wall and the backlit stone counter.' },
+  { src: '/videos/film-water-court-koi-gold-coins.mp4', poster: '/images/film/film-water-court-koi-gold-coins.jpg',
+    label: 'The water court', caption: 'The pillared corridor along the koi channel, where the Aqua Rooms open onto the water.' },
+  { src: '/videos/film-climbing-wall-gold-coins.mp4', poster: '/images/film/film-climbing-wall-gold-coins.jpg',
+    label: 'Climbing wall', caption: 'One of the adventure activities included with the Adventure Retreat package.' },
+];
+
 const shown = groups
   .map((g) => ({ ...g, shots: g.shots.filter((s) => hasPhoto('gallery', s.alt)) }))
   .filter((g) => g.shots.length > 0);
@@ -113,9 +125,9 @@ const total = shown.reduce((n, g) => n + g.shots.length, 0);
   waContext="general"
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Gallery', href: '/gallery/' }]}
 >
-  <Hero
+  <Hero video="/videos/resort-pool-lawn-aerial-gold-coins.mp4"
     h1="See the place before you book it"
-    height="mid"
+    height="full"
     sub={`${total} views of the resort — the pool, the rooms, the lawns dressed for a wedding, and the campus from the air.`}
     poster="/images/heroes/main-lawn-golden-hour-drone-gold-coins-resort.jpg" posterAlt="Wide golden-hour view across the pool towards the main lawn and banquet hall"
   >
@@ -133,31 +145,14 @@ const total = shown.reduce((n, g) => n + g.shots.length, 0);
         title="On film"
         intro="Four short films shot on the property — the reception hall, the water court, the climbing wall and the whole campus from the air. Nothing loads until you press play."
       />
-      <div class="mt-8 grid gap-8 md:grid-cols-2">
-        <VideoFigure
-          src="/videos/film-property-aerial-gold-coins.mp4"
-          poster="/images/film/film-property-aerial-gold-coins.jpg"
-          label="The resort from the air"
-          caption="The whole campus from directly above — cottages under the tree canopy, the pools, the courts and the lawns."
-        />
-        <VideoFigure
-          src="/videos/film-reception-interior-gold-coins.mp4"
-          poster="/images/film/film-reception-interior-gold-coins.jpg"
-          label="Reception and lounge"
-          caption="The reception hall, with the carved tree wall and the backlit stone counter."
-        />
-        <VideoFigure
-          src="/videos/film-water-court-koi-gold-coins.mp4"
-          poster="/images/film/film-water-court-koi-gold-coins.jpg"
-          label="The water court"
-          caption="The pillared corridor along the koi channel, where the Aqua Rooms open onto the water."
-        />
-        <VideoFigure
-          src="/videos/film-climbing-wall-gold-coins.mp4"
-          poster="/images/film/film-climbing-wall-gold-coins.jpg"
-          label="Climbing wall"
-          caption="One of the adventure activities included with a corporate outing or a full-day package."
-        />
+      <div class="mt-8">
+        <AutoRow label="Short films of the resort">
+          {films.map((v) => (
+            <li class="card film-card">
+              <VideoFigure src={v.src} poster={v.poster} label={v.label} caption={v.caption} />
+            </li>
+          ))}
+        </AutoRow>
       </div>
     </div>
   </section>
@@ -181,11 +176,13 @@ const total = shown.reduce((n, g) => n + g.shots.length, 0);
       style={i % 2 === 1 ? 'background: var(--color-canvas-alt)' : undefined}>
       <div class="wrap">
         <SectionHeader level={2} title={g.name} intro={g.intro} />
-        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+        <AutoRow label={`${g.name} photographs`}>
           {g.shots.map((s) => (
-            <li class="reveal"><Figure ratio={s.ratio} alt={s.alt} /></li>
+            <li class="card overflow-hidden">
+              <Figure ratio="4/3" alt={s.alt} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
+            </li>
           ))}
-        </ul>
+        </AutoRow>
       </div>
     </section>
   ))}
@@ -209,6 +206,8 @@ const total = shown.reduce((n, g) => n + g.shots.length, 0);
   .gallery-chip:hover{ border-color: var(--color-gold); }
   .gallery-chip.is-active{ border-color: var(--color-gold); background: var(--color-gold-soft); }
   .gallery-group[hidden]{ display:none; }
+  .film-card{ background:#fff; }
+  .film-card .vf .vf__cap{ padding:0 1rem 1rem; }
 </style>
 
 <script>

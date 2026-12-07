@@ -6,17 +6,17 @@ export const FAQS: Faq[] = [
   // ---------------------------------------------------------------------------
   {
     q: "Is the swimming pool included in the day outing package?",
-    a: "Yes. The swimming pool, rain dance, lawns and all standard indoor and outdoor games are part of all three day outing packages, and nothing costs extra once you are on the property. The pool is open from 8:00 AM to 6:00 PM. Just carry swimwear — nylon or polyester only — a towel and a change of clothes.",
+    a: "Yes. The swimming pool, rain dance, lawns and all standard indoor and outdoor games are part of both day outing packages, and nothing costs extra once you are on the property. The pool is open from 8:00 AM to 6:00 PM. Just carry swimwear — nylon or polyester only — a towel and a change of clothes.",
     category: "Day Outings",
   },
   {
     q: "Can we bring outside food or snacks for a day outing?",
-    a: "Outside food is not permitted, because every day outing package includes meals cooked in our own kitchen — buffet lunch and evening hi-tea, with buffet breakfast on the Corporate Day Out package. A birthday cake, baby food or medically required food is fine; please just mention it when you arrive.",
+    a: "Outside food is not permitted, because every day outing package includes meals cooked in our own kitchen — a welcome drink, buffet lunch and evening hi-tea, with buffet breakfast available as an add-on at ₹349 + GST per person. A birthday cake, baby food or medically required food is fine; please just mention it when you arrive.",
     category: "Day Outings",
   },
   {
     q: "What time does a day outing start and what time do we have to leave?",
-    a: "Day outings run from 9:00 AM to 6:00 PM, and the timings are the same on weekends. Within the day, breakfast (Corporate Day Out package) is served 8:00 to 10:00 AM, buffet lunch 1:00 to 2:30 PM and hi-tea 4:30 to 5:30 PM, so you get the whole day here rather than a few hours.",
+    a: "Day outings run from 9:00 AM to 6:00 PM, and the timings are the same on weekends. Within the day, breakfast (add-on, ₹349 + GST per person) is served 8:00 to 10:00 AM, buffet lunch 1:00 to 2:30 PM and hi-tea 4:30 to 5:30 PM, so you get the whole day here rather than a few hours.",
     category: "Day Outings",
   },
   {
@@ -46,7 +46,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Which games and activities are included, and which cost extra?",
-    a: "Nothing costs extra on the property. The Premium Day Out (₹1,499 per adult + GST) covers the welcome drink, lunch, hi-tea, the pool, rain dance and all standard indoor and outdoor games. The Adventure Retreat (₹1,699 per adult + GST) adds the adventure zone — zipline, sky cycling, 20 rope activities and wall climbing. The Corporate Day Out (₹1,999 per adult + GST) adds buffet breakfast on top of that. Adventure activities have a minimum age of 12.",
+    a: "Nothing costs extra on the property. The Premium Package (₹1,499 per adult + GST) covers the welcome drink, buffet lunch, hi-tea, the pool, rain dance and all standard indoor and outdoor games. The Adventure Retreat (₹1,799 per adult + GST) adds the adventure zone — zipline, sky cycling, 20 rope activities and wall climbing. Buffet breakfast can be added to either package at ₹349 + GST per person. Adventure activities have a minimum age of 12.",
     category: "Day Outings",
   },
   {

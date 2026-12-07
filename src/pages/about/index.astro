@@ -22,17 +22,22 @@ import SectionHeader from '@components/SectionHeader.astro';
 import Figure from '@components/Figure.astro';
 import Accordion from '@components/Accordion.astro';
 import CtaBand from '@components/CtaBand.astro';
-import { SITE, PROPERTY, VENUES, CONTACT, waLink } from '@config/site';
+import { SITE, PROPERTY, VENUES, CONTACT, POLICIES, waLink } from '@config/site';
 import { FAQS } from '../../data/faqs';
 import RelatedLinks from '@components/RelatedLinks.astro';
 
 const years = new Date().getFullYear() - PROPERTY.establishedYear;
+const venue = (slug: string) => VENUES.find((v) => v.slug === slug)!;
+const mainLawn = venue('main-lawn');
+const banquet = venue('banquet-hall');
+const largest = Math.max(...VENUES.map((v) => v.floating));
+const fmt = (n: number) => n.toLocaleString('en-IN');
 const aboutFaqs = FAQS.filter((f) => ['Getting Here', 'Policies'].includes(f.category)).slice(0, 6);
 
 const lines = [
   { href: '/day-outing/', title: 'Day outings', text: 'The busiest thing we do. Families, friends and office teams arrive in the morning, use the pool, the rain dance, the lawns and the games, eat two meals with us and drive home the same evening.' },
   { href: '/stay/', title: 'Stays', text: `${PROPERTY.rooms} rooms and cottages across six categories, from a standalone heritage cottage to a suite with its own plunge pool. Check-in ${PROPERTY.checkInDisplay}, check-out ${PROPERTY.checkOutDisplay}.` },
-  { href: '/weddings/', title: 'Weddings', text: `The main lawn seats ${VENUES[0].seated.toLocaleString('en-IN')} and holds ${VENUES[0].floating.toLocaleString('en-IN')} floating; the banquet hall seats ${VENUES[1].seated.toLocaleString('en-IN')}. Outside catering, outside decorators, DJ and alcohol are all permitted.` },
+  { href: '/weddings/', title: 'Weddings', text: `${VENUES.length} venues, from the ${venue('glass-house').name} for an intimate ceremony to lawns that hold ${fmt(largest)} guests. The banquet hall seats ${fmt(banquet.seated)} under one air-conditioned roof. Catering is cooked in our own kitchen; bring your own decorator and DJ (music until ${POLICIES.musicCurfew}).` },
   { href: '/corporate-team-outing/', title: 'Corporate offsites', text: 'Teams of twenty to five hundred, from the Electronic City tech parks and further out. A session in the hall, activities on the lawn, a buffet, and rooms if it runs overnight.' },
   { href: '/birthday-party-venue/', title: 'Birthdays and family get-togethers', text: 'Poolside, patio lawn or the air-conditioned banquet hall, depending on the season and the size of the family. Milestone birthdays, naming ceremonies, reunions and retirements.' },
   { href: '/dine/', title: 'Restaurant, bar and Sunday brunch', text: 'Open to visitors as well as resident guests. Sunday brunch is a half-day out rather than just a meal, and it is what brings a lot of Electronic City families here the first time.' },
@@ -44,10 +49,10 @@ const lines = [
   waContext="general"
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }]}
 >
-  <Hero
+  <Hero video="/videos/film-property-aerial-gold-coins.mp4"
     h1="Thirty years of Sundays in Electronic City"
-    height="tall"
-    sub={`Gold Coins Club & Resort has been operating in Andapura since ${PROPERTY.establishedYear} — long before Electronic City looked the way it does now.`}
+    height="full"
+    sub={`Since ${PROPERTY.establishedYear}, this is where Electronic City comes to slow down — ${PROPERTY.acres} acres of lawns, water and old trees at Andapura, opened years before the tech parks arrived, and still a short drive from all of them.`}
     poster="/images/heroes/main-lawn-aerial-gold-coins-club-resort.jpg" posterAlt="Wide view across the main lawn towards the banquet hall in late afternoon light"
   >
     <Fragment slot="stats">
@@ -55,7 +60,7 @@ const lines = [
         { value: `Since ${PROPERTY.establishedYear}`, label: 'Operating' },
         { value: PROPERTY.rooms, label: 'Rooms and cottages' },
         { value: PROPERTY.eventSpaceSqft.toLocaleString('en-IN'), label: 'Sq ft of event space' },
-        { value: VENUES[0].floating.toLocaleString('en-IN'), label: 'Largest gathering' },
+        { value: fmt(largest), label: 'Largest gathering' },
         { value: PROPERTY.acres, label: 'Acres' },
         { value: PROPERTY.guestsHostedPerYear, label: 'Guests a year' },
       ]} />
@@ -67,40 +72,43 @@ const lines = [
   <section class="section">
     <div class="wrap grid gap-12 lg:grid-cols-2 lg:items-center">
       <div>
-        <SectionHeader eyebrow={`Since ${PROPERTY.establishedYear}`} title="The one thing a new resort cannot buy"
-          intro={`Anyone can build a lawn and a swimming pool. Nobody can buy ${years} years of finding out what actually goes wrong at a wedding for eight hundred people, or how to feed four hundred office colleagues without a queue.`} />
+        <SectionHeader eyebrow={`Since ${PROPERTY.establishedYear}`} title="Built early. Grown slowly. Still here."
+          intro={`A new resort can pour a pool and lay a lawn in a year. What it cannot buy is ${years} years of knowing what goes wrong at a wedding for ${fmt(largest)}, and how to feed a whole office without a queue.`} />
         <div class="prose-col space-y-4 text-[color:var(--color-ink-muted)]">
           <p>
-            {SITE.name} began with a bet almost nobody else was willing to make. In
-            {PROPERTY.establishedYear} — years before Electronic City became the name the world
-            knows — Mr. Dayananda Reddy chose twelve acres of farmland at Andapura, off Huskur
-            Road, and built a club and resort on it. Born in Anekal, just down the road, he had
-            watched Bengaluru from close enough to read its direction: the city, he was convinced,
-            would grow south, and the families and companies that came with it would need somewhere
-            green to escape to. Three decades on, around a lakh guests a year prove him right.
+            It started as a bet on a direction. In {PROPERTY.establishedYear}, years before
+            Electronic City became a name the world knows, Mr. Dayananda Reddy chose
+            {' '}{PROPERTY.acres} acres of farmland at Andapura, off Huskur Road, and built a club and
+            resort on it. He was born in Anekal, just down the road, and he was sure Bengaluru would
+            grow south. When it did, the families and companies that came with it would need
+            somewhere green to get away to.
           </p>
           <p>
-            The same instincts run through everything he has built since — build early, build
-            green, look after people. Through the Dayananda Foundation, started in 2010, he has
-            supported free education and employment for nearly 7,500 underprivileged students
-            across Karnataka, who have together planted more than 50,000 trees in Bengaluru. The
-            resort is those values in twelve acres: planted decades ago, grown patiently, and run
-            for the people in it.
+            The city did grow south, and they did come. Today around a lakh guests a year spend
+            their weekends here: birthdays by the pool, office teams on the lawns, three generations
+            around one long lunch table. The tech parks are a short drive away. The trees planted in
+            the early years are now the shade everyone looks for at noon.
           </p>
           <p>
-            You can still see the beginning. Our <a href="/stay/heritage-cottage/" class="font-medium text-[color:var(--color-gold)] underline">Heritage
-            Cottages</a> are the resort's original buildings, kept in the old architectural style
-            the property started with — the thick walls, the proportions of a
-            Bengaluru that existed before the tech parks. Staying in one is the closest thing to
-            visiting the resort in its first years, with three decades of gardens grown up around it.
+            You can still stand where it began. Our
+            {' '}<a href="/stay/heritage-cottage/" class="font-medium text-[color:var(--color-gold)] underline">Heritage Cottages</a>
+            {' '}are the resort's original buildings, kept in the style the property started with:
+            thick walls and the proportions of a Bengaluru that existed before the tech parks. A
+            night in one is the closest you can get to the resort's first years, with three decades
+            of garden grown up around it.
           </p>
           <p>
-            That length of service is the honest reason to consider us over a newer property twice as
-            far out. Kitchens that have cooked for {VENUES[0].seated.toLocaleString('en-IN')} people
-            know what to prepare in advance. Staff who have handled thirty monsoons know when to move a
-            reception indoors, and how quickly it can be done. A pool that has been supervised for
-            decades has settled routines around safety and timings. None of this photographs well. All
-            of it matters on the day.
+            The same instincts (build early, build green, look after people) reach beyond the gate.
+            Through the Dayananda Foundation, started in 2010, Mr. Reddy has supported free
+            education and employment for nearly 7,500 underprivileged students across Karnataka,
+            who between them have planted more than 50,000 trees in Bengaluru.
+          </p>
+          <p>
+            For you, all those years come down to small things that matter on the day. The kitchen
+            knows what to prepare in advance for a crowd. The staff have seen thirty monsoons and
+            know when to move a reception indoors, and how fast. The pool runs on routines for safety
+            and timings that were settled long ago. None of it photographs well. All of it is why
+            people come back.
           </p>
         </div>
       </div>
@@ -138,14 +146,14 @@ const lines = [
           <p>
             One campus, walkable end to end. The swimming pool and the rain dance area sit at the
             centre of it, with changing rooms alongside. The main lawn runs beside them, big enough for
-            {' '}{VENUES[0].floating.toLocaleString('en-IN')} people standing, and the patio lawn gives a
+            {' '}{fmt(mainLawn.floating)} people standing, and the patio lawn gives a
             smaller, shadier space for a haldi or a team lunch.
           </p>
           <p>
             The banquet hall is fully covered and air conditioned, which is what makes a monsoon
             wedding or a July town hall possible here at all. Add the poolside area and the total comes
-            to {PROPERTY.eventSpaceSqft.toLocaleString('en-IN')} sq ft of usable event space across four
-            venues. Rooms and cottages sit apart from the event areas, so a function and a quiet night
+            to {fmt(PROPERTY.eventSpaceSqft)} sq ft of usable event space across {VENUES.length}
+            {' '}venues. Rooms and cottages sit apart from the event areas, so a function and a quiet night
             can happen on the same evening.
           </p>
           <p>

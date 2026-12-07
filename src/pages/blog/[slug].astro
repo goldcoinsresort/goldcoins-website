@@ -48,7 +48,7 @@ const schema = [
   breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Journal', href: '/blog/' }, { name: d.title, href: `/blog/${post.id}/` }]}
   schema={schema}
 >
-  <Hero h1={d.title} sub={d.excerpt} height="mid" posterAlt={d.heroAlt} poster="/images/heroes/pool-clubhouse-lawn-aerial-gold-coins-resort.jpg">
+  <Hero video="/videos/resort-pool-lawn-aerial-gold-coins.mp4" h1={d.title} sub={d.excerpt} height="full" posterAlt={d.heroAlt} poster="/images/heroes/pool-clubhouse-lawn-aerial-gold-coins-resort.jpg">
     <Fragment slot="stats">
       <p class="text-sm text-white/70">
         {d.category} · {d.readingMinutes} min read · Published {fmt(d.publishDate)}
