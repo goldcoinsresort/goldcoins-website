@@ -162,7 +162,8 @@ const videoLd = video ? {
     .hero-sub{ grid-area:sub; }
     .hero-cta{ grid-area:cta; }
     .hero-stats{ grid-area:stats; }
-    .hero-aside{ grid-area:aside; margin-top:0; align-self:end; }
+    /* Bottom-anchored, but lifted a little so the card sits higher than the stats line. */
+    .hero-aside{ grid-area:aside; margin-top:0; margin-bottom:clamp(.75rem, calc(10vh - 3rem), 4.5rem); align-self:end; }
   }
   .hero-fallback{
     height:100%;width:100%;

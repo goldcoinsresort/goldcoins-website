@@ -1,14 +1,14 @@
 ---
 /**
  * Homepage hero event card.
- *   Top:    the three posters auto-sliding, story-style (same set as the
- *           homepage popup), each a link to the event page.
+ *   Top:    the two landscape (2:1) banners auto-sliding, story-style, each
+ *           a link to the event page.
  *   Below:  what / when, a live countdown, Book Now and Event details.
  * Hides itself once the event is over.
  */
 import { EVENT } from '@config/site';
-import { POPUP_POSTERS, posterSrc, posterSrcset, posterJpg } from '../data/newYearEvent';
-const posters = POPUP_POSTERS;
+import { POPUP_BANNERS, posterSrc, posterSrcset, posterJpg } from '../data/newYearEvent';
+const posters = POPUP_BANNERS;
 ---
 {EVENT.active && (
   <aside class="evc" data-evc data-start={EVENT.startsAt} data-end={EVENT.endsAt} aria-label={EVENT.title}>
@@ -19,11 +19,11 @@ const posters = POPUP_POSTERS;
       </div>
       {posters.map((p, i) => (
         <a href={EVENT.href} class="evc-slide" data-active={i === 0 ? '' : undefined}
-           style={`--bg:url(${posterSrc(p, 480)})`} aria-roledescription="slide"
+           style={`--bg:url(${posterSrc(p, 800)})`} aria-roledescription="slide"
            aria-label={`${i + 1} of ${posters.length}: ${p.title}`}
            aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
           <picture>
-            <source type="image/webp" srcset={posterSrcset(p)} sizes="(min-width: 1024px) 360px, 92vw" />
+            <source type="image/webp" srcset={posterSrcset(p)} sizes="(min-width: 1024px) 440px, (min-width: 640px) 680px, 92vw" />
             <img src={posterJpg(p)} alt={p.alt} width={p.width} height={p.height}
               loading={i === 0 ? 'eager' : 'lazy'} fetchpriority="low" decoding="async" />
           </picture>
@@ -144,7 +144,7 @@ const posters = POPUP_POSTERS;
   .evc p { margin: 0; color: inherit; }
 
   /* ---------- Poster stage ---------- */
-  .evc-stage { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #000; }
+  .evc-stage { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: #000; }
   .evc-slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility 0s .8s; }
   .evc-slide[data-active] { z-index: 1; opacity: 1; visibility: visible; transition: opacity .8s ease; }
   .evc-slide::before { /* story posters sit over a blurred copy of themselves */
@@ -154,7 +154,7 @@ const posters = POPUP_POSTERS;
   .evc-slide picture, .evc-slide img { position: relative; display: block; width: 100%; height: 100%; }
   .evc-slide img { object-fit: contain; }
   .evc-slide[data-active] img { animation: evc-zoom calc(var(--dur) + 1s) ease-out forwards; }
-  @keyframes evc-zoom { from { transform: scale(1); } to { transform: scale(1.03); } }
+  @keyframes evc-zoom { from { transform: scale(1); } to { transform: scale(1.02); } }
   .evc-stage::after { /* scrim under the bars, and a soft fade into the details */
     content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
     background: linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 16%, transparent 84%, rgba(6, 9, 4, .7));
@@ -223,20 +223,22 @@ const posters = POPUP_POSTERS;
   .evc-btn-ghost { color: #fff !important; border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .04); }
   .evc-btn-ghost:hover { border-color: var(--color-gold-bright); color: var(--color-gold-bright) !important; }
 
-  /* Tablets: posters on the left, details on the right, so the card uses the
-     full width instead of leaving a gap beside a narrow column. */
+  /* Tablets: a wide card — banner across the top, details in two columns
+     beneath (what / when on the left, countdown / buttons on the right). */
   @media (min-width: 640px) and (max-width: 1023px) {
-    .evc { max-width: 680px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
-    .evc-stage { aspect-ratio: 4 / 5; }
-    .evc-body { display: flex; flex-direction: column; justify-content: center; padding: 1.25rem 1.35rem; }
-    .evc-stage::after { background: linear-gradient(180deg, rgba(0, 0, 0, .45), transparent 16%); }
+    .evc { max-width: 680px; }
+    .evc-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; align-items: start; padding: 1.15rem 1.3rem 1.25rem; }
+    .evc-body > .evc-top, .evc-body > .evc-when, .evc-body > .evc-blurb { grid-column: 1; }
+    .evc-body > .evc-cd, .evc-body > .evc-status, .evc-body > .evc-actions { grid-column: 2; }
+    .evc-body > .evc-cd { grid-row: 1 / span 2; margin-top: 0; align-self: center; }
+    .evc-body > .evc-status { grid-row: 1 / span 2; margin-top: 0 !important; align-self: center; }
+    .evc-body > .evc-actions { grid-row: 3; }
   }
 
-  /* Large screens: fixed width beside the heading, and the poster area sized
-     from the screen height so the whole hero still fits on one screen. */
+  /* Large screens: a wider card beside the heading so the banner reads
+     clearly, lifted a little above the bottom of the text column. */
   @media (min-width: 1024px) {
-    .evc { width: 340px; }
-    .evc-stage { aspect-ratio: auto; height: clamp(230px, calc(100svh - 500px), 400px); }
+    .evc { width: clamp(380px, 31vw, 460px); max-width: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
