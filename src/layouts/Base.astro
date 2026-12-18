@@ -54,6 +54,7 @@ const { title, description, ogImage, noindex, waContext = 'general', schema, bre
     <Footer />
     <WhatsAppFab context={waContext} />
     <StickyMobileBar context={waContext} />
+    <slot name="after" />
 
     <script>
       window.dataLayer = window.dataLayer || [];

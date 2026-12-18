@@ -1,5 +1,5 @@
 ---
-import { SITE, CONTACT, ADDRESS, PROPERTY, SOCIAL, isPending, waLink } from '@config/site';
+import { SITE, CONTACT, ADDRESS, PROPERTY, SOCIAL, EVENT, isPending, waLink } from '@config/site';
 const socials = [
   { label: 'Instagram', url: SOCIAL.instagram },
   { label: 'Facebook',  url: SOCIAL.facebook },
@@ -7,8 +7,28 @@ const socials = [
 ].filter((s) => !isPending(s.url));
 const year = new Date().getFullYear();
 ---
-<footer class="on-dark" style="background: var(--color-forest); color: #fff;" class="pt-16 pb-28 md:pb-12">
-  <div class="wrap-wide grid gap-12 md:grid-cols-4">
+<!-- One class attribute only: a second one is silently dropped by browsers,
+     which is how this footer once lost all its padding (headings touching the
+     section above; the last line hidden under the phone bottom bar). -->
+<footer class="site-footer on-dark pt-12 pb-28 md:pt-14 md:pb-12">
+  <div class="wrap-wide mb-12 flex flex-wrap items-center justify-between gap-6 border-b border-white/15 pb-10">
+    <a href="/" class="flex items-center gap-3" aria-label={`${SITE.name} home`}>
+      <img src="/images/brand/mark-512.png" alt="" width="44" height="44" loading="lazy" />
+      <span>
+        <span class="block font-[family-name:var(--font-display)] text-lg leading-tight text-white">{SITE.name}</span>
+        <span class="block text-xs tracking-[0.14em] uppercase text-white/60">{SITE.tagline} · Since {PROPERTY.establishedYear}</span>
+      </span>
+    </a>
+    {EVENT.active && (
+      <a href={EVENT.href} class="footer-event">
+        <span class="footer-event-dot" aria-hidden="true"></span>
+        <span>New Year's Eve 2027 · {EVENT.name}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+
+  <div class="wrap-wide grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
     <nav aria-label="Explore">
       <h2 class="eyebrow mb-4" style="color: var(--color-gold-soft)">Explore</h2>
       <ul class="space-y-2.5 text-sm text-white/80">
@@ -73,7 +93,7 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <div class="wrap-wide mt-14 border-t border-white/15 pt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between text-xs text-white/55">
+  <div class="wrap-wide mt-14 border-t border-white/15 pt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between text-xs text-white/55">
     <p>{SITE.name} · Est. {PROPERTY.establishedYear} · Electronic City, Bengaluru</p>
     <ul class="flex flex-wrap gap-5">
       <li><a class="hover:text-white" href="/contact/">Contact</a></li>
@@ -84,3 +104,24 @@ const year = new Date().getFullYear();
     <p>© {year} {SITE.name}</p>
   </div>
 </footer>
+
+<style>
+  .site-footer { position: relative; color: #fff; background: var(--color-forest); }
+  /* Gold hairline along the top edge, so the footer reads as its own band
+     whatever sits above it. */
+  .site-footer::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-gold) 20%, var(--color-gold-bright) 50%, var(--color-gold) 80%, transparent);
+  }
+  .footer-event {
+    display: inline-flex; align-items: center; gap: .6rem; padding: .6rem 1.1rem; border-radius: 999px;
+    font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-decoration: none;
+    color: var(--color-forest-deep) !important; background: linear-gradient(180deg, #fff07a, var(--color-gold-bright) 45%, var(--color-gold));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .25); transition: transform .15s ease;
+  }
+  .footer-event:hover { transform: translateY(-1px); }
+  .footer-event-dot { position: relative; width: 7px; height: 7px; border-radius: 999px; background: var(--color-forest-deep); }
+  .footer-event-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: footer-ping 1.6s ease-out infinite; }
+  @keyframes footer-ping { to { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .footer-event-dot::after { animation: none; } }
+</style>

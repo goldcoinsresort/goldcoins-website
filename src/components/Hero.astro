@@ -14,6 +14,10 @@ interface Props {
   videoRate?: number;
 }
 const { h1, sub, poster, video, height='full', posterAlt='', videoRate=1 } = Astro.props;
+/* Optional "aside" slot: a small card shown to the right of the heading on
+   large screens and beneath it on phones (used by the homepage for the
+   current event). */
+const hasAside = Astro.slots.has('aside');
 /* 'full' fills exactly one screen on every device (svh = the visible height
    with the mobile browser bars showing, so nothing hides under them). It is a
    minimum, so on a short landscape phone the text can still push it taller
@@ -83,10 +87,25 @@ const videoLd = video ? {
 
   <!-- pb-24 on phones clears the fixed Enquire / WhatsApp bar (StickyMobileBar, md:hidden). -->
   <div class="wrap-wide relative w-full pb-24 pt-32 md:pb-20 text-white">
-    <h1 class="max-w-4xl">{h1}</h1>
-    {sub && <p class="mt-5 max-w-2xl text-lg text-white/85">{sub}</p>}
-    <div class="mt-8 flex flex-wrap gap-3"><slot name="cta" /></div>
-    <div class="mt-10"><slot name="stats" /></div>
+    {hasAside ? (
+      /* With an aside: the card sits to the right of the whole left column
+         (heading, intro, buttons, stats) on large screens; on phones it
+         comes after the buttons. */
+      <div class="hero-head">
+        <h1 class="hero-h1 max-w-4xl">{h1}</h1>
+        {sub && <p class="hero-sub mt-5 max-w-2xl text-lg text-white/85">{sub}</p>}
+        <div class="hero-cta mt-8 flex flex-wrap gap-3"><slot name="cta" /></div>
+        <div class="hero-aside"><slot name="aside" /></div>
+        <div class="hero-stats mt-10"><slot name="stats" /></div>
+      </div>
+    ) : (
+      <>
+        <h1 class="max-w-4xl">{h1}</h1>
+        {sub && <p class="mt-5 max-w-2xl text-lg text-white/85">{sub}</p>}
+        <div class="mt-8 flex flex-wrap gap-3"><slot name="cta" /></div>
+        <div class="mt-10"><slot name="stats" /></div>
+      </>
+    )}
   </div>
   {videoLd && <script type="application/ld+json" set:html={JSON.stringify(videoLd)} />}
 </section>
@@ -129,6 +148,22 @@ const videoLd = video ? {
 
 <style>
   .hero-full{ min-height:100vh; min-height:100svh; }
+  .hero-head{ display:grid; grid-template-columns:minmax(0,1fr); }
+  .hero-aside{ margin-top:2rem; }
+  @media (min-width:1024px){
+    /* The top row is a spacer that soaks up any extra height when the card
+       is taller than the left column, so the text stays bottom-aligned. */
+    .hero-head{
+      grid-template-columns:minmax(0,1fr) auto; grid-template-rows:1fr auto auto auto auto;
+      grid-template-areas:"space aside" "h1 aside" "sub aside" "cta aside" "stats aside";
+      column-gap:3rem;
+    }
+    .hero-h1{ grid-area:h1; }
+    .hero-sub{ grid-area:sub; }
+    .hero-cta{ grid-area:cta; }
+    .hero-stats{ grid-area:stats; }
+    .hero-aside{ grid-area:aside; margin-top:0; align-self:end; }
+  }
   .hero-fallback{
     height:100%;width:100%;
     background:

@@ -11,7 +11,9 @@ import DriveTimeTable from '@components/DriveTimeTable.astro';
 import CtaBand from '@components/CtaBand.astro';
 import AutoRow from '@components/AutoRow.astro';
 import RelatedLinks from '@components/RelatedLinks.astro';
-import { SITE, PROPERTY, VENUES, waLink, formatINR, isPending } from '@config/site';
+import EventPopup from '@components/EventPopup.astro';
+import EventHeroCard from '@components/EventHeroCard.astro';
+import { SITE, PROPERTY, VENUES, EVENT, waLink, formatINR, isPending } from '@config/site';
 import { PACKAGES, BREAKFAST_ADDON_INR } from '../data/packages';
 import { ROOMS } from '../data/rooms';
 import { FAQS } from '../data/faqs';
@@ -55,6 +57,7 @@ const faqSchema = homeFaqs.length ? [{
     sub={`${PROPERTY.rooms} rooms, lawns for 2,000 guests, and ten minutes from Electronic City. Built for day outings, celebrations and corporate escapes.`}
     poster="/images/heroes/swimming-pool-lawn-clubhouse-aerial-gold-coins-electronic-city.jpg" posterAlt="Aerial view across the main lawn to the swimming pool and clubhouse at Gold Coins Club & Resort, Electronic City"
     video="/videos/main.mp4">
+    {EVENT.active && <EventHeroCard slot="aside" />}
     <Fragment slot="cta">
       <Btn href="/day-outing/" variant="primary">Plan a day outing</Btn>
       <Btn href={waLink('general')} variant="light" external dataContext="general" dataPlacement="hero">WhatsApp us</Btn>
@@ -245,6 +248,7 @@ const faqSchema = homeFaqs.length ? [{
   </section>
 
   <RelatedLinks title="More about the resort" links={[
+    ...(EVENT.active ? [{ href: EVENT.href, label: "New Year's Eve 2027", blurb: `${EVENT.name}, ${EVENT.dateShort} from 8 PM` }] : []),
     { href: '/family-get-together/', label: 'Family get-togethers', blurb: 'A whole day together, not just a meal' },
     { href: '/pre-wedding-photoshoot/', label: 'Pre-wedding photoshoots', blurb: 'Lawns, water and heritage corners' },
     { href: '/dine/', label: 'Restaurant and bar', blurb: 'Open to residents and day guests' },
@@ -257,4 +261,6 @@ const faqSchema = homeFaqs.length ? [{
   ]} />
 
   <CtaBand />
+
+  <EventPopup slot="after" />
 </Base>

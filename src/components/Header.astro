@@ -1,5 +1,5 @@
 ---
-import { SITE, CONTACT } from '@config/site';
+import { SITE, CONTACT, EVENT } from '@config/site';
 const path = Astro.url.pathname;
 const isHome = path === '/';
 const celebrate = [
@@ -39,7 +39,7 @@ const strip = [
     </a>
 
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-7 text-[0.9rem]">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-[0.9rem] xl:gap-7">
         <li><a href="/day-outing/" class="hover:text-[color:var(--color-gold)]">Day Outing</a></li>
         <li><a href="/stay/" class="hover:text-[color:var(--color-gold)]">Stay</a></li>
         <li class="relative group">
@@ -85,10 +85,16 @@ const strip = [
     </nav>
 
     <div class="flex items-center gap-3">
-      <a href={`tel:${CONTACT.phonePrimary}`} data-phone class="hidden md:inline text-[0.85rem] hover:text-[color:var(--color-gold)]">
+      <a href={`tel:${CONTACT.phonePrimary}`} data-phone class="hidden md:inline lg:hidden xl:inline whitespace-nowrap text-[0.85rem] hover:text-[color:var(--color-gold)]">
         {CONTACT.phonePrimaryDisplay}
       </a>
       <a href="/enquire/" class="btn btn-primary btn-sm hidden sm:inline-flex">Enquire</a>
+      {EVENT.active && (
+        <a href={EVENT.href} class="ev-chip" aria-current={path.startsWith(EVENT.href) ? 'page' : undefined}
+           title={EVENT.title}>
+          <span class="ev-dot" aria-hidden="true"></span>{EVENT.menuLabel}
+        </a>
+      )}
       <button id="nav-toggle" class="lg:hidden p-2 -mr-2" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M3 6h18M3 12h18M3 18h18"/>
@@ -120,6 +126,12 @@ const strip = [
   </div>
   <nav aria-label="Mobile" class="wrap pb-32">
     <ul class="text-lg divide-y divide-[color:var(--color-line)]">
+      {EVENT.active && (
+        <li><a href={EVENT.href} class="ev-menu w-full py-4">
+          <span class="ev-dot" aria-hidden="true"></span>{EVENT.menuLabel}
+          <span class="ml-auto text-sm text-[color:var(--color-ink-muted)]">New Year's Eve · {EVENT.dateShort}</span>
+        </a></li>
+      )}
       <li><a class="block py-4" href="/day-outing/">Day Outing</a></li>
       <li><a class="block py-4" href="/stay/">Stay</a></li>
       <li><details id="grp-celebrate" open><summary class="py-4 cursor-pointer list-none flex justify-between">Celebrate <span aria-hidden="true">+</span></summary>
@@ -201,6 +213,25 @@ const strip = [
     border-color:var(--color-gold); color:var(--color-gold);
     background:color-mix(in srgb, var(--color-gold) 8%, transparent);
   }
+  .ev-menu{ display:inline-flex; align-items:center; gap:.45rem; cursor:pointer; }
+  /* "Events" at the right end of the bar: dark pill with gold type, so it
+     reads as distinct from the gold Enquire button beside it. */
+  .ev-chip{
+    display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap;
+    min-height:36px; padding:.45rem .85rem; border-radius:999px;
+    font-size:.74rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; line-height:1;
+    color:var(--color-gold-bright); background:var(--color-forest-deep);
+    border:1px solid var(--color-gold);
+    box-shadow:0 0 0 0 rgba(241,214,10,.0);
+    transition:background .15s ease, box-shadow .2s ease;
+  }
+  .ev-chip:hover, .ev-chip[aria-current]{ background:var(--color-forest); box-shadow:0 0 0 3px rgba(241,214,10,.18); }
+  @media (min-width:640px){ .ev-chip{ min-height:40px; padding:.5rem 1rem; } }
+  .ev-dot{ position:relative; width:8px; height:8px; border-radius:999px; background:var(--color-gold-bright); flex:0 0 auto; }
+  .ev-dot::after{ content:''; position:absolute; inset:0; border-radius:inherit; background:inherit;
+    animation:ev-ping 1.6s ease-out infinite; }
+  @keyframes ev-ping{ from{ transform:scale(1); opacity:.8; } to{ transform:scale(2.6); opacity:0; } }
+  @media (prefers-reduced-motion: reduce){ .ev-dot::after{ animation:none; } }
   #site-header.is-solid {
     background: color-mix(in srgb, var(--color-canvas) 94%, transparent);
     backdrop-filter: blur(10px);
