@@ -90,6 +90,37 @@ export const PROPERTY = {
   gstPercent: 5,
 } as const;
 
+/**
+ * The current headline event. It drives the "Events" button in the header,
+ * the /events/ page and the poster popup shown once per visit.
+ * Set `active: false` to remove the button and the popup.
+ * The popup also stops opening by itself after `endsAt`.
+ * Poster images and per-poster copy live in src/data/newYearEvent.ts.
+ */
+export const EVENT = {
+  active: true,
+  name: 'Amazonia 2027',
+  title: "Amazonia 2027 — New Year's Eve",
+  tagline: "Electronic City's biggest celebration",
+  menuLabel: 'Events',
+  href: '/events/',
+  startsAt: '2026-12-31T20:00:00+05:30',
+  endsAt: '2027-01-01T06:00:00+05:30',
+  dateDisplay: 'Thursday, 31 December',
+  dateShort: '31 Dec',
+  timeDisplay: '8 PM onwards',
+  format: 'One pass · 2 stages · Unlimited experience',
+  presentedWith: 'Meghraj Entertainment',
+  /** Third-party ticketing apps shown on the posters. Names only — no links
+   *  until management supplies the exact listing URLs. */
+  ticketApps: ['BookMyShow', 'HighApe', 'District', 'Scenes'],
+  phones: [
+    { tel: '+917676217251', display: '76762 17251' },
+    { tel: '+917676217242', display: '76762 17242' },
+    { tel: '+919025800200', display: '90258 00200' },
+  ],
+} as const;
+
 /** ✅ Confirmed policies (management answer book, 19 Aug 2026). */
 export const POLICIES = {
   cancellation: [

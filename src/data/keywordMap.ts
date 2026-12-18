@@ -76,6 +76,8 @@ export const KEYWORD_MAP: KeywordTarget[] = [
   { route: '/blog/', primary: 'gold coins resort journal', secondary: [], intent: 'informational' },
   { route: '/terms/', primary: 'gold coins resort terms', secondary: [], intent: 'navigational' },
   { route: '/privacy/', primary: 'gold coins resort privacy', secondary: [], intent: 'navigational' },
+  { route: '/events/', primary: 'new year party in electronic city',
+    secondary: ['new years eve party bangalore 2027', 'amazonia 2027 gold coins'], intent: 'transactional' },
   { route: '/cancellation-policy/', primary: 'gold coins resort cancellation policy', secondary: [], intent: 'navigational' },
 
   { route: '/blog/day-outing-near-electronic-city-guide/', primary: 'day outing near electronic city',
