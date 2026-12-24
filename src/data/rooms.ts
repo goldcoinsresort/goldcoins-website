@@ -77,7 +77,7 @@ export const ROOMS: Room[] = [
     maxOccupancy: 4,
     bedConfiguration: 'Queen and twin beds',
     view: 'Garden',
-    fromPriceINR: 6999,
+    fromPriceINR: null, // HIDDEN: room prices commented out. Restore: fromPriceINR: 6999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'King bed', 'Separate sitting area', 'Wardrobe'] },
@@ -107,7 +107,7 @@ export const ROOMS: Room[] = [
     maxOccupancy: 3,
     bedConfiguration: 'Queen and twin beds',
     view: 'Grounds',
-    fromPriceINR: 4999,
+    fromPriceINR: null, // HIDDEN: room prices commented out. Restore: fromPriceINR: 4999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'Queen bed', 'Wardrobe'] },
@@ -137,7 +137,7 @@ export const ROOMS: Room[] = [
     maxOccupancy: 2,
     bedConfiguration: 'Sofa-cum-bed',
     view: 'Pool and water',
-    fromPriceINR: 3999,
+    fromPriceINR: null, // HIDDEN: room prices commented out. Restore: fromPriceINR: 3999,
     inclusions: ['Complimentary buffet breakfast', 'Swimming pool access', 'Free Wi-Fi', 'Free parking'],
     amenities: [
       { group: 'Comfort', items: ['Air conditioning', 'King bed', 'Wardrobe'] },

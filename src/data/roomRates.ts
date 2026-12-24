@@ -27,24 +27,24 @@ export const ROOM_RATES: RoomRate[] = [
   //    All rates per room per night for two guests, exclusive of 5% GST.
   {
     roomSlug: 'aqua-room',
-    plans: [{ codes: ['CP'], priceINR: 3999 }],
+    plans: [{ codes: ['CP'], priceINR: null /* HIDDEN, was 3999 */ }],
     note: 'Per room per night for two guests. Meal-plan upgrades priced on enquiry.',
   },
   {
     roomSlug: 'heritage-cottage',
     plans: [
-      { codes: ['CP'],  priceINR: 4999 },
-      { codes: ['MAP'], priceINR: 6499 },
-      { codes: ['AP'],  priceINR: 8499 },
+      { codes: ['CP'],  priceINR: null /* HIDDEN, was 4999 */ },
+      { codes: ['MAP'], priceINR: null /* HIDDEN, was 6499 */ },
+      { codes: ['AP'],  priceINR: null /* HIDDEN, was 8499 */ },
     ],
     note: 'Per room per night for two guests.',
   },
   {
     roomSlug: 'suite-room',
     plans: [
-      { codes: ['CP'],  priceINR: 6999 },
-      { codes: ['MAP'], priceINR: 8999 },
-      { codes: ['AP'],  priceINR: 10999 },
+      { codes: ['CP'],  priceINR: null /* HIDDEN, was 6999 */ },
+      { codes: ['MAP'], priceINR: null /* HIDDEN, was 8999 */ },
+      { codes: ['AP'],  priceINR: null /* HIDDEN, was 10999 */ },
     ],
     note: 'Per room per night for two guests.',
   },
