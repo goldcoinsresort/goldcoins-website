@@ -116,11 +116,13 @@ const faqSchema = homeFaqs.length ? [{
             <p class="eyebrow">Tier {p.tier}</p>
             <h3 class="mt-2">{p.name}</h3>
             <p class="mt-2 text-sm text-[color:var(--color-ink-muted)]">{p.headline}</p>
+            {/* HIDDEN: day-outing price commented out.
             <p class="mt-5 font-[family-name:var(--font-display)] text-3xl">
               {isPending(p.pricePerAdultINR)
                 ? <span class="text-base text-[color:var(--color-ink-muted)]">Price on enquiry</span>
                 : <>{formatINR(p.pricePerAdultINR as number)}<span class="text-sm font-[family-name:var(--font-body)] text-[color:var(--color-ink-muted)]"> per adult{p.gstIncluded ? '' : ' + GST'}</span></>}
             </p>
+            */}
             {lower && <p class="mt-5 text-sm font-medium">Everything in {lower.name}, plus:</p>}
             <ul class={`${lower ? 'mt-2' : 'mt-5'} flex-1 space-y-1.5 text-sm text-[color:var(--color-ink-muted)]`}>
               {lines.map((i) => (<li class="flex gap-2"><span aria-hidden="true" class="text-[color:var(--color-gold)]">✓</span>{i}</li>))}
@@ -134,7 +136,10 @@ const faqSchema = homeFaqs.length ? [{
       </ul>
       <div class="card mt-6 p-6 text-sm reveal" style="background: var(--color-canvas-alt)">
         <p><strong>Both packages include:</strong> welcome drink, buffet lunch and evening hi-tea.</p>
+        {/* HIDDEN: breakfast add-on price commented out.
         <p class="mt-1.5"><strong>Add-on:</strong> buffet breakfast at {formatINR(BREAKFAST_ADDON_INR)} + GST per person.</p>
+        */}
+        <p class="mt-1.5"><strong>Add-on:</strong> buffet breakfast, priced on enquiry.</p>
       </div>
       <div class="mt-10">
         <Btn href="/day-outing/packages-and-prices/" variant="primary">Compare all packages</Btn>

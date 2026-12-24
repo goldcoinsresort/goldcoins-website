@@ -105,7 +105,9 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Are room rates per person or per room?",
-    a: "Rates are per room per night for two guests. The Aqua Room is ₹3,999 with breakfast (CP), the Heritage Cottage starts at ₹4,999 (CP) and the Suite Room at ₹6,999, all + 5% GST. The Suite with Private Pool, Sky Room and Camping Room are priced on request. Extra beds are available at an extra cost, confirmed on enquiry.",
+    // HIDDEN: room prices commented out. Original answer:
+    // a: "Rates are per room per night for two guests. The Aqua Room is ₹3,999 with breakfast (CP), the Heritage Cottage starts at ₹4,999 (CP) and the Suite Room at ₹6,999, all + 5% GST. The Suite with Private Pool, Sky Room and Camping Room are priced on request. Extra beds are available at an extra cost, confirmed on enquiry.",
+    a: "Rates are per room per night for two guests, plus 5% GST. Room rates are shared on enquiry: message us on WhatsApp or send an enquiry with your dates and the team will quote for your stay. Extra beds are available at an extra cost, confirmed on enquiry.",
     category: "Stays",
   },
   {
@@ -120,7 +122,9 @@ export const FAQS: Faq[] = [
   },
   {
     q: "Is breakfast included in the room rate?",
-    a: "Yes. All our published rates are on the Continental Plan (CP) or above, so breakfast is included at the base rate — for example, the Aqua Room at ₹3,999 + 5% GST comes with breakfast. Lunch and dinner are added through the MAP and AP plans.",
+    // HIDDEN: room prices commented out. Original answer:
+    // a: "Yes. All our published rates are on the Continental Plan (CP) or above, so breakfast is included at the base rate — for example, the Aqua Room at ₹3,999 + 5% GST comes with breakfast. Lunch and dinner are added through the MAP and AP plans.",
+    a: "Yes. All our room rates are on the Continental Plan (CP) or above, so breakfast is included at the base rate. Lunch and dinner are added through the MAP and AP plans.",
     category: "Stays",
   },
 
