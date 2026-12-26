@@ -32,6 +32,18 @@ export const SITE = {
   themeColor: '#0D3802',
 } as const;
 
+/**
+ * Where the site's videos are served from.
+ *   ''                                  the copies in public/videos/ (each under 25 MiB)
+ *   'https://media.goldcoinsresort.in'  the Cloudflare R2 bucket, any size
+ * Files sit under videos/ in the bucket, with the same names. Only set the R2
+ * address once those links play in a browser. The homepage's main.mp4 is only in
+ * R2 (73 MB), so pick another homepage video before going back to ''.
+ */
+export const MEDIA_URL: string = 'https://media.goldcoinsresort.in';
+/** Full link for a '/videos/…' path. */
+export const videoUrl = (path: string): string => `${MEDIA_URL}${path}`;
+
 export const CONTACT = {
   phonePrimary: '+919035800200',
   phonePrimaryDisplay: '+91 90358 00200',

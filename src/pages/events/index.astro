@@ -1,6 +1,6 @@
 ---
 import Base from '@layouts/Base.astro';
-import { SITE, ADDRESS, EVENT } from '@config/site';
+import { SITE, ADDRESS, EVENT, videoUrl } from '@config/site';
 import {
   DESIGNS, LINEUP, TIMELINE,
   posterBySlug, posterSrc, posterSrcset, posterJpg, posterLargest,
@@ -13,7 +13,7 @@ import {
 
 const abs = (p: string) => `${SITE.url}${p}`;
 const STILL = '/images/events/nye-2027-teaser-still-720';
-const VIDEO = '/videos/amazonia-2027-new-years-eve-teaser.mp4';
+const VIDEO = videoUrl('/videos/amazonia-2027-new-years-eve-teaser.mp4');
 
 const designs = DESIGNS.map((d, i) => ({ ...d, n: i + 1, art: posterBySlug(d.show) }));
 const [handsUp, redCarpet, selfie] = designs;

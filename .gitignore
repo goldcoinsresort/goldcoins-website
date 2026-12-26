@@ -26,3 +26,6 @@ _to_delete/
 _update.zip
 *.tgz
 _preview/
+
+# Cloudflare local runtime cache
+.wrangler/

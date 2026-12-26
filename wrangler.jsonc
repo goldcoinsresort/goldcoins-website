@@ -1,0 +1,12 @@
+{
+  // Static site on Cloudflare Workers: serves dist/ directly, no server code.
+  // Every file must be under 25 MiB. Redirects and headers come from
+  // public/_redirects and public/_headers.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "goldcoins-website",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

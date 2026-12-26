@@ -4,7 +4,7 @@
  * the poster image is all that loads, so a page of these costs no more than
  * a page of photographs.
  */
-import { SITE } from '@config/site';
+import { SITE, videoUrl } from '@config/site';
 interface Props {
   src: string;
   poster: string;
@@ -12,7 +12,8 @@ interface Props {
   caption?: string;
   ratio?: string;
 }
-const { src, poster, label, caption, ratio = '16/9' } = Astro.props;
+const { poster, label, caption, ratio = '16/9' } = Astro.props;
+const src = videoUrl(Astro.props.src);
 
 /* Each clip declares itself so the gallery is indexable as video, not just as
    a page that happens to contain some. */

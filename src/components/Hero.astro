@@ -6,14 +6,15 @@
  */
 import Btn from './Btn.astro';
 import { HERO_AVAILABLE } from '../data/heroIndex';
-import { SITE } from '@config/site';
+import { SITE, videoUrl } from '@config/site';
 interface Props {
   h1: string; sub?: string; poster?: string; video?: string;
   height?: 'full'|'tall'|'mid'; posterAlt?: string;
   /** Video playback speed, e.g. 0.5 for half-speed slow motion. */
   videoRate?: number;
 }
-const { h1, sub, poster, video, height='full', posterAlt='', videoRate=1 } = Astro.props;
+const { h1, sub, poster, height='full', posterAlt='', videoRate=1 } = Astro.props;
+const video = Astro.props.video && videoUrl(Astro.props.video);
 /* Optional "aside" slot: a small card shown to the right of the heading on
    large screens and beneath it on phones (used by the homepage for the
    current event). */

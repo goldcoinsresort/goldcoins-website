@@ -12,10 +12,10 @@
  * The card's size is worked out from the screen height minus the Book Now
  * panel's measured height (--book-h), so it always fits without scrolling.
  */
-import { EVENT } from '@config/site';
+import { EVENT, videoUrl } from '@config/site';
 import { POPUP_BANNERS, POPUP_POSTERS, posterSrc, posterSrcset, posterJpg } from '../data/newYearEvent';
 
-const VIDEO = '/videos/amazonia-2027-new-years-eve-teaser.mp4';
+const VIDEO = videoUrl('/videos/amazonia-2027-new-years-eve-teaser.mp4');
 const STILL = '/images/events/nye-2027-teaser-still-720.webp';
 const DESK = '(min-width: 1024px) and (min-height: 561px)';
 
